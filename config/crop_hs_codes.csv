@@ -1,0 +1,35 @@
+hs_code,crop,form,product,relation
+12019000,soybean,seed,Soya beans,same
+15071000,soybean,oil,Soya bean oil crude,same
+15079010,soybean,oil,Soya bean oil edible grade,same
+12060010,sunflower,seed,Sunflower seed for sowing,same
+12060090,sunflower,seed,Sunflower seed,same
+15121110,sunflower,oil,Sunflower oil crude,same
+15121910,sunflower,oil,Sunflower oil edible grade,same
+12024190,groundnut,seed,Groundnut in shell,same
+12024210,groundnut,kernel,Groundnut kernels HPS,same
+15081000,groundnut,oil,Groundnut oil crude,same
+15089091,groundnut,oil,Groundnut oil refined edible grade,same
+15089099,groundnut,oil,Groundnut oil other,same
+12075010,mustard,seed,Mustard seed for sowing,same
+12075090,mustard,seed,Mustard seed,same
+15141110,mustard,oil,Colza oil crude (low erucic),same
+15141120,mustard,oil,Rape oil crude (low erucic),same
+15149120,mustard,oil,Mustard oil crude,same
+15149190,mustard,oil,Rapeseed oil crude,same
+15149990,mustard,oil,Rape colza mustard oil other,same
+07136000,tur,grain,Pigeon peas (tur),same
+07132010,chana,grain,Kabuli chana,same
+07132020,chana,grain,Desi chana (Bengal gram),same
+07132090,chana,grain,Other chana,same
+07131010,chana,grain,Yellow peas,substitute
+07134000,masoor,grain,Lentils (masoor),same
+07133110,urad,grain,Urad (Vigna mungo),same
+08013100,cashew,raw_nut,Raw cashew in shell,same
+08013210,cashew,kernel,Cashew kernel broken,same
+08013220,cashew,kernel,Cashew kernel whole,same
+08013290,cashew,kernel,Cashew kernel other,same
+08041010,dates,fruit,Dates fresh,same
+08041020,dates,fruit,Dates dry soft (wet dates),same
+08041030,dates,fruit,Dates dry hard (chhohara),same
+08041090,dates,fruit,Dates other,same
