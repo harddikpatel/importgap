@@ -1,0 +1,35 @@
+hs_code,mfn_duty_pct,valid_from,valid_to,confidence,source,note
+15071000,11,2026-09-24,,medium,https://www.taxscan.in/top-stories/cbic-reduces-customs-duty-on-crude-and-refined-edible-oils-read-notification-1451920,Notification 31/2026-Customs: BCD 5 + AIDC 5 + SWS; all-in 11 per https://globoilindia.com/intelligence/india-edible-oil-import-duty-cut-11-percent-september-2026
+15079010,30.25,2026-09-24,,medium,https://superkalam.com/current-affairs/articles/edible-oil-import-duty-cut-2026-palm-soybean-and-sunflower-rates,BCD 27.5 + SWS 10% of BCD
+15121110,5.5,2026-09-24,,medium,https://www.taxscan.in/top-stories/cbic-reduces-customs-duty-on-crude-and-refined-edible-oils-read-notification-1451920,Notification 31/2026-Customs: BCD nil + AIDC 5 + SWS; all-in 5.5 per Globoil
+15121910,24.75,2026-09-24,,medium,https://superkalam.com/current-affairs/articles/edible-oil-import-duty-cut-2026-palm-soybean-and-sunflower-rates,BCD 22.5 + SWS 10% of BCD
+07136000,0,2026-04-01,2027-03-31,medium,https://commodity-board.com/india-extends-duty-free-tur-and-urad-imports-eases-yellow-pea-rules-to-march-2027-stabilising-global-pulse-trade,Tur duty-free; DGFT 72/2025-26 as reported
+07133110,0,2026-04-01,2027-03-31,medium,https://commodity-board.com/india-extends-duty-free-tur-and-urad-imports-eases-yellow-pea-rules-to-march-2027-stabilising-global-pulse-trade,Urad duty-free; DGFT 71/2025-26 as reported
+07134000,10,,,medium,https://krishiparva.in/index.php/2026/10/03/centre-weighs-duty-cut-on-lentils-and-yellow-peas-as-trade-sees-tur-crossing-rs-10000/,BCD 5 + AIDC 5; cut under consideration (Oct 2026)
+07132020,10,,,medium,https://krishiparva.in/index.php/2026/10/03/centre-weighs-duty-cut-on-lentils-and-yellow-peas-as-trade-sees-tur-crossing-rs-10000/,Desi chana (Bengal gram)
+07131010,30,,,medium,https://thousifexim.com/india-import-duty-yellow-peas-ending-duty-free/,BCD 10 + AIDC 20; cut under consideration (Oct 2026)
+12019000,45,,,low,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say,MFN rate as reported for Nigerian soybeans; LDC origins duty-free (see duty_free_origins.csv)
+07132010,77,,,low,https://comercinate.com/hsn-code/07132010/,"Kabuli chana: tariff BCD 70 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+07132090,77,,,low,https://comercinate.com/hsn-code/07132090/,"Other chana: tariff BCD 70 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12060010,33,,,low,https://comercinate.com/hsn-code/12060010/,"Sunflower seed for sowing: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12060090,33,,,low,https://comercinate.com/hsn-code/12060090/,"Sunflower seed: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12024190,33,,,low,https://comercinate.com/hsn-code/12024190/,"Groundnut in shell: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12024210,33,,,low,https://comercinate.com/hsn-code/12024210/,"Groundnut kernels: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15081000,110,,,low,https://comercinate.com/hsn-code/15081000/,"Groundnut oil crude: tariff BCD 100 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15089091,110,,,low,https://comercinate.com/hsn-code/15089091/,"Groundnut oil refined: tariff BCD 100 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15089099,110,,,low,https://comercinate.com/hsn-code/15089099/,"Groundnut oil other: tariff BCD 100 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12075010,33,,,low,https://comercinate.com/hsn-code/12075010/,"Mustard seed for sowing: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+12075090,33,,,low,https://comercinate.com/hsn-code/12075090/,"Mustard seed: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15141110,82.5,,,low,https://comercinate.com/hsn-code/15141110/,"Colza oil crude: tariff BCD 75 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15141120,82.5,,,low,https://comercinate.com/hsn-code/15141120/,"Rape oil crude: tariff BCD 75 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15149120,82.5,,,low,https://comercinate.com/hsn-code/15149120/,"Mustard oil crude: tariff BCD 75 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15149190,82.5,,,low,https://comercinate.com/hsn-code/15149190/,"Rapeseed oil crude: tariff BCD 75 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+15149990,82.5,,,low,https://comercinate.com/hsn-code/15149990/,"Rape colza mustard oil other: tariff BCD 75 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08013100,2.75,,,low,https://comercinate.com/hsn-code/08013100/,"Raw cashew in shell: tariff BCD 2.5 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08013210,33,,,low,https://comercinate.com/hsn-code/08013210/,"Cashew kernel broken: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08013220,33,,,low,https://comercinate.com/hsn-code/08013220/,"Cashew kernel whole: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08013290,33,,,low,https://comercinate.com/hsn-code/08013290/,"Cashew kernel other: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08041010,33,,,low,https://comercinate.com/hsn-code/08041010/,"Dates fresh: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08041020,22,,,low,https://comercinate.com/hsn-code/08041020/,"Dates dry soft: tariff BCD 20 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08041030,22,,,low,https://comercinate.com/hsn-code/08041030/,"Dates dry hard: tariff BCD 20 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
+08041090,33,,,low,https://comercinate.com/hsn-code/08041090/,"Dates other: tariff BCD 30 + SWS 10% of BCD (aggregator, data 14 Aug 2026); may not reflect exemption notifications or AIDC"
