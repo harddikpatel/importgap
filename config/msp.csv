@@ -1,0 +1,9 @@
+crop,form,msp_crop,season,marketing_year,msp_inr_per_quintal,confidence,source
+soybean,seed,Soybean (yellow),kharif,2026-27,5708,medium,https://dailypioneer.com/business/govt-hikes-paddy-msp-by-rs-72-to-rs-2441-qtl-sunflower-seed-sees-steepest-rise-at-rs-622
+sunflower,seed,Sunflower seed,kharif,2026-27,8343,medium,https://dailypioneer.com/business/govt-hikes-paddy-msp-by-rs-72-to-rs-2441-qtl-sunflower-seed-sees-steepest-rise-at-rs-622
+groundnut,seed,Groundnut (in shell),kharif,2026-27,7517,medium,https://dailypioneer.com/business/govt-hikes-paddy-msp-by-rs-72-to-rs-2441-qtl-sunflower-seed-sees-steepest-rise-at-rs-622
+tur,grain,Tur (arhar),kharif,2026-27,8450,medium,https://newsonair.gov.in/union-agriculture-minister-expresses-gratitude-towards-pm-for-hiked-msp-of-14-kharif-crops/
+urad,grain,Urad,kharif,2026-27,8200,medium,https://dailypioneer.com/news/govt-hikes-paddy-msp-by-rs-72-to-rs-2441-qtl-sunflower-seed-sees-steepest-rise-at-rs-622
+chana,grain,Gram,rabi,2027-28,5958,medium,https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/
+masoor,grain,Masur (lentil),rabi,2027-28,7390,medium,https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/
+mustard,seed,Rapeseed & mustard,rabi,2027-28,6613,medium,https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/
