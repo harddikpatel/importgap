@@ -12,7 +12,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "raw_nut",
@@ -23,7 +26,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    }
   ],
   "chana": [
@@ -36,7 +42,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 5958,
+    "msp_season": "rabi 2027-28",
+    "landed_vs_msp_pct": -11
    },
    {
     "form": "grain",
@@ -47,7 +56,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 5958,
+    "msp_season": "rabi 2027-28",
+    "landed_vs_msp_pct": -33
    }
   ],
   "dates": [
@@ -60,7 +72,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    }
   ],
   "groundnut": [
@@ -73,7 +88,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "oil",
@@ -84,7 +102,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "seed",
@@ -95,7 +116,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 7517,
+    "msp_season": "kharif 2026-27",
+    "landed_vs_msp_pct": 121
    }
   ],
   "masoor": [
@@ -108,7 +132,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 7390,
+    "msp_season": "rabi 2027-28",
+    "landed_vs_msp_pct": -24
    }
   ],
   "mustard": [
@@ -121,7 +148,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "seed",
@@ -132,7 +162,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 6613,
+    "msp_season": "rabi 2027-28",
+    "landed_vs_msp_pct": 110
    }
   ],
   "soybean": [
@@ -145,7 +178,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "seed",
@@ -156,7 +192,10 @@
     "duty_free_share_pct": 75,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 5708,
+    "msp_season": "kharif 2026-27",
+    "landed_vs_msp_pct": 8
    }
   ],
   "sunflower": [
@@ -169,7 +208,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": null,
+    "msp_season": null,
+    "landed_vs_msp_pct": null
    },
    {
     "form": "seed",
@@ -180,7 +222,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 8343,
+    "msp_season": "kharif 2026-27",
+    "landed_vs_msp_pct": -31
    }
   ],
   "tur": [
@@ -193,7 +238,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 8450,
+    "msp_season": "kharif 2026-27",
+    "landed_vs_msp_pct": -30
    }
   ],
   "urad": [
@@ -206,7 +254,10 @@
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
     "duty_confidence": "medium",
-    "missing_duty_hs": []
+    "missing_duty_hs": [],
+    "msp_inr_per_quintal": 8200,
+    "msp_season": "kharif 2026-27",
+    "landed_vs_msp_pct": -5
    }
   ]
  }
