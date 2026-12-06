@@ -1,0 +1,213 @@
+{
+ "latest_month": "2026-09",
+ "window": "2025-10..2026-09",
+ "crops": {
+  "cashew": [
+   {
+    "form": "kernel",
+    "relation": "same",
+    "cif_inr_per_quintal": 51212,
+    "landed_inr_per_quintal": 68112,
+    "avg_duty_pct": 33.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "raw_nut",
+    "relation": "same",
+    "cif_inr_per_quintal": 14799,
+    "landed_inr_per_quintal": 15206,
+    "avg_duty_pct": 2.8,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "chana": [
+   {
+    "form": "grain",
+    "relation": "same",
+    "cif_inr_per_quintal": 4817,
+    "landed_inr_per_quintal": 5301,
+    "avg_duty_pct": 10.1,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "grain",
+    "relation": "substitute",
+    "cif_inr_per_quintal": 3093,
+    "landed_inr_per_quintal": 4021,
+    "avg_duty_pct": 30.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   }
+  ],
+  "dates": [
+   {
+    "form": "fruit",
+    "relation": "same",
+    "cif_inr_per_quintal": 5976,
+    "landed_inr_per_quintal": 7293,
+    "avg_duty_pct": 22.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "groundnut": [
+   {
+    "form": "kernel",
+    "relation": "same",
+    "cif_inr_per_quintal": 9905,
+    "landed_inr_per_quintal": 13174,
+    "avg_duty_pct": 33.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "oil",
+    "relation": "same",
+    "cif_inr_per_quintal": 16666,
+    "landed_inr_per_quintal": 34998,
+    "avg_duty_pct": 110.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "seed",
+    "relation": "same",
+    "cif_inr_per_quintal": 12500,
+    "landed_inr_per_quintal": 16625,
+    "avg_duty_pct": 33.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "masoor": [
+   {
+    "form": "grain",
+    "relation": "same",
+    "cif_inr_per_quintal": 5096,
+    "landed_inr_per_quintal": 5606,
+    "avg_duty_pct": 10.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   }
+  ],
+  "mustard": [
+   {
+    "form": "oil",
+    "relation": "same",
+    "cif_inr_per_quintal": 11640,
+    "landed_inr_per_quintal": 21242,
+    "avg_duty_pct": 82.5,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "seed",
+    "relation": "same",
+    "cif_inr_per_quintal": 10439,
+    "landed_inr_per_quintal": 13884,
+    "avg_duty_pct": 33.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "soybean": [
+   {
+    "form": "oil",
+    "relation": "same",
+    "cif_inr_per_quintal": 11393,
+    "landed_inr_per_quintal": 12951,
+    "avg_duty_pct": 13.7,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "seed",
+    "relation": "same",
+    "cif_inr_per_quintal": 5535,
+    "landed_inr_per_quintal": 6147,
+    "avg_duty_pct": 11.1,
+    "duty_free_share_pct": 75,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "sunflower": [
+   {
+    "form": "oil",
+    "relation": "same",
+    "cif_inr_per_quintal": 12120,
+    "landed_inr_per_quintal": 12825,
+    "avg_duty_pct": 5.8,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   },
+   {
+    "form": "seed",
+    "relation": "same",
+    "cif_inr_per_quintal": 4300,
+    "landed_inr_per_quintal": 5719,
+    "avg_duty_pct": 33.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "low",
+    "missing_duty_hs": []
+   }
+  ],
+  "tur": [
+   {
+    "form": "grain",
+    "relation": "same",
+    "cif_inr_per_quintal": 5878,
+    "landed_inr_per_quintal": 5878,
+    "avg_duty_pct": 0.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   }
+  ],
+  "urad": [
+   {
+    "form": "grain",
+    "relation": "same",
+    "cif_inr_per_quintal": 7769,
+    "landed_inr_per_quintal": 7769,
+    "avg_duty_pct": 0.0,
+    "duty_free_share_pct": 0,
+    "duty_coverage_pct": 100,
+    "duty_confidence": "medium",
+    "missing_duty_hs": []
+   }
+  ]
+ }
+}
