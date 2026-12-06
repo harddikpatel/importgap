@@ -1,0 +1,17 @@
+#!/bin/sh
+# Repo rule (GitHub Free can't enforce it on the server): no direct pushes to main, and every
+# branch must be named f-xxxx-xxx. Activate once per clone:  git config core.hooksPath tools/git-hooks
+PATTERN='^f-[a-z0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$'
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac   # tags etc. are not branches
+  name=${remote_ref#refs/heads/}
+  if [ "$name" = "main" ]; then
+    echo "Blocked: direct push to main. Use a branch (git switch -c f-xxxx-xxx), push it, open a PR."
+    exit 1
+  fi
+  if ! printf '%s\n' "$name" | grep -Eq "$PATTERN"; then
+    echo "Blocked: branch '$name' must match $PATTERN  (example: f-0001-eu-market)"
+    exit 1
+  fi
+done
+exit 0
