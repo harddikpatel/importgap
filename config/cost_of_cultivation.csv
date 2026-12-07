@@ -1,0 +1,25 @@
+crop,state,season,marketing_year,yield_qtl_per_ha,cop_a2_inr_per_qtl,cop_a2fl_inr_per_qtl,cop_c2_inr_per_qtl,confidence,source,note
+tur,Gujarat,kharif,2026-27,8.94,3991,5184,7234,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",
+tur,Maharashtra,kharif,2026-27,17.39,4524,5632,7053,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",Yield as printed; well above other states (all-India 10.49): check
+tur,All India,kharif,2026-27,10.49,4267,5496,7330,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",Madhya Pradesh not projected by CACP
+urad,Gujarat,kharif,2026-27,5.04,5295,7366,8912,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",
+urad,Madhya Pradesh,kharif,2026-27,7.00,3877,4634,5789,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",
+urad,Maharashtra,kharif,2026-27,6.69,5901,7432,8997,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.233 (https://cacp.da.gov.in/Home/kharifreports)",
+urad,All India,kharif,2026-27,6.72,4045,5418,6955,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+groundnut,Gujarat,kharif,2026-27,19.34,4331,4911,6165,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+groundnut,Maharashtra,kharif,2026-27,12.38,6047,8721,10204,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+groundnut,All India,kharif,2026-27,18.60,4192,5011,6225,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",Madhya Pradesh not projected by CACP
+soybean,Gujarat,kharif,2026-27,15.30,2913,3295,3911,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+soybean,Madhya Pradesh,kharif,2026-27,11.74,2774,3239,4384,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+soybean,Maharashtra,kharif,2026-27,16.09,3802,4201,5241,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+soybean,All India,kharif,2026-27,13.63,3303,3805,4879,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)",
+sunflower,All India,kharif,2026-27,8.29,4771,5562,6807,high,"CACP Price Policy for Kharif Crops KMS 2026-27, Annex Table 5.5, p.234 (https://cacp.da.gov.in/Home/kharifreports)","Gujarat, Maharashtra and Madhya Pradesh not projected by CACP"
+chana,Gujarat,rabi,2027-28,15.9,2964,3432,4438,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+chana,Madhya Pradesh,rabi,2027-28,13.0,2592,3118,4282,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+chana,Maharashtra,rabi,2027-28,14.1,3494,4097,5266,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+chana,All India,rabi,2027-28,12.9,2879,3751,4951,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+masoor,Madhya Pradesh,rabi,2027-28,11.1,2767,3277,4440,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+masoor,All India,rabi,2027-28,10.2,2903,3854,5427,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.179 (https://cacp.da.gov.in/Home/rabireports)",
+mustard,Gujarat,rabi,2027-28,20.6,2484,3255,4381,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.180 (https://cacp.da.gov.in/Home/rabireports)",
+mustard,Madhya Pradesh,rabi,2027-28,16.4,1750,2161,3442,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.180 (https://cacp.da.gov.in/Home/rabireports)",
+mustard,All India,rabi,2027-28,14.7,2321,3367,4726,high,"CACP Price Policy for Rabi Crops RMS 2027-28, Annex Table 5.5, p.180 (https://cacp.da.gov.in/Home/rabireports)",
