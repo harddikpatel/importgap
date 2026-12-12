@@ -7,3 +7,4 @@ dist/
 .astro/
 # downloaded source files (rebuilt by the pipeline)
 data/raw/
+/.amplify/

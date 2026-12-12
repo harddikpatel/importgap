@@ -110,6 +110,24 @@ const T = {
     en: "Assumes the world price (CIF) stays as it was over the last 12 months. Profit after full cost C2, with the state average yield and cost.",
     hi: "मान लिया गया है कि विश्व कीमत (CIF) पिछले 12 महीनों जैसी रहे। पूरी लागत C2 के बाद मुनाफ़ा, राज्य की औसत उपज और लागत पर।",
   },
+  brief: { en: "Brief", hi: "सार" },
+  briefTitle: { en: "Opportunity brief", hi: "अवसर सार" },
+  briefLead: {
+    en: "Make a one-page brief for this crop in this district, from the numbers on this site. You can print it or take it to your bank.",
+    hi: "इस ज़िले में इस फ़सल के लिए इस साइट के आँकड़ों से एक पेज का सार बनाएँ। आप इसे प्रिंट कर सकते हैं या बैंक ले जा सकते हैं।",
+  },
+  briefMake: { en: "Make the brief", hi: "सार बनाएँ" },
+  briefPrint: { en: "Print", hi: "प्रिंट करें" },
+  briefNote: {
+    en: "The text is written by an AI model on Amazon Bedrock from the numbers on this site only. Check it with your Krishi Vigyan Kendra (KVK) before you decide.",
+    hi: "यह पाठ Amazon Bedrock पर एक AI मॉडल ने केवल इस साइट के आँकड़ों से लिखा है। फ़ैसला लेने से पहले अपने कृषि विज्ञान केंद्र (KVK) से जाँच लें।",
+  },
+  briefOff: { en: "New briefs are switched off for now. Please try later.", hi: "नए सार अभी बंद हैं। कृपया बाद में कोशिश करें।" },
+  briefLimit: {
+    en: "Today's limit for new briefs is reached. Please try tomorrow. Briefs made earlier still open.",
+    hi: "आज के नए सार की सीमा पूरी हो गई है। कृपया कल कोशिश करें। पहले बने सार खुलते रहेंगे।",
+  },
+  briefFailed: { en: "The brief could not be made. Please try again.", hi: "सार नहीं बन सका। कृपया फिर से कोशिश करें।" },
   mm: { en: "mm", hi: "मिमी" },
 } as const;
 

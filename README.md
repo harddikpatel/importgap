@@ -26,3 +26,12 @@ npm run build    # static site in dist/
 ```
 
 The site reads the JSON files in `data/`, which the Python scripts in `pipeline/` produce.
+
+To run the FPO brief locally (needs your own AWS account), see [Local setup](docs/local-setup.md#fpo-brief-on-your-computer).
+
+## Documentation
+
+- [Local setup](docs/local-setup.md): install, run the site, rebuild the data, run the brief
+- [Configuration](docs/configuration.md): `.env` settings, model choice, files in `config/`
+- [AWS setup](docs/aws-setup.md): S3 bucket, Bedrock access, Amplify hosting, costs
+- [Import duty update flow](docs/duty-update-flow.md): where duty rates come from and how they are kept current
