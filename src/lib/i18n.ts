@@ -43,10 +43,10 @@ export const FIT: Record<string, Record<Lang, string>> = {
 };
 
 const T = {
-  site: { en: "ImportGap", hi: "ImportGap" },
+  site: { en: "FasalFit", hi: "FasalFit" },
   tagline: {
-    en: "What India imports, and which districts could grow it instead",
-    hi: "भारत क्या आयात करता है, और कौन से ज़िले उसे यहीं उगा सकते हैं",
+    en: "Grow what India imports",
+    hi: "जो भारत आयात करता है, उसे यहीं उगाएँ",
   },
   heroLead: {
     en: "In the last 12 months India paid this much for imports of 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow:",
