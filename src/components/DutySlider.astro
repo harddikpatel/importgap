@@ -2,6 +2,7 @@
 // "What if the import duty changes": recalculates the import price and profit per acre in the browser.
 import { STATE_NAME, t, inr, signedInr, type Lang, type Crop } from "../lib/i18n";
 import { landed, margin, STATES } from "../lib/data";
+import { breakEvenDuty } from "../lib/duty";
 
 interface Props { lang: Lang; crop: Crop }
 const { lang, crop } = Astro.props;
@@ -17,11 +18,6 @@ const states = rows.map(({ s, m }) => ({
   y: m!.yield_qtl_per_acre,
   base: m!.margin_c2_at_import_inr_per_acre!,
 }));
-// Duty at which profit at the import price reaches zero (null: already pays at 0% duty).
-const breakEven = (st: (typeof states)[number]) => {
-  const be = (price! - st.base / st.y) / l!.cif_inr_per_quintal - 1;
-  return be <= 0 ? null : Math.ceil(be * 100);
-};
 const now = Math.round(l?.avg_duty_pct ?? 0);
 ---
 {l && states.length > 0 && (
@@ -47,7 +43,7 @@ const now = Math.round(l?.avg_duty_pct ?? 0);
         <tbody>
           {states.map((st, i) => {
             const v = st.base;   // today's exact duty; the slider shows it rounded
-            const be = breakEven(st);
+            const be = breakEvenDuty(l.cif_inr_per_quintal, price!, st.base, st.y);
             return (
               <tr>
                 <td>{st.name}</td>
