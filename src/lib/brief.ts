@@ -8,13 +8,10 @@ import { generateText } from "ai";
 import { CROP_NAME, type Crop, type Lang } from "./i18n";
 import { districts, climate, fit, imports, landed, margin, season, importsLatest } from "./data";
 import { fill } from "./fill";
+import { breakEvenDuty } from "./duty";
 
 const env = process.env;
 export const enabled = () => env.BRIEFS_ENABLED !== "false" && !!env.BEDROCK_MODEL_ID && !!env.BEDROCK_REGION;
-
-// Duty at which profit per acre at the import price reaches zero; 0 when it already pays duty-free.
-const breakEvenDuty = (cif: number, price: number, base: number, y: number) =>
-  Math.max(0, Math.ceil(((price - base / y) / cif - 1) * 100));
 
 const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -73,7 +70,7 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
     const be = l && m.margin_c2_at_import_inr_per_acre != null
       ? breakEvenDuty(l.cif_inr_per_quintal, l.landed_inr_per_quintal, m.margin_c2_at_import_inr_per_acre, m.yield_qtl_per_acre)
       : null;
-    if (be != null && be > 0) put("growing_pays_from_import_duty_pct", be);
+    if (be != null) put("growing_pays_from_import_duty_pct", be);
     money = {
       cost_basis: `${m.cost_basis} state average`,
       at_msp: atMsp ?? "not known",
