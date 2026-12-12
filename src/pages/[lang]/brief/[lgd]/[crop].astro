@@ -13,17 +13,28 @@ const d = districts.find((x) => x.lgd_code === lgd);
 if (!LANGS.includes(lang) || !CROPS.includes(crop) || !d) return new Response("Not found", { status: 404 });
 
 // A saved brief is shown on GET and POST; a new one is made only on POST, within the daily limit.
-let brief: string | null = await getBrief(lgd, crop, lang);
+// If S3 cannot be read, the page still opens, with new briefs switched off.
+let brief: string | null = null;
 let error: string | null = null;
+let storeOk = ready();
+try {
+  brief = await getBrief(lgd, crop, lang);
+} catch (e) {
+  console.error("brief store read failed", lgd, crop, lang, e);
+  storeOk = false;
+}
 if (!brief && Astro.request.method === "POST") {
-  if (!enabled() || !ready()) {
+  if (!enabled() || !storeOk) {
     error = t(lang, "briefOff");
-  } else if (!(await takeSlot())) {
-    error = t(lang, "briefLimit");
   } else {
     try {
-      brief = await writeBrief(lang, facts(lgd, crop, lang)!);
-      await saveBrief(lgd, crop, lang, brief);
+      if (!(await takeSlot())) {
+        error = t(lang, "briefLimit");
+      } else {
+        brief = await writeBrief(lang, facts(lgd, crop, lang)!);
+        // The brief is shown even if saving it fails; the next visitor then makes it again.
+        await saveBrief(lgd, crop, lang, brief).catch((e) => console.error("brief save failed", lgd, crop, lang, e));
+      }
     } catch (e) {
       console.error("brief failed", lgd, crop, lang, e);
       error = t(lang, "briefFailed");
