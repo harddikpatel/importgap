@@ -21,16 +21,18 @@ export const WIDTH = 800;
 const scale = WIDTH / ((maxX - minX) * kx);
 export const HEIGHT = Math.round((maxY - minY) * scale);
 
+// Whole pixels and relative steps ("l dx dy") keep the page small; a negative number needs no separator.
+const num = (v: number) => (v < 0 ? String(v) : " " + v);
 const toPath = (ring: Ring) => {
   let d = "", lx = NaN, ly = NaN;
   for (const [lon, lat] of ring) {
-    const x = Math.round((lon - minX) * kx * scale * 10) / 10;
-    const y = Math.round((maxY - lat) * scale * 10) / 10;
-    if (Math.abs(x - lx) < 0.8 && Math.abs(y - ly) < 0.8) continue; // drop points closer than a pixel
-    d += (d ? "L" : "M") + x + " " + y;
+    const x = Math.round((lon - minX) * kx * scale);
+    const y = Math.round((maxY - lat) * scale);
+    if (Math.abs(x - lx) < 2 && Math.abs(y - ly) < 2) continue; // drop points within a pixel of the last one
+    d += d ? num(x - lx) + num(y - ly) : `M${x} ${y}l`;
     lx = x; ly = y;
   }
-  return d + "Z";
+  return d.endsWith("l") ? "" : d + "z"; // a ring smaller than a pixel is left out
 };
 
 export const shapes = features.map((f) => ({
