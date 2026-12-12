@@ -27,13 +27,11 @@ npm run build    # static site in dist/
 
 The site reads the JSON files in `data/`, which the Python scripts in `pipeline/` produce.
 
-### FPO brief on your computer
+To run the FPO brief locally (needs your own AWS account), see [Local setup](docs/local-setup.md#fpo-brief-on-your-computer).
 
-The brief page writes its text with an Amazon Bedrock model and saves it in an S3 bucket, both in your own AWS account. The numbers in a brief always come from `data/`.
+## Documentation
 
-1. Sign in to AWS on the command line (`aws configure` or `aws sso login`).
-2. Create a private S3 bucket and check that your account can call the model you want in Amazon Bedrock.
-3. Copy `.env.example` to `.env` and set `BEDROCK_MODEL_ID`, `BEDROCK_REGION`, `BUCKET_NAME` and `BUCKET_REGION`.
-4. Run `npm run dev` and open a district page, then a crop's "Brief" link.
-
-Any Bedrock text model works; change `BEDROCK_MODEL_ID` to switch. Without a model or a bucket the brief page stays switched off. `BRIEFS_DAILY_CAP` (default 50) limits new briefs per day.
+- [Local setup](docs/local-setup.md): install, run the site, rebuild the data, run the brief
+- [Configuration](docs/configuration.md): `.env` settings, model choice, files in `config/`
+- [AWS setup](docs/aws-setup.md): S3 bucket, Bedrock access, Amplify hosting, costs
+- [Import duty update flow](docs/duty-update-flow.md): where duty rates come from and how they are kept current
