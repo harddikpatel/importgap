@@ -96,6 +96,24 @@ const T = {
   dataAsOf: { en: "Imports up to", hi: "आयात डेटा" },
   backHome: { en: "All districts", hi: "सभी ज़िले" },
   noImportPrice: { en: "small imports", hi: "कम आयात" },
+  brief: { en: "Brief", hi: "सार" },
+  briefTitle: { en: "Opportunity brief", hi: "अवसर सार" },
+  briefLead: {
+    en: "Make a one-page brief for this crop in this district, from the numbers on this site. You can print it or take it to your bank.",
+    hi: "इस ज़िले में इस फ़सल के लिए इस साइट के आँकड़ों से एक पेज का सार बनाएँ। आप इसे प्रिंट कर सकते हैं या बैंक ले जा सकते हैं।",
+  },
+  briefMake: { en: "Make the brief", hi: "सार बनाएँ" },
+  briefPrint: { en: "Print", hi: "प्रिंट करें" },
+  briefNote: {
+    en: "The text is written by an AI model on Amazon Bedrock from the numbers on this site only. Check it with your Krishi Vigyan Kendra (KVK) before you decide.",
+    hi: "यह पाठ Amazon Bedrock पर एक AI मॉडल ने केवल इस साइट के आँकड़ों से लिखा है। फ़ैसला लेने से पहले अपने कृषि विज्ञान केंद्र (KVK) से जाँच लें।",
+  },
+  briefOff: { en: "New briefs are switched off for now. Please try later.", hi: "नए सार अभी बंद हैं। कृपया बाद में कोशिश करें।" },
+  briefLimit: {
+    en: "Today's limit for new briefs is reached. Please try tomorrow. Briefs made earlier still open.",
+    hi: "आज के नए सार की सीमा पूरी हो गई है। कृपया कल कोशिश करें। पहले बने सार खुलते रहेंगे।",
+  },
+  briefFailed: { en: "The brief could not be made. Please try again.", hi: "सार नहीं बन सका। कृपया फिर से कोशिश करें।" },
   mm: { en: "mm", hi: "मिमी" },
 } as const;
 

@@ -30,6 +30,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
           <th class="n">{t(lang, "marginMsp")}<br />{t(lang, "perAcre")}</th>
           <th class="n">{t(lang, "marginImport")}<br />{t(lang, "perAcre")}</th>
           <th class="n">{t(lang, "imports12m")}</th>
+          <th>{t(lang, "brief")}</th>
         </tr>
       </thead>
       <tbody>
@@ -48,6 +49,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
                 {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
               </td>
               <td class="n">₹{num(importValueCr(crop))} {t(lang, "crore")}</td>
+              <td><a href={`/${lang}/brief/${d.lgd_code}/${crop}/`} rel="nofollow">{t(lang, "brief")}</a></td>
             </tr>
           );
         })}
