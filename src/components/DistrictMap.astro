@@ -1,0 +1,25 @@
+---
+// District map: each shape links to its district page. `colour` gives the fill per LGD code.
+import { shapes, WIDTH, HEIGHT } from "../lib/map";
+import { type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; colour: (lgd: string) => string; label: string }
+const { lang, colour, label } = Astro.props;
+---
+<figure class="map">
+  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label}>
+    {shapes.map((s) => (
+      <a href={`/${lang}/district/${s.lgd}/`}>
+        <path d={s.d} fill={colour(s.lgd)}><title>{s.name}</title></path>
+      </a>
+    ))}
+  </svg>
+  <slot />
+</figure>
+
+<style>
+  .map { margin: 0; }
+  svg { width: 100%; height: auto; max-height: 620px; display: block; }
+  path { stroke: #fff; stroke-width: 0.8; cursor: pointer; }
+  a:hover path, a:focus path { stroke: var(--soil); stroke-width: 2; }
+</style>

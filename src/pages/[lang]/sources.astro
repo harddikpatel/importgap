@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, t, type Lang } from "../../lib/i18n";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+const SOURCES = [
+  {
+    name: "DGCI&S foreign trade data (via the TradeStat portal)",
+    use: { en: "Monthly imports by HS code: tonnes, value, source countries", hi: "HS कोड के अनुसार मासिक आयात: मात्रा, मूल्य, स्रोत देश" },
+    url: "https://tradestat.commerce.gov.in/",
+  },
+  {
+    name: "Customs notifications (CBIC)",
+    use: { en: "Import duty per HS code and duty-free origins, for the landed price", hi: "पहुँच कीमत के लिए HS कोड के अनुसार आयात शुल्क और शुल्क-मुक्त देश" },
+    url: "https://www.cbic.gov.in/",
+  },
+  {
+    name: "Union Cabinet MSP decisions (as reported by All India Radio News)",
+    use: { en: "MSP for kharif 2026-27 and rabi 2027-28", hi: "ख़रीफ़ 2026-27 और रबी 2027-28 के लिए एमएसपी" },
+    url: "https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/",
+  },
+  {
+    name: "CACP Price Policy reports, Annex Table 5.5",
+    use: { en: "State yield and cost of production (A2+FL, C2)", hi: "राज्यवार उपज और उत्पादन लागत (A2+FL, C2)" },
+    url: "https://cacp.da.gov.in/",
+  },
+  {
+    name: "NASA POWER climatology, 2001-2025",
+    use: { en: "Rain and temperature at each district centre", hi: "हर ज़िले के केंद्र पर बारिश और तापमान" },
+    url: "https://power.larc.nasa.gov/",
+  },
+  {
+    name: "ISRIC SoilGrids 2.0 (CC BY 4.0)",
+    use: { en: "Topsoil pH, clay, sand and organic carbon, 0-30 cm", hi: "ऊपरी मिट्टी (0-30 सेमी) का pH, चिकनी मिट्टी, रेत और जैविक कार्बन" },
+    url: "https://soilgrids.org/",
+  },
+  {
+    name: "FAO ECOCROP",
+    use: { en: "Temperature, rain and pH ranges for each crop", hi: "हर फ़सल के लिए तापमान, बारिश और pH की सीमा" },
+    url: "https://gaez.fao.org/pages/ecocrop",
+  },
+  {
+    name: "Local Government Directory (LGD), via ramSeraph/opendata",
+    use: { en: "District list and codes", hi: "ज़िलों की सूची और कोड" },
+    url: "https://ramseraph.github.io/opendata/lgd/",
+  },
+  {
+    name: "District boundaries: ramSeraph/indian_admin_boundaries (CC0 1.0), from datameet and LGD/Bharatmaps",
+    use: { en: "District shapes on the map", hi: "नक्शे पर ज़िलों की सीमाएँ" },
+    url: "https://github.com/ramSeraph/indian_admin_boundaries",
+  },
+];
+---
+<Base lang={lang} title={t(lang, "sources")} path="sources/">
+  <h1>{t(lang, "sources")}</h1>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        {SOURCES.map((s) => (
+          <tr>
+            <td><a href={s.url}>{s.name}</a></td>
+            <td>{s.use[lang]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t(lang, "kvk")}</p>
+</Base>
