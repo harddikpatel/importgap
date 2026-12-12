@@ -96,6 +96,20 @@ const T = {
   dataAsOf: { en: "Imports up to", hi: "आयात डेटा" },
   backHome: { en: "All districts", hi: "सभी ज़िले" },
   noImportPrice: { en: "small imports", hi: "कम आयात" },
+  dutyTitle: { en: "What if the import duty changes?", hi: "अगर आयात शुल्क बदले तो?" },
+  dutyNow: { en: "Import duty today is about {n}%.", hi: "आज आयात शुल्क लगभग {n}% है।" },
+  dutyFreeNow: { en: "Imports are duty-free today.", hi: "आज आयात पर कोई शुल्क नहीं है।" },
+  dutyLead: {
+    en: "Move the slider to see the import price and your profit per acre at another duty.",
+    hi: "दूसरे शुल्क पर आयात कीमत और प्रति एकड़ मुनाफ़ा देखने के लिए स्लाइडर खिसकाएँ।",
+  },
+  importDuty: { en: "Import duty", hi: "आयात शुल्क" },
+  breakEvenDuty: { en: "Pays from duty of", hi: "इतने शुल्क से मुनाफ़ा" },
+  paysAtZero: { en: "pays even at 0%", hi: "0% पर भी मुनाफ़ा" },
+  dutyNote: {
+    en: "Assumes the world price (CIF) stays as it was over the last 12 months. Profit after full cost C2, with the state average yield and cost.",
+    hi: "मान लिया गया है कि विश्व कीमत (CIF) पिछले 12 महीनों जैसी रहे। पूरी लागत C2 के बाद मुनाफ़ा, राज्य की औसत उपज और लागत पर।",
+  },
   brief: { en: "Brief", hi: "सार" },
   briefTitle: { en: "Opportunity brief", hi: "अवसर सार" },
   briefLead: {

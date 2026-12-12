@@ -1,0 +1,92 @@
+---
+// "What if the import duty changes": recalculates the import price and profit per acre in the browser.
+import { STATE_NAME, t, inr, signedInr, type Lang, type Crop } from "../lib/i18n";
+import { landed, margin, STATES } from "../lib/data";
+
+interface Props { lang: Lang; crop: Crop }
+const { lang, crop } = Astro.props;
+
+const MAX_DUTY = 60;
+const rows = STATES.map((s) => ({ s, m: margin(crop, s) })).filter((r) => r.m?.import_inr_per_quintal != null);
+const price = rows[0]?.m?.import_inr_per_quintal;
+const l = landed[crop].find((x) => x.relation === "same" && x.landed_inr_per_quintal === price);
+
+// Profit moves by yield x price change; the CIF (world) price stays as it is today.
+const states = rows.map(({ s, m }) => ({
+  name: STATE_NAME[s][lang],
+  y: m!.yield_qtl_per_acre,
+  base: m!.margin_c2_at_import_inr_per_acre!,
+}));
+// Duty at which profit at the import price reaches zero (null: already pays at 0% duty).
+const breakEven = (st: (typeof states)[number]) => {
+  const be = (price! - st.base / st.y) / l!.cif_inr_per_quintal - 1;
+  return be <= 0 ? null : Math.ceil(be * 100);
+};
+const now = Math.round(l?.avg_duty_pct ?? 0);
+---
+{l && states.length > 0 && (
+  <section class="duty" data-cif={l.cif_inr_per_quintal} data-price={price} data-states={JSON.stringify(states)}>
+    <h2>{t(lang, "dutyTitle")}</h2>
+    <p class="muted">
+      {now === 0 ? t(lang, "dutyFreeNow") : t(lang, "dutyNow").replace("{n}", String(now))} {t(lang, "dutyLead")}
+    </p>
+    <label class="slider">
+      <span>{t(lang, "importDuty")}: <strong class="out-duty">{now}%</strong></span>
+      <input type="range" min="0" max={MAX_DUTY} step="1" value={now} aria-label={t(lang, "importDuty")} />
+    </label>
+    <p>{t(lang, "importPrice")}: <strong class="out-price">{inr(l.landed_inr_per_quintal)}</strong> {t(lang, "perQuintal")}</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{t(lang, "state")}</th>
+            <th class="n">{t(lang, "marginImport")}</th>
+            <th class="n">{t(lang, "breakEvenDuty")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {states.map((st, i) => {
+            const v = st.base;   // today's exact duty; the slider shows it rounded
+            const be = breakEven(st);
+            return (
+              <tr>
+                <td>{st.name}</td>
+                <td class={`n out-margin ${v < 0 ? "neg" : ""}`} data-i={i}>{signedInr(v)}</td>
+                <td class="n">{be == null ? t(lang, "paysAtZero") : `${be}%`}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{t(lang, "dutyNote")}</p>
+  </section>
+)}
+
+<script>
+  const nf = new Intl.NumberFormat("en-IN");
+  const signed = (n: number) => `${n < 0 ? "−" : "+"}₹${nf.format(Math.abs(Math.round(n)))}`;
+  document.querySelectorAll<HTMLElement>(".duty").forEach((box) => {
+    const cif = Number(box.dataset.cif);
+    const price = Number(box.dataset.price);
+    const states: { y: number; base: number }[] = JSON.parse(box.dataset.states!);
+    const input = box.querySelector("input")!;
+    input.addEventListener("input", () => {
+      const duty = Number(input.value);
+      const p = cif * (1 + duty / 100);
+      box.querySelector(".out-duty")!.textContent = `${duty}%`;
+      box.querySelector(".out-price")!.textContent = `₹${nf.format(Math.round(p))}`;
+      box.querySelectorAll<HTMLElement>(".out-margin").forEach((cell) => {
+        const st = states[Number(cell.dataset.i)];
+        const v = st.base + st.y * (p - price);
+        cell.textContent = signed(v);
+        cell.classList.toggle("neg", v < 0);
+      });
+    });
+  });
+</script>
+
+<style>
+  .slider { display: block; margin: 12px 0; }
+  .slider input { width: 100%; max-width: 420px; display: block; accent-color: var(--leaf); }
+</style>
