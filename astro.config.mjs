@@ -1,7 +1,14 @@
 import { defineConfig } from "astro/config";
+import amplify from "@aws-amplifygen3/adapter-astro";
 
-// Static build: every page is generated from data/*.json at build time, no server.
+// Brief settings (see .env.example) come from .env on your computer and from the Amplify environment when deployed.
+try {
+  process.loadEnvFile();
+} catch {}
+
+// Pages are generated from data/*.json at build time; only the brief page runs on the server.
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
+  adapter: amplify(),
 });
