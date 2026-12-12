@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-name:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branch must be named f-xxxx-xxx
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          printf '%s\n' "$BRANCH" | grep -Eq '^f-[a-z0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$' \
+            || { echo "::error::Branch '$BRANCH' must match f-xxxx-xxx (example: f-0001-eu-market)"; exit 1; }
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Pipeline scripts compile
+        run: python -m compileall -q pipeline
