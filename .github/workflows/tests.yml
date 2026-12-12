@@ -2,6 +2,7 @@ name: tests
 
 on:
   pull_request:
+  workflow_dispatch:   # started by data-refresh, whose own pull requests don't trigger workflows
   push:
     branches: [main]
 
