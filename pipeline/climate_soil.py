@@ -21,7 +21,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; importgap/0.1)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; fasalfit/0.1)"}
 POWER = "https://power.larc.nasa.gov/api/temporal/climatology/point"
 SOIL = "https://rest.isric.org/soilgrids/v2.0/properties/query"
 SOIL_PAUSE_S = 13   # stays under 5 calls a minute

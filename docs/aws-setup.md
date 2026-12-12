@@ -1,6 +1,6 @@
 # AWS setup
 
-ImportGap uses AWS only for the FPO brief and, later, for hosting. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
+FasalFit uses AWS only for the FPO brief and, later, for hosting. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
 
 | Part | Service | Status |
 |---|---|---|

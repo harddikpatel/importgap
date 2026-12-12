@@ -26,7 +26,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://tradestat.commerce.gov.in/meidb/commodity_wise_all_countries_import"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; importgap/0.1)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; fasalfit/0.1)"}
 MONTHS_BACK = 12
 PAUSE_S = 1.0                       # be polite to the government server
 MEASURES = {"qty_kg": 2, "value_inr_cr": 3}   # form option values: 2 = quantity, 3 = Rs crore

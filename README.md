@@ -1,6 +1,8 @@
-# ImportGap
+# FasalFit
 
-India imports large amounts of crops its own districts could grow, such as edible oils, pulses, cashew and dates. ImportGap links what India imports to what a district can grow and whether growing it pays, so that Farmer Producer Organisations (FPOs) can build a business case for a bank.
+Grow what India imports.
+
+India imports large amounts of crops its own districts could grow, such as edible oils, pulses, cashew and dates. FasalFit links what India imports to what a district can grow and whether growing it pays, so that Farmer Producer Organisations (FPOs) can build a business case for a bank.
 
 Status: in development. First focus: Gujarat, Maharashtra and Madhya Pradesh, in English and Hindi.
 

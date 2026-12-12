@@ -11,7 +11,7 @@ const other: Lang = lang === "en" ? "hi" : "en";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | ImportGap</title>
+    <title>{title} | FasalFit</title>
     <meta name="description" content={t(lang, "tagline")} />
     <link rel="alternate" hreflang={other} href={`/${other}/${path}`} />
     <slot name="head" />
@@ -19,7 +19,7 @@ const other: Lang = lang === "en" ? "hi" : "en";
   <body>
     <header>
       <div class="wrap bar">
-        <a class="brand" href={`/${lang}/`}>ImportGap</a>
+        <a class="brand" href={`/${lang}/`}>FasalFit</a>
         <nav>
           <a href={`/${lang}/sources/`}>{t(lang, "sources")}</a>
           <a class="lang" href={`/${other}/${path}`} lang={other}>{other === "hi" ? "हिन्दी" : "English"}</a>

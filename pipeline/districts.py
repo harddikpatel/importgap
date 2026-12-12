@@ -23,7 +23,7 @@ import shapely
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; importgap/0.1)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; fasalfit/0.1)"}
 
 LGD_META = "https://ramseraph.github.io/opendata/lgd/data/metadata.json"
 BOUNDARIES = "https://github.com/ramSeraph/indian_admin_boundaries/releases/download/districts/LGD_Districts.parquet"

@@ -1,6 +1,6 @@
 # Import duty: how rates stay current
 
-ImportGap shows what imported produce costs after duty ("landed price"). A wrong duty means a wrong landed price, and a wrong number in a bank-ready brief costs more than a few days' delay. This page describes where duty rates come from, how a change reaches the app, and who does what.
+FasalFit shows what imported produce costs after duty ("landed price"). A wrong duty means a wrong landed price, and a wrong number in a bank-ready brief costs more than a few days' delay. This page describes where duty rates come from, how a change reaches the app, and who does what.
 
 ## 1. Where duty rates come from
 
@@ -15,7 +15,7 @@ There is no official API or table that gives "the duty today" for an HS code. Th
 | Import policy: free / restricted, and duty-free windows (e.g. tur and urad until 31 Mar 2027) | DGFT, Ministry of Commerce | dgft.gov.in | PDF notifications |
 | Lower or zero duty for trade-agreement partners (DFTP for least-developed countries, SAFTA, India-UAE CEPA) | CBIC / Ministry of Commerce | Agreement-specific notifications | PDF notifications |
 
-Trade sites (aggregators) combine these into one rate per HS code. They are convenient, but they can lag behind new notifications. ImportGap uses them only as a fallback, marked `low` confidence.
+Trade sites (aggregators) combine these into one rate per HS code. They are convenient, but they can lag behind new notifications. FasalFit uses them only as a fallback, marked `low` confidence.
 
 ## 2. Where rates live in the repo
 
