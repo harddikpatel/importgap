@@ -1,0 +1,71 @@
+---
+// Rendered on request. A GET only shows the button; the model runs on the POST, so link crawlers never start it.
+import Base from "../../../../layouts/Base.astro";
+import { LANGS, CROPS, CROP_NAME, t, type Lang, type Crop } from "../../../../lib/i18n";
+import { districts } from "../../../../lib/data";
+import { enabled, facts, writeBrief } from "../../../../lib/brief";
+import { ready, getBrief, saveBrief, takeSlot } from "../../../../lib/briefStore";
+
+export const prerender = false;
+
+const { lang, lgd, crop } = Astro.params as { lang: Lang; lgd: string; crop: Crop };
+const d = districts.find((x) => x.lgd_code === lgd);
+if (!LANGS.includes(lang) || !CROPS.includes(crop) || !d) return new Response("Not found", { status: 404 });
+
+// A saved brief is shown on GET and POST; a new one is made only on POST, within the daily limit.
+// If S3 cannot be read, the page still opens, with new briefs switched off.
+let brief: string | null = null;
+let error: string | null = null;
+let storeOk = ready();
+try {
+  brief = await getBrief(lgd, crop, lang);
+} catch (e) {
+  console.error("brief store read failed", lgd, crop, lang, e);
+  storeOk = false;
+}
+if (!brief && Astro.request.method === "POST") {
+  if (!enabled() || !storeOk) {
+    error = t(lang, "briefOff");
+  } else {
+    try {
+      if (!(await takeSlot())) {
+        error = t(lang, "briefLimit");
+      } else {
+        brief = await writeBrief(lang, facts(lgd, crop, lang)!);
+        // The brief is shown even if saving it fails; the next visitor then makes it again.
+        await saveBrief(lgd, crop, lang, brief).catch((e) => console.error("brief save failed", lgd, crop, lang, e));
+      }
+    } catch (e) {
+      console.error("brief failed", lgd, crop, lang, e);
+      error = t(lang, "briefFailed");
+    }
+  }
+}
+const blocks = (brief ?? "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
+---
+<Base lang={lang} title={`${CROP_NAME[crop][lang]}, ${d.name}`} path={`brief/${lgd}/${crop}/`}>
+  <meta name="robots" content="noindex" slot="head" />
+  <p class="muted no-print"><a href={`/${lang}/district/${lgd}/`}>{d.name}</a> / {CROP_NAME[crop][lang]}</p>
+  <h1>{t(lang, "briefTitle")}: {CROP_NAME[crop][lang]}, {d.name}</h1>
+
+  {brief ? (
+    <article class="brief">
+      {blocks.map((b) => (b.startsWith("## ") ? <h2>{b.slice(3)}</h2> : <p>{b}</p>))}
+    </article>
+  ) : (
+    <form method="post" class="no-print">
+      <p>{t(lang, "briefLead")}</p>
+      {error && <p class="neg">{error}</p>}
+      <button type="submit">{t(lang, "briefMake")}</button>
+    </form>
+  )}
+  <p class="note">{t(lang, "briefNote")}</p>
+  {brief && <button class="no-print" onclick="window.print()">{t(lang, "briefPrint")}</button>}
+</Base>
+
+<style>
+  .brief h2 { font-size: 1.1rem; margin: 18px 0 4px; }
+  .brief p { margin: 0 0 8px; }
+  button { background: var(--leaf); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; cursor: pointer; }
+  @media print { .no-print, header, footer { display: none; } }
+</style>

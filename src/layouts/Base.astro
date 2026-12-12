@@ -14,6 +14,7 @@ const other: Lang = lang === "en" ? "hi" : "en";
     <title>{title} | ImportGap</title>
     <meta name="description" content={t(lang, "tagline")} />
     <link rel="alternate" hreflang={other} href={`/${other}/${path}`} />
+    <slot name="head" />
   </head>
   <body>
     <header>
