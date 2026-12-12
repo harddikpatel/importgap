@@ -43,7 +43,7 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
     put("district_topsoil_ph", c.soil_ph);
   }
   const [y, mo] = importsLatest.split("-");
-  Object.assign(numbers, { district: d.name, state: d.state, crop: CROP_NAME[crop][lang], import_data_up_to: `${MONTHS[lang][Number(mo) - 1]} ${y}` });
+  Object.assign(numbers, { district: d.name, state: d.state, crop: CROP_NAME[crop][lang], season: season(crop), import_data_up_to: `${MONTHS[lang][Number(mo) - 1]} ${y}` });
 
   const flows = imports[crop].map((r, i) => {
     const p = r.form.replace(/[^a-z]+/gi, "_").toLowerCase();
@@ -84,9 +84,8 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
 
   return {
     numbers,
-    // District, state, crop and countries are in numbers as {names}.
+    // District, state, crop, season and countries are in numbers as {names}.
     facts: {
-      season: season(crop),
       imports: flows,
       growing_fit: f?.overall ?? "no data",
       fit_factors: f?.factors,
