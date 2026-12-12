@@ -1,0 +1,85 @@
+---
+import Base from "../../../layouts/Base.astro";
+import FitChip from "../../../components/FitChip.astro";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, t, num, signedInr, type Lang } from "../../../lib/i18n";
+import { districts, climate, fit, margin, importValueCr, season } from "../../../lib/data";
+
+export const getStaticPaths = () =>
+  LANGS.flatMap((lang) => districts.map((d) => ({ params: { lang, lgd: d.lgd_code }, props: { d } })));
+
+const lang = Astro.params.lang as Lang;
+const { d } = Astro.props;
+const c = climate.get(d.lgd_code);
+const fits = fit.get(d.lgd_code);
+const RANK: Record<string, number> = { optimal: 0, climate_ok: 1, possible: 2, needs_irrigation: 3, unsuitable: 4 };
+const rows = [...CROPS].sort((a, b) => (RANK[fits?.[a]?.overall ?? ""] ?? 9) - (RANK[fits?.[b]?.overall ?? ""] ?? 9));
+const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v));
+---
+<Base lang={lang} title={d.name} path={`district/${d.lgd_code}/`}>
+  <p class="muted"><a href={`/${lang}/`}>{t(lang, "backHome")}</a> / {STATE_NAME[d.state][lang]}</p>
+  <h1>{d.name}</h1>
+
+  <h2>{t(lang, "crops")}</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>{lang === "en" ? "Crop" : "फ़सल"}</th>
+          <th>{t(lang, "season")}</th>
+          <th>{t(lang, "fit")}</th>
+          <th class="n">{t(lang, "marginMsp")}<br />{t(lang, "perAcre")}</th>
+          <th class="n">{t(lang, "marginImport")}<br />{t(lang, "perAcre")}</th>
+          <th class="n">{t(lang, "imports12m")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((crop) => {
+          const m = margin(crop, d.state);
+          return (
+            <tr>
+              <td><a href={`/${lang}/crop/${crop}/`}>{CROP_NAME[crop][lang]}</a></td>
+              <td>{SEASON[season(crop)][lang]}</td>
+              <td><FitChip fit={fits?.[crop]?.overall ?? "none"} lang={lang} /></td>
+              <td class={`n ${(m?.margin_c2_at_msp_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
+                {money(m?.margin_c2_at_msp_inr_per_acre)}
+                {m && m.cost_basis !== d.state && <div class="muted small">{t(lang, "allIndiaCost")}</div>}
+              </td>
+              <td class={`n ${(m?.margin_c2_at_import_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
+                {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
+              </td>
+              <td class="n">₹{num(importValueCr(crop))} {t(lang, "crore")}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{t(lang, "marginNote")}</p>
+
+  <h2>{t(lang, "climateSoil")}</h2>
+  {c && (
+    <dl class="facts">
+      <div><dt>{t(lang, "rainAnnual")}</dt><dd>{num(c.rain_annual_mm)} {t(lang, "mm")}</dd></div>
+      <div><dt>{t(lang, "rainKharif")}</dt><dd>{num(c.rain_kharif_mm)} {t(lang, "mm")}</dd></div>
+      <div><dt>{t(lang, "tempKharif")}</dt><dd>{c.temp_kharif_c} °C</dd></div>
+      <div><dt>{t(lang, "tempRabi")}</dt><dd>{c.temp_rabi_c} °C</dd></div>
+      {c.soil_ph != null ? (
+        <>
+          <div><dt>{t(lang, "soilPh")}</dt><dd>{c.soil_ph}</dd></div>
+          <div><dt>{t(lang, "texture")}</dt><dd>{TEXTURE[c.texture as string]?.[lang]}</dd></div>
+        </>
+      ) : (
+        <div><dt>{t(lang, "texture")}</dt><dd class="muted">{t(lang, "noSoil")}</dd></div>
+      )}
+    </dl>
+  )}
+  <p class="note">{t(lang, "kvk")}</p>
+</Base>
+
+<style>
+  .small { font-size: 0.8rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 0; }
+  .facts div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .facts dt { color: var(--muted); font-size: 0.85rem; }
+  .facts dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 600; }
+</style>

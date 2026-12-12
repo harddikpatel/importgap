@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import DistrictMap from "../../components/DistrictMap.astro";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, t, num, type Lang } from "../../lib/i18n";
+import { districts, fit, STATES, totalImportCr, importValueCr, importTonnes, importVsMsp } from "../../lib/data";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+// Map colour: how many of the 8 field crops are a good fit in the district.
+const FIELD = CROPS.filter((c) => c !== "cashew" && c !== "dates");
+const goodCount = (lgd: string) => FIELD.filter((c) => fit.get(lgd)?.[c]?.overall === "optimal").length;
+const SHADES = ["#e9e4da", "#d6dcc0", "#b9c99a", "#94b172", "#6d954f", "#4b7a3a", "#2f5d3a"];
+const shade = (n: number) => SHADES[Math.min(SHADES.length - 1, Math.round((n / FIELD.length) * (SHADES.length - 1)))];
+const legend = lang === "en" ? "Number of field crops that are a good fit" : "अच्छे मेल वाली खेत फ़सलों की संख्या";
+---
+<Base lang={lang} title={t(lang, "tagline")} path="">
+  <h1>{t(lang, "tagline")}</h1>
+  <p>{t(lang, "heroLead")}</p>
+  <p class="big">₹{num(totalImportCr)} {t(lang, "crore")}</p>
+
+  <h2>{t(lang, "crops")}</h2>
+  <div class="grid">
+    {CROPS.map((c) => {
+      const pct = importVsMsp(c);
+      return (
+        <a class="card" href={`/${lang}/crop/${c}/`}>
+          <h3>{CROP_NAME[c][lang]}</h3>
+          <div>₹{num(importValueCr(c))} {t(lang, "crore")} · {num(importTonnes(c))} {t(lang, "tonnes")}</div>
+          {pct != null && (
+            <div class="muted">
+              {t(lang, "importPrice")} <span class={pct < 0 ? "neg" : "pos"}>{pct > 0 ? "+" : ""}{pct}%</span> {t(lang, "vsMsp")}
+            </div>
+          )}
+        </a>
+      );
+    })}
+  </div>
+
+  <h2>{t(lang, "pickDistrict")}</h2>
+  <p class="muted">{t(lang, "pickDistrictHint")}</p>
+  <DistrictMap lang={lang} colour={(lgd) => shade(goodCount(lgd))} label={legend}>
+    <figcaption class="legend">
+      <span>{legend}:</span>
+      <span><i style={`background:${shade(0)}`}></i> 0</span>
+      <span><i style={`background:${shade(4)}`}></i> 4</span>
+      <span><i style={`background:${shade(8)}`}></i> 8</span>
+    </figcaption>
+  </DistrictMap>
+
+  {STATES.map((s) => (
+    <section>
+      <h2>{STATE_NAME[s][lang]}</h2>
+      <ul class="districts">
+        {districts.filter((d) => d.state === s).map((d) => (
+          <li><a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; }
+  .districts { columns: 4 160px; padding-left: 18px; margin: 0; }
+  .districts li { break-inside: avoid; }
+</style>

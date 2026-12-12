@@ -1,0 +1,120 @@
+---
+import Base from "../../../layouts/Base.astro";
+import DistrictMap from "../../../components/DistrictMap.astro";
+import FitChip from "../../../components/FitChip.astro";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, FORM_NAME, FIT, SEASON, t, num, inr, signedInr, type Lang, type Crop } from "../../../lib/i18n";
+import { imports, landed, fit, margin, districts, STATES, season, importsWindow } from "../../../lib/data";
+
+export const getStaticPaths = () => LANGS.flatMap((lang) => CROPS.map((crop) => ({ params: { lang, crop } })));
+
+const lang = Astro.params.lang as Lang;
+const crop = Astro.params.crop as Crop;
+const fitOf = (lgd: string) => fit.get(lgd)?.[crop]?.overall ?? "none";
+const keys = [...new Set(districts.map((d) => fitOf(d.lgd_code)))].sort(
+  (a, b) => Object.keys(FIT).indexOf(a) - Object.keys(FIT).indexOf(b),
+);
+const good = districts.filter((d) => fitOf(d.lgd_code) === "optimal");
+const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v));
+---
+<Base lang={lang} title={CROP_NAME[crop][lang]} path={`crop/${crop}/`}>
+  <p class="muted"><a href={`/${lang}/`}>{t(lang, "backHome")}</a> / {SEASON[season(crop)][lang]}</p>
+  <h1>{CROP_NAME[crop][lang]}</h1>
+
+  <h2>{t(lang, "imports12m")} <span class="muted small">({importsWindow})</span></h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="n">{t(lang, "tonnes")}</th>
+          <th class="n">₹ {t(lang, "crore")}</th>
+          <th class="n">{t(lang, "landedPrice")}<br />{t(lang, "perQuintal")}</th>
+          <th class="n">{t(lang, "msp")}</th>
+          <th>{t(lang, "topCountries")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {imports[crop].map((r, i) => {
+          const l = landed[crop][i];
+          return (
+            <tr>
+              <td>{FORM_NAME[r.form]?.[lang] ?? r.form}</td>
+              <td class="n">{num(r.tonnes_12m)}</td>
+              <td class="n">{num(r.value_inr_cr_12m)}</td>
+              <td class="n">{inr(l.landed_inr_per_quintal)}</td>
+              <td class="n">
+                {l.msp_inr_per_quintal == null ? "–" : (
+                  <>
+                    {inr(l.msp_inr_per_quintal)}
+                    <div class={`small ${l.landed_vs_msp_pct < 0 ? "neg" : "pos"}`}>
+                      {lang === "en" ? "import" : "आयात"} {l.landed_vs_msp_pct > 0 ? "+" : ""}{l.landed_vs_msp_pct}%
+                    </div>
+                  </>
+                )}
+              </td>
+              <td>{r.top_countries.slice(0, 3).map((c: any) => `${c.country} ${c.share_pct}%`).join(", ")}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  {season(crop) !== "perennial" && (
+    <>
+      <h2>{t(lang, "byState")}</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t(lang, "state")}</th>
+              <th class="n">{t(lang, "marginMsp")}</th>
+              <th class="n">{t(lang, "marginImport")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {STATES.map((s) => {
+              const m = margin(crop, s);
+              return (
+                <tr>
+                  <td>
+                    {STATE_NAME[s][lang]}
+                    {m && m.cost_basis !== s && <div class="muted small">{t(lang, "allIndiaCost")}</div>}
+                  </td>
+                  <td class={`n ${(m?.margin_c2_at_msp_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>{money(m?.margin_c2_at_msp_inr_per_acre)}</td>
+                  <td class={`n ${(m?.margin_c2_at_import_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
+                    {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{t(lang, "marginNote")}</p>
+    </>
+  )}
+
+  <h2>{t(lang, "whereItFits")}</h2>
+  <DistrictMap lang={lang} colour={(lgd) => `var(--fit-${fitOf(lgd)})`} label={`${CROP_NAME[crop][lang]}: ${t(lang, "whereItFits")}`}>
+    <figcaption class="legend">
+      {keys.map((k) => (
+        <span><FitChip fit={k} lang={lang} /> {districts.filter((d) => fitOf(d.lgd_code) === k).length}</span>
+      ))}
+    </figcaption>
+  </DistrictMap>
+  {good.length > 0 && (
+    <p>
+      <strong>{FIT.optimal[lang]}:</strong>{" "}
+      {good.map((d, i) => (
+        <>{i > 0 && ", "}<a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></>
+      ))}
+    </p>
+  )}
+  <p class="note">{t(lang, "kvk")}</p>
+</Base>
+
+<style>
+  .small { font-size: 0.8rem; font-weight: normal; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); }
+</style>

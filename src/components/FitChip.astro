@@ -1,0 +1,8 @@
+---
+import { FIT, type Lang } from "../lib/i18n";
+
+interface Props { fit: string; lang: Lang }
+const { fit, lang } = Astro.props;
+const key = FIT[fit] ? fit : "none";
+---
+<span class={`chip ${key}`} style={`background: var(--fit-${key})`}>{FIT[key][lang]}</span>

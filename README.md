@@ -15,4 +15,14 @@ Launch crops: soybean, sunflower, groundnut, mustard, tur, chana, masoor, urad, 
 
 ## How to use
 
-Not yet available. A public web link will be added here once the first version is live.
+A public web link will be added here once the first version is live.
+
+To run the site on your computer (Node.js 24 or later):
+
+```bash
+npm install
+npm run dev      # opens on http://localhost:4321/en/ (Hindi: /hi/)
+npm run build    # static site in dist/
+```
+
+The site reads the JSON files in `data/`, which the Python scripts in `pipeline/` produce.

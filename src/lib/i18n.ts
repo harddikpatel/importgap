@@ -1,0 +1,121 @@
+// UI text in English and Hindi. District names stay in English (LGD names).
+export const LANGS = ["en", "hi"] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const CROPS = ["tur", "urad", "chana", "masoor", "soybean", "groundnut", "mustard", "sunflower", "cashew", "dates"] as const;
+export type Crop = (typeof CROPS)[number];
+
+export const CROP_NAME: Record<Crop, Record<Lang, string>> = {
+  tur: { en: "Tur (arhar)", hi: "तुअर (अरहर)" },
+  urad: { en: "Urad", hi: "उड़द" },
+  chana: { en: "Chana (gram)", hi: "चना" },
+  masoor: { en: "Masoor (lentil)", hi: "मसूर" },
+  soybean: { en: "Soybean", hi: "सोयाबीन" },
+  groundnut: { en: "Groundnut", hi: "मूंगफली" },
+  mustard: { en: "Mustard", hi: "सरसों" },
+  sunflower: { en: "Sunflower", hi: "सूरजमुखी" },
+  cashew: { en: "Cashew", hi: "काजू" },
+  dates: { en: "Dates", hi: "खजूर" },
+};
+
+export const STATE_NAME: Record<string, Record<Lang, string>> = {
+  Gujarat: { en: "Gujarat", hi: "गुजरात" },
+  Maharashtra: { en: "Maharashtra", hi: "महाराष्ट्र" },
+  "Madhya Pradesh": { en: "Madhya Pradesh", hi: "मध्य प्रदेश" },
+};
+
+export const FORM_NAME: Record<string, Record<Lang, string>> = {
+  grain: { en: "grain", hi: "दाना" },
+  seed: { en: "seed", hi: "बीज" },
+  oil: { en: "oil", hi: "तेल" },
+  kernel: { en: "kernel", hi: "गिरी" },
+  raw_nut: { en: "raw nut", hi: "कच्चा काजू" },
+  fruit: { en: "fruit", hi: "फल" },
+};
+
+export const FIT: Record<string, Record<Lang, string>> = {
+  optimal: { en: "Good fit", hi: "अच्छा मेल" },
+  possible: { en: "Possible", hi: "संभव" },
+  needs_irrigation: { en: "Needs irrigation", hi: "सिंचाई ज़रूरी" },
+  unsuitable: { en: "Not suited", hi: "उपयुक्त नहीं" },
+  climate_ok: { en: "Climate fits", hi: "जलवायु अनुकूल" },
+  none: { en: "No data", hi: "डेटा नहीं" },
+};
+
+const T = {
+  site: { en: "ImportGap", hi: "ImportGap" },
+  tagline: {
+    en: "What India imports, and which districts could grow it instead",
+    hi: "भारत क्या आयात करता है, और कौन से ज़िले उसे यहीं उगा सकते हैं",
+  },
+  heroLead: {
+    en: "In the last 12 months India paid this much for imports of 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow:",
+    hi: "पिछले 12 महीनों में भारत ने उन 10 फ़सलों के आयात पर इतना ख़र्च किया, जिन्हें गुजरात, महाराष्ट्र और मध्य प्रदेश के किसान उगा सकते हैं:",
+  },
+  crore: { en: "crore", hi: "करोड़" },
+  pickDistrict: { en: "Pick your district", hi: "अपना ज़िला चुनें" },
+  pickDistrictHint: {
+    en: "Tap a district on the map, or choose it from the list below.",
+    hi: "नक्शे पर ज़िला दबाएँ, या नीचे की सूची से चुनें।",
+  },
+  crops: { en: "Crops", hi: "फ़सलें" },
+  imports12m: { en: "Imports, last 12 months", hi: "आयात, पिछले 12 महीने" },
+  tonnes: { en: "tonnes", hi: "टन" },
+  landedPrice: { en: "Landed price (with duty)", hi: "पहुँच कीमत (शुल्क सहित)" },
+  msp: { en: "MSP", hi: "एमएसपी" },
+  vsMsp: { en: "vs MSP", hi: "एमएसपी की तुलना में" },
+  importPrice: { en: "Import price", hi: "आयात कीमत" },
+  perQuintal: { en: "per quintal", hi: "प्रति क्विंटल" },
+  perAcre: { en: "per acre", hi: "प्रति एकड़" },
+  topCountries: { en: "Main source countries", hi: "मुख्य स्रोत देश" },
+  fit: { en: "Can it grow here?", hi: "क्या यहाँ उग सकती है?" },
+  marginMsp: { en: "Profit at MSP", hi: "एमएसपी पर मुनाफ़ा" },
+  marginImport: { en: "Profit at import price", hi: "आयात कीमत पर मुनाफ़ा" },
+  marginNote: {
+    en: "Profit per acre after full cost (CACP cost C2: paid-out costs, family labour, land rent and interest), using the state average yield and cost. The import price is shown only where imports exceed 50,000 tonnes a year.",
+    hi: "पूरी लागत (CACP लागत C2: नकद ख़र्च, पारिवारिक श्रम, ज़मीन का किराया और ब्याज) के बाद प्रति एकड़ मुनाफ़ा, राज्य की औसत उपज और लागत पर। आयात कीमत तभी दिखाई गई है जब आयात साल में 50,000 टन से ज़्यादा है।",
+  },
+  allIndiaCost: { en: "All India cost", hi: "अखिल भारतीय लागत" },
+  climateSoil: { en: "Climate and soil", hi: "जलवायु और मिट्टी" },
+  rainAnnual: { en: "Rain per year", hi: "सालाना बारिश" },
+  rainKharif: { en: "Rain, June to September", hi: "बारिश, जून से सितंबर" },
+  tempKharif: { en: "Mean temperature, kharif", hi: "औसत तापमान, ख़रीफ़" },
+  tempRabi: { en: "Mean temperature, rabi", hi: "औसत तापमान, रबी" },
+  soilPh: { en: "Topsoil pH", hi: "ऊपरी मिट्टी का pH" },
+  texture: { en: "Soil texture", hi: "मिट्टी की बनावट" },
+  noSoil: { en: "No soil data at the district centre (built-up land)", hi: "ज़िले के केंद्र पर मिट्टी का डेटा नहीं (शहरी ज़मीन)" },
+  kvk: {
+    en: "This is a first check from long-term averages at one point in the district. Check with your Krishi Vigyan Kendra (KVK) before you decide.",
+    hi: "यह ज़िले के एक बिंदु के दीर्घकालीन औसत पर आधारित पहली जाँच है। फ़ैसला लेने से पहले अपने कृषि विज्ञान केंद्र (KVK) से सलाह लें।",
+  },
+  whereItFits: { en: "Where it can grow", hi: "कहाँ उग सकती है" },
+  byState: { en: "Profit per acre by state", hi: "राज्यवार प्रति एकड़ मुनाफ़ा" },
+  state: { en: "State", hi: "राज्य" },
+  season: { en: "Season", hi: "मौसम" },
+  sources: { en: "Sources", hi: "स्रोत" },
+  dataAsOf: { en: "Imports up to", hi: "आयात डेटा" },
+  backHome: { en: "All districts", hi: "सभी ज़िले" },
+  noImportPrice: { en: "small imports", hi: "कम आयात" },
+  mm: { en: "mm", hi: "मिमी" },
+} as const;
+
+export type Key = keyof typeof T;
+export const t = (lang: Lang, key: Key): string => T[key][lang];
+
+export const TEXTURE: Record<string, Record<Lang, string>> = {
+  heavy: { en: "heavy (clay)", hi: "भारी (चिकनी)" },
+  medium: { en: "medium (loam)", hi: "मध्यम (दोमट)" },
+  light: { en: "light (sandy)", hi: "हल्की (रेतीली)" },
+};
+
+export const SEASON: Record<string, Record<Lang, string>> = {
+  kharif: { en: "Kharif", hi: "ख़रीफ़" },
+  rabi: { en: "Rabi", hi: "रबी" },
+  perennial: { en: "Tree crop", hi: "बहुवर्षीय" },
+};
+
+// Indian digit grouping (12,34,567) for both languages.
+const nf = new Intl.NumberFormat("en-IN");
+export const num = (n: number) => nf.format(Math.round(n));
+export const inr = (n: number) => `₹${nf.format(Math.round(n))}`;
+export const signedInr = (n: number) => `${n < 0 ? "−" : "+"}₹${nf.format(Math.abs(Math.round(n)))}`;
