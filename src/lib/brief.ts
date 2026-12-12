@@ -7,6 +7,7 @@ import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
 import { generateText } from "ai";
 import { CROP_NAME, type Crop, type Lang } from "./i18n";
 import { districts, climate, fit, imports, landed, margin, season, importsLatest } from "./data";
+import { fill } from "./fill";
 
 const env = process.env;
 export const enabled = () => env.BRIEFS_ENABLED !== "false" && !!env.BEDROCK_MODEL_ID && !!env.BEDROCK_REGION;
@@ -42,7 +43,7 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
     put("district_topsoil_ph", c.soil_ph);
   }
   const [y, mo] = importsLatest.split("-");
-  Object.assign(numbers, { district: d.name, state: d.state, crop: CROP_NAME[crop][lang], import_data_up_to: `${MONTHS[lang][Number(mo) - 1]} ${y}` });
+  Object.assign(numbers, { district: d.name, state: d.state, crop: CROP_NAME[crop][lang], season: season(crop), import_data_up_to: `${MONTHS[lang][Number(mo) - 1]} ${y}` });
 
   const flows = imports[crop].map((r, i) => {
     const p = r.form.replace(/[^a-z]+/gi, "_").toLowerCase();
@@ -57,11 +58,7 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
     });
     put(`${p}_landed_inr_per_quintal`, l?.landed_inr_per_quintal);
     put(`${p}_import_duty_pct`, l?.avg_duty_pct);
-    return {
-      form: r.form,
-      top_countries: r.top_countries.slice(0, 3).map((x: { country: string }) => x.country),
-      landed_price_known: l?.landed_inr_per_quintal != null,
-    };
+    return { form: r.form, landed_price_known: l?.landed_inr_per_quintal != null };
   });
 
   let money = null;
@@ -87,11 +84,8 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
 
   return {
     numbers,
+    // District, state, crop, season and countries are in numbers as {names}.
     facts: {
-      district: d.name,
-      state: d.state,
-      crop: CROP_NAME[crop][lang],
-      season: season(crop),
       imports: flows,
       growing_fit: f?.overall ?? "no data",
       fit_factors: f?.factors,
@@ -101,34 +95,8 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
   };
 }
 
-const fmt = (v: number | string) => (typeof v === "number" ? v.toLocaleString("en-IN") : v);
-const toNum = (s: string) =>
-  Number(s.replace(/[०-९]/g, (x) => String(x.charCodeAt(0) - 0x0966)).replace(/,/g, ""));
-
-// Fills {key} with its value and shows typed numbers that equal a data value in Indian grouping.
-// Returns null for an unknown {key} or a typed number that is not in the data ("12", as in 12 months, is allowed).
-export function fill(text: string, values: Record<string, number | string>) {
-  const known = new Map<number, number | string>();
-  for (const v of Object.values(values)) {
-    if (typeof v === "number") known.set(v, v);
-    else for (const s of v.match(/\d+/g) ?? []) known.set(Number(s), s);
-  }
-  known.set(12, "12");
-  let bad = false;
-  const out = text
-    .replace(/\{([a-z0-9_]+)\}/gi, (_, k: string) => {
-      if (!(k in values)) bad = true;
-      return `\u0000${k in values ? fmt(values[k]) : ""}\u0001`;
-    })
-    .replace(/(\u0000[^\u0001]*\u0001)|[0-9०-९]+(?:[.,][0-9०-९]+)*/g, (m, filled) => {
-      if (filled) return filled;
-      const v = known.get(toNum(m));
-      if (v == null) bad = true;
-      return v == null ? m : String(fmt(v));
-    });
-  if (bad || /[{}]/.test(out)) return null;
-  return out.replace(/[\u0000\u0001]/g, "");
-}
+// A model call that takes longer is given up, so the page never hangs.
+const TIMEOUT_MS = 25_000;
 
 const INSTRUCTIONS = {
   en: "Write in plain, simple English.",
@@ -145,6 +113,8 @@ export async function writeBrief(lang: Lang, b: NonNullable<ReturnType<typeof fa
     "Use only names that are in 'numbers'. Never round, convert or calculate a number (no 'million', no totals).",
     "Write the unit after the name: rupees per quintal, rupees per acre, tonnes, crore rupees, %, mm, degrees C.",
     "A name starting with loss_ is a loss: write 'a loss of {name}'. Do not add a minus sign.",
+    "Import figures are what came in over the past 12 months, not a forecast. Yield, cost and profit are averages for the whole state, not for this district.",
+    "Do not write about demand, future prices, forecasts or reasons for the imports; they are not in the facts.",
     "Use only these facts. Do not add any price, scheme name or claim that is not in them. If a fact is missing, say it is not known.",
     "Format: five sections, each starting with a line '## ' and a short heading:",
     "1 the import opportunity, 2 can it grow in this district, 3 money per acre (at MSP, at the import price, and the import duty from which growing pays, or that it pays even at zero duty),",
@@ -160,6 +130,7 @@ export async function writeBrief(lang: Lang, b: NonNullable<ReturnType<typeof fa
       maxOutputTokens: 1500,
       instructions,
       prompt: JSON.stringify(b),
+      abortSignal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const filled = fill(text, b.numbers);
     if (filled) return filled;
