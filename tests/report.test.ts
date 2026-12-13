@@ -13,7 +13,7 @@ const form = (fields: Record<string, string>) => {
 };
 
 test("knows the site's pages", () => {
-  for (const p of ["", "sources/", "crop/tur/", "district/532/", "brief/435/soybean/"]) assert.ok(known(p), p);
+  for (const p of ["", "sources/", "officer/", "crop/tur/", "district/532/", "brief/435/soybean/"]) assert.ok(known(p), p);
 });
 
 test("refuses pages that are not on the site", () => {
