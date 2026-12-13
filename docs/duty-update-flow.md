@@ -22,7 +22,7 @@ Trade sites (aggregators) combine these into one rate per HS code. They are conv
 | File | One row per | Key columns |
 |---|---|---|
 | `config/import_duty.csv` | HS code | `mfn_duty_pct` (all-in: BCD + AIDC + SWS), `valid_from`, `valid_to`, `confidence` (high / medium / low), `source` (notification or page URL), `note` |
-| `config/duty_free_origins.csv` | HS code x country | `scheme`, `source` |
+| `config/duty_free_origins.csv` | HS code x country | `scheme`, `confidence`, `source` |
 
 Confidence levels:
 
@@ -95,7 +95,7 @@ Why a person stays in the loop: notifications amend other notifications in legal
 | 1 | CSV maintained by hand, with source and confidence per row | Done |
 | 2 | Weekly duty watch + expiry warning (GitHub issues) | Planned |
 | 3 | Draft PR pre-filled from the notification PDF by a Bedrock model; owner approves | Idea |
-| 4 | Lower duty for trade-agreement partners (SAFTA, CEPA, all least-developed countries) | Planned |
+| 4 | Lower duty for trade-agreement partners (SAFTA, CEPA, all least-developed countries) | Partly done: zero-duty rows for DFTP (soybean) and SAFTA (Nepal oils); lower non-zero rates and CEPA planned |
 
 ## 8. Cost
 
