@@ -57,7 +57,9 @@ All pages except the brief are built at build time from the JSON files in `data/
 
 ## How to use
 
-The site runs on AWS Amplify Gen 3 in Asia Pacific (Mumbai). To run it on your computer (Node.js 24 or later):
+The site runs on AWS Amplify Gen 3 in Asia Pacific (Mumbai). Preview: https://preview-2qeb--fasalfit.amplify.app/en/ (Hindi: /hi/).
+
+To run it on your computer (Node.js 24 or later):
 
 ```bash
 npm install
