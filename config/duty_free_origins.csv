@@ -1,6 +1,8 @@
-hs_code,country,scheme,source
-12019000,NIGER,DFTP (least developed countries),https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
-12019000,TOGO,DFTP (least developed countries),https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
-12019000,BENIN,DFTP (least developed countries),https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
-12019000,MALAWI,DFTP (least developed countries),https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
-12019000,TANZANIA REP,DFTP (least developed countries),https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+hs_code,country,scheme,confidence,source
+12019000,NIGER,DFTP (least developed countries),high,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+12019000,TOGO,DFTP (least developed countries),high,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+12019000,BENIN,DFTP (least developed countries),high,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+12019000,MALAWI,DFTP (least developed countries),high,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+12019000,TANZANIA REP,DFTP (least developed countries),high,https://www.cnbcafrica.com/2026/niger-or-nigeria-india-probes-soybean-imports-over-suspected-tax-evasion-sources-say
+15079010,NEPAL,"SAFTA and India-Nepal Treaty of Trade (refined oil, Nepal origin)",medium,https://kathmandupost.com/money/2026/07/25/nepal-s-rs146-billion-edible-oil-exports-to-india-under-scrutiny-over-tariff-advantage
+15121910,NEPAL,"SAFTA and India-Nepal Treaty of Trade (refined oil, Nepal origin)",medium,https://kathmandupost.com/money/2026/07/25/nepal-s-rs146-billion-edible-oil-exports-to-india-under-scrutiny-over-tariff-advantage

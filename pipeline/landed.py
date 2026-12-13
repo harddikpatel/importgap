@@ -1,8 +1,8 @@
 """Landed price of imports: what imported produce costs in India after import duty.
 
 landed Rs/quintal = CIF value x (1 + duty) / quantity, over the last 12 months, per crop and form.
-Duty is applied row by row (HS code x source country): duty-free origins (e.g. least developed
-countries under DFTP) pay 0, everyone else the MFN rate. The landed price is left empty when
+Duty is applied row by row (HS code x source country): duty-free origins (least developed
+countries under DFTP, Nepal under SAFTA and the India-Nepal trade treaty) pay 0, everyone else the MFN rate. The landed price is left empty when
 less than MIN_COVERAGE of the import value has a known duty rate: no guessing.
 Where the crop has an MSP (minimum support price), the landed price is set against it.
 
@@ -39,7 +39,7 @@ def main() -> int:
     duty_rows = read_csv("config/import_duty.csv")
     duty = {r["hs_code"]: float(r["mfn_duty_pct"]) for r in duty_rows if r["mfn_duty_pct"]}
     conf = {r["hs_code"]: r["confidence"] for r in duty_rows}
-    free = {(r["hs_code"], r["country"]) for r in read_csv("config/duty_free_origins.csv")}
+    free = {(r["hs_code"], r["country"]): r["confidence"] for r in read_csv("config/duty_free_origins.csv")}
     msp = {(r["crop"], r["form"]): r for r in read_csv("config/msp.csv")}
 
     agg = defaultdict(lambda: {"kg": 0.0, "cr": 0.0, "cr_known": 0.0, "landed_cr": 0.0, "free_cr": 0.0, "unknown_hs": set(), "conf_cr": defaultdict(float)})
@@ -61,7 +61,7 @@ def main() -> int:
                 a["unknown_hs"].add(r["hs_code"])
             continue
         a["cr_known"] += cr
-        a["conf_cr"]["high" if rate == 0.0 and (r["hs_code"], r["country"]) in free else conf[r["hs_code"]]] += cr
+        a["conf_cr"][free.get((r["hs_code"], r["country"])) or conf[r["hs_code"]]] += cr
         a["landed_cr"] += cr * (1 + rate / 100)
 
     out = defaultdict(list)

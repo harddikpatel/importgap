@@ -31,7 +31,7 @@ Prices are from the AWS Price List API on 2026-12-12.
 |---|---|---|
 | `crop_hs_codes.csv` | HS-8 code: which crop and form (grain, oil, kernel) it is | `imports.py`, `landed.py` |
 | `import_duty.csv` | HS code: all-in duty, validity dates, confidence, source | `landed.py` (see [duty update flow](duty-update-flow.md)) |
-| `duty_free_origins.csv` | HS code and country with zero duty, and the scheme | `landed.py` |
+| `duty_free_origins.csv` | HS code and country with zero duty, the scheme and a confidence level | `landed.py` |
 | `msp.csv` | Crop and season: minimum support price | `landed.py`, `margins.py` |
 | `cost_of_cultivation.csv` | Crop and state: yield and cost of production (CACP) | `margins.py` |
 | `crop_requirements.csv` | Crop: temperature, rain, pH and soil ranges (FAO ECOCROP) | `suitability.py` |
