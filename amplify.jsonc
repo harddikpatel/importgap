@@ -1,0 +1,9 @@
+// App settings for `aws amplifygen3 deploy`. The app, its roles and integrations come from infra/app.yaml.
+{
+  "name": "fasalfit",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": ".amplify"
+  }
+}

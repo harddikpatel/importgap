@@ -1,24 +1,40 @@
 # AWS setup
 
-FasalFit uses AWS only for the FPO brief and, later, for hosting. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
+FasalFit uses AWS for hosting and for the FPO brief. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
 
 | Part | Service | Status |
 |---|---|---|
 | Brief storage and daily limit | Amazon S3 | In use |
 | Brief text | Amazon Bedrock | In use |
-| Hosting | AWS Amplify Gen 3 | Planned |
-| Cost alert | AWS Budgets | Planned |
+| Hosting | AWS Amplify Gen 3 | `infra/app.yaml` |
+| Cost alert | AWS Budgets | `infra/budget.yaml` |
 
-Every step below creates or changes something in your AWS account. Run each one only when you mean to.
+Every step below creates or changes something in your AWS account. Run each one only when you mean to. Run all commands in Git Bash from the repository root (the folder that has `infra/` and `amplify.jsonc`).
+
+## 0. Before you start
+
+| Need | Check |
+|---|---|
+| AWS CLI 2.43 or later (has `aws amplifygen3`) | `aws --version` |
+| Signed in to your account | `aws login`, then `aws sts get-caller-identity` |
+| Node.js 24 or later | `node --version` |
+| The repository, on the branch you want to deploy | `git status` |
+
+Set the values the later steps use:
+
+```bash
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+BUCKET=importgap-briefs-$ACCOUNT
+ROLE=arn:aws:iam::$ACCOUNT:role/fasalfit-cfn-deploy
+```
+
+First-time order: steps 1 to 6 once, in order. Later code changes need only step 6.
 
 ## 1. S3 bucket
 
 The bucket holds saved briefs (`briefs/`) and the daily counter (`limits/`). It must not be public.
 
 ```bash
-ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
-BUCKET=importgap-briefs-$ACCOUNT
-
 aws s3api create-bucket --bucket $BUCKET --region ap-south-1 \
   --create-bucket-configuration LocationConstraint=ap-south-1
 ```
@@ -60,30 +76,87 @@ Anthropic (Claude) models need a one-time use-case form per account:
 
 Source: [Amazon Bedrock model catalog](https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-model-catalog.html).
 
-## 3. Hosting on Amplify Gen 3 (planned)
+## 3. Amplify service role (once per account)
 
-The site builds with `@aws-amplifygen3/adapter-astro`: static pages plus one server route for the brief.
+Amplify Gen 3 uses the role `AmplifyGen3ServiceRole` to check the S3 bucket and the Bedrock model before it connects them to the app, and to deliver logs. `aws amplifygen3 create` makes it; this project creates the app with CloudFormation, so make it once yourself from the AWS role template. The template sets the path `/service-role/`, a trust policy for `amplifygen3.amazonaws.com` in your account, and the AWS managed policy `AmplifyGen3ServiceRolePolicy`.
+
+```bash
+aws iam acquire-role \
+  --template-arn arn:aws:iam::aws:role-template/amplifygen3.amazonaws.com/AmplifyGen3ServiceRole:1 \
+  --replacement-values '{"SourceAccountId":{"Values":["'$ACCOUNT'"]}}'
+aws iam get-role --role-name AmplifyGen3ServiceRole --query Role.Arn   # .../role/service-role/AmplifyGen3ServiceRole
+```
+
+Don't make it with `aws iam create-role`: a role with that name at another path blocks the template, and the app stack fails with `Unable to assume the role 'AmplifyGen3ServiceRole'`.
+
+## 4. CloudFormation deploy role (once per account)
+
+The stacks run with their own role, `fasalfit-cfn-deploy`, not with your sign-in. Only CloudFormation in your account can use it. It can manage only `fasalfit-*` IAM roles and policies, pass those roles and `AmplifyGen3ServiceRole` to Amplify, use the Amplify role template, manage Amplify Gen 3 in `ap-south-1` and the `fasalfit-monthly` budget. The files are in `infra/deploy-role/`; the account ID in them is this project's, so change it if you use another account.
+
+```bash
+aws iam create-role --role-name fasalfit-cfn-deploy --tags Key=app,Value=fasalfit \
+  --assume-role-policy-document file://infra/deploy-role/trust.json
+aws iam put-role-policy --role-name fasalfit-cfn-deploy --policy-name fasalfit-cfn-deploy \
+  --policy-document file://infra/deploy-role/policy.json
+sleep 15   # a new role takes a few seconds to work
+```
+
+Without it, stacks created with `aws login` credentials fail with `The security token included in the request is invalid`.
+
+## 5. Amplify app, roles and integrations (CloudFormation)
+
+`infra/app.yaml` creates the Amplify Gen 3 app `fasalfit` with its `preview` and `production` environments, one IAM role per environment, and the S3 and Bedrock integrations. The integrations set `BUCKET_NAME`, `BUCKET_REGION`, `BEDROCK_MODEL_ID` and `BEDROCK_REGION` in both environments.
+
+```bash
+aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-app --template-file infra/app.yaml \
+  --capabilities CAPABILITY_NAMED_IAM --role-arn "$ROLE" \
+  --parameter-overrides BriefsBucketName=$BUCKET --tags app=fasalfit
+```
+
+To see the plan first, add `--no-execute-changeset`, then run `aws cloudformation execute-change-set --region ap-south-1 --change-set-name <ARN it prints>`.
+
+Change app settings in `infra/app.yaml` and deploy the stack again. A change made with `aws amplifygen3 env edit` or in the console is undone by the next stack update.
+
+## 6. Deploy the site
 
 ```bash
 export AWS_AMPLIFY_TELEMETRY=0
-npm run build                                          # check the build locally first
-aws amplifygen3 create --region ap-south-1             # app with preview and production environments
-aws amplifygen3 deploy                                 # deploys to preview
-
-# Bucket from step 1: gives BUCKET_NAME and BUCKET_REGION
-aws amplifygen3 integration connect s3 --name briefs --id $BUCKET
-
-# Model as a system-defined inference profile: gives BEDROCK_MODEL_ID and BEDROCK_REGION
-aws amplifygen3 integration connect bedrock --name brief-model   --arn arn:aws:bedrock:ap-south-1:$ACCOUNT:inference-profile/apac.amazon.nova-lite-v1:0
+npm ci && npm run build                        # check the build locally first
+aws amplifygen3 deploy --region ap-south-1     # preview
 ```
 
-Both integrations connect to the `preview` environment unless `--env` is given. A deploy to production is a separate step (`aws amplifygen3 deploy -e production`).
+`deploy` reads `amplify.jsonc`, uploads the working tree without ignored files (`.env` is ignored), builds on Amplify and prints the Visit URL. It uploads uncommitted changes too, so commit first. The preview URL is public, so anyone with the link can make briefs up to the preview limit of 10 a day.
 
-The app's server code can only reach the resources of its integrations (default `scoped` mode). The managed firewall (AWS WAF managed rules) is on by default.
+Production, when the preview is checked:
 
-## 4. Cost alert (planned)
+```bash
+aws amplifygen3 deploy -e production --region ap-south-1
+```
 
-An AWS Budgets alert at $10 a month, by email.
+## 7. Cost alert
+
+`infra/budget.yaml` creates a $10 monthly cost budget with email alerts at 80% of actual spend and 100% of forecast spend. Budgets without actions are free.
+
+```bash
+aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-budget --template-file infra/budget.yaml \
+  --role-arn "$ROLE" --parameter-overrides AlertEmail=<your email>
+```
+
+## When a step fails
+
+| Message | Cause | Fix |
+|---|---|---|
+| `Invalid template path infra/app.yaml` | Wrong folder or a branch without `infra/` | `cd` to the repository root; `git status` shows the branch |
+| `The security token included in the request is invalid` | Stack ran with `aws login` credentials | Add `--role-arn "$ROLE"` (step 4) |
+| `Unable to assume the role 'AmplifyGen3ServiceRole'` | Service role missing or made by hand at path `/`, or the deploy role lacks a permission. CloudTrail in `us-east-1` shows `AcquireRole` `AccessDenied` with the missing action | Delete a hand-made role, run step 3, then the `put-role-policy` line of step 4 with the current `policy.json` |
+| Stack status `ROLLBACK_COMPLETE` | A first create failed; the stack can't be updated | `aws cloudformation delete-stack --region ap-south-1 --stack-name fasalfit-app`, wait, then run step 5 again |
+
+To see why a stack failed:
+
+```bash
+aws cloudformation describe-stack-events --region ap-south-1 --stack-name fasalfit-app \
+  --query 'StackEvents[?contains(ResourceStatus,`FAILED`)].[LogicalResourceId,ResourceStatusReason]'
+```
 
 ## Costs and limits
 
@@ -102,6 +175,20 @@ Limits in the code:
 - No bucket configured: no new briefs.
 
 ## Remove
+
+```bash
+aws cloudformation delete-stack --stack-name fasalfit-app --region ap-south-1 --role-arn "$ROLE"
+aws cloudformation delete-stack --stack-name fasalfit-budget --region ap-south-1 --role-arn "$ROLE"
+```
+
+After both stacks are gone, the deploy role can go too. Keep `AmplifyGen3ServiceRole`: every Amplify Gen 3 app in the account shares it, and it costs nothing.
+
+```bash
+aws iam delete-role-policy --role-name fasalfit-cfn-deploy --policy-name fasalfit-cfn-deploy
+aws iam delete-role --role-name fasalfit-cfn-deploy
+```
+
+The bucket is not part of a stack. To delete it with its briefs:
 
 ```bash
 aws s3 rm s3://$BUCKET --recursive --region ap-south-1
