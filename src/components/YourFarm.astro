@@ -1,0 +1,70 @@
+---
+// "Your farm": the FPO types its own yield, cost and area; profit is worked out in the browser. Nothing is sent or stored.
+import { t, inr, type Lang, type Crop } from "../lib/i18n";
+import { margin } from "../lib/data";
+
+interface Props { lang: Lang; crop: Crop; state: string }
+const { lang, crop, state } = Astro.props;
+const m = margin(crop, state);
+const importPrice = m?.import_inr_per_quintal ?? null;
+---
+{m && m.msp_inr_per_quintal != null && (
+  <section class="farm" data-msp={m.msp_inr_per_quintal} data-import={importPrice ?? ""}>
+    <h2>{t(lang, "farmTitle")}</h2>
+    <p class="muted no-print">{t(lang, "farmLead")}</p>
+    <div class="inputs">
+      <label>{t(lang, "farmYield")}<input name="yield" type="number" min="0" step="0.1" inputmode="decimal" value={m.yield_qtl_per_acre} /></label>
+      <label>{t(lang, "farmCost")}<input name="cost" type="number" min="0" step="100" inputmode="numeric" value={m.cost_c2_inr_per_acre} /></label>
+      <label>{t(lang, "farmAcres")}<input name="acres" type="number" min="0" step="1" inputmode="numeric" value="100" /></label>
+    </div>
+    <table>
+      <thead>
+        <tr><th></th><th class="n">{t(lang, "perAcre")}</th><th class="n">{t(lang, "farmTotal")}</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{t(lang, "marginMsp")} ({inr(m.msp_inr_per_quintal)} {t(lang, "perQuintal")})</td>
+          <td class="n out" data-k="atMsp"></td>
+          <td class="n out" data-k="totalAtMsp"></td>
+        </tr>
+        {importPrice != null && (
+          <tr>
+            <td>{t(lang, "marginImport")} ({inr(importPrice)} {t(lang, "perQuintal")})</td>
+            <td class="n out" data-k="atImport"></td>
+            <td class="n out" data-k="totalAtImport"></td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+    <p class="note">{t(lang, "farmNote")}</p>
+  </section>
+)}
+
+<script>
+  import { farmProfit } from "../lib/farm";
+  const nf = new Intl.NumberFormat("en-IN");
+  const signed = (n: number) => `${n < 0 ? "−" : "+"}₹${nf.format(Math.abs(Math.round(n)))}`;
+  document.querySelectorAll<HTMLElement>(".farm").forEach((box) => {
+    const val = (name: string) => Number(box.querySelector<HTMLInputElement>(`input[name=${name}]`)!.value);
+    const update = () => {
+      const r = farmProfit({
+        yieldQ: val("yield"), costPerAcre: val("cost"), acres: val("acres"),
+        msp: Number(box.dataset.msp), importPrice: box.dataset.import ? Number(box.dataset.import) : null,
+      });
+      box.querySelectorAll<HTMLElement>(".out").forEach((cell) => {
+        const v = r ? (r as Record<string, number | null>)[cell.dataset.k!] : null;
+        cell.textContent = v == null ? "–" : signed(v);
+        cell.classList.toggle("neg", v != null && v < 0);
+      });
+    };
+    box.addEventListener("input", update);
+    update();
+  });
+</script>
+
+<style>
+  .inputs { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 8px 0 12px; }
+  .inputs label { font-weight: 600; font-size: 0.92rem; }
+  .inputs input { display: block; width: 11em; margin-top: 4px; padding: 6px 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  @media print { .inputs input { border: 0; padding: 0; } }
+</style>

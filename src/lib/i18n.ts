@@ -134,6 +134,19 @@ const T = {
   },
   briefMake: { en: "Make the brief", hi: "सार बनाएँ" },
   briefPrint: { en: "Print", hi: "प्रिंट करें" },
+  farmTitle: { en: "Your farm", hi: "आपका खेत" },
+  farmLead: {
+    en: "The boxes start with the state averages. Type your FPO's own yield, cost and area to see your profit. Nothing you type leaves this page.",
+    hi: "खानों में पहले से राज्य औसत भरे हैं। अपने FPO की उपज, लागत और रकबा लिखें और अपना मुनाफ़ा देखें। आपकी लिखी कोई बात इस पेज से बाहर नहीं जाती।",
+  },
+  farmYield: { en: "Yield (quintal per acre)", hi: "उपज (क्विंटल प्रति एकड़)" },
+  farmCost: { en: "Full cost (₹ per acre)", hi: "पूरी लागत (₹ प्रति एकड़)" },
+  farmAcres: { en: "Area (acres)", hi: "रकबा (एकड़)" },
+  farmTotal: { en: "Whole area", hi: "पूरा रकबा" },
+  farmNote: {
+    en: "Profit = yield × price − full cost. Prices are MSP and the import price after duty, from the numbers on this site.",
+    hi: "मुनाफ़ा = उपज × कीमत − पूरी लागत। कीमतें एमएसपी और शुल्क सहित आयात कीमत हैं, इस साइट के आँकड़ों से।",
+  },
   briefNote: {
     en: "The text is written by an AI model on Amazon Bedrock from the numbers on this site only. Check it with your Krishi Vigyan Kendra (KVK) before you decide.",
     hi: "यह पाठ Amazon Bedrock पर एक AI मॉडल ने केवल इस साइट के आँकड़ों से लिखा है। फ़ैसला लेने से पहले अपने कृषि विज्ञान केंद्र (KVK) से जाँच लें।",
