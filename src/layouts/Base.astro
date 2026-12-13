@@ -31,7 +31,8 @@ const other: Lang = lang === "en" ? "hi" : "en";
     </main>
     <footer>
       <div class="wrap">
-        <p>{t(lang, "dataAsOf")} {importsLatest}. <a href={`/${lang}/sources/`}>{t(lang, "sources")}</a></p>
+        <p>{t(lang, "dataAsOf")} {importsLatest}. <a href={`/${lang}/sources/`}>{t(lang, "sources")}</a>
+          {path !== "report/" && <> · <a href={`/${lang}/report/?page=${encodeURIComponent(path)}`} rel="nofollow">{t(lang, "reportLink")}</a></>}</p>
       </div>
     </footer>
   </body>

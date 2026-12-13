@@ -14,6 +14,7 @@ Coverage: 10 crops, 125 districts in 3 states, English and Hindi.
 - **Duty slider.** Move the import duty from 0% to 60% and see how the import price and the profit per acre change, and the duty from which growing pays in each state.
 - **District pages.** Rain, temperature, topsoil pH and texture, and the fit of every crop.
 - **FPO opportunity brief.** A printable one-page brief for one district and crop, written by Amazon Bedrock. Every number in it comes from the site's data, never from the model.
+- **Report a wrong number.** A short form linked from every page. Reports are kept without names or contact details and checked against the source.
 - **English and Hindi** on every page, and a sources page that names each data source.
 
 ## Architecture

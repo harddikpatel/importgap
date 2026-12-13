@@ -31,13 +31,22 @@ export async function saveBrief(lgd: string, crop: string, lang: string, text: s
   await s3!.send(new PutObjectCommand({ Bucket, Key: briefKey(lgd, crop, lang), Body: text, ContentType: "text/plain; charset=utf-8" }));
 }
 
+// A report of a wrong number, one file each, read by the site owner.
+export async function saveReport(lang: string, report: object) {
+  const now = new Date().toISOString();
+  const Key = `reports/${now.slice(0, 10)}/${now.slice(11, 19).replaceAll(":", "")}-${crypto.randomUUID()}.json`;
+  const Body = JSON.stringify({ time: now, lang, ...report }, null, 2);
+  await s3!.send(new PutObjectCommand({ Bucket, Key, Body, ContentType: "application/json" }));
+}
+
 // Takes one slot from today's limit (UTC day). Conditional writes keep two requests from taking the same slot.
-export async function takeSlot(): Promise<boolean> {
-  const Key = `limits/${new Date().toISOString().slice(0, 10)}.json`;
+// kind "" is the brief limit; "reports-" is a separate counter for reports.
+export async function takeSlot(kind = "", cap = DAILY_CAP): Promise<boolean> {
+  const Key = `limits/${kind}${new Date().toISOString().slice(0, 10)}.json`;
   for (let attempt = 0; attempt < 5; attempt++) {
     const cur = await read(Key);
     const used = cur ? JSON.parse(cur.body).used : 0;
-    if (used >= DAILY_CAP) return false;
+    if (used >= cap) return false;
     try {
       await s3!.send(new PutObjectCommand({
         Bucket, Key, Body: JSON.stringify({ used: used + 1 }), ContentType: "application/json",

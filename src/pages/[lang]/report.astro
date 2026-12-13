@@ -1,0 +1,78 @@
+---
+// Rendered on request. GET shows the form; POST saves the report to S3, within a daily limit.
+import Base from "../../layouts/Base.astro";
+import { LANGS, CROPS, t, type Lang } from "../../lib/i18n";
+import { districts } from "../../lib/data";
+import { ready, saveReport, takeSlot } from "../../lib/briefStore";
+import { isKnownPage, checkReport, MAX_TEXT } from "../../lib/report";
+
+export const prerender = false;
+
+const REPORTS_DAILY_CAP = 30;
+
+const { lang } = Astro.params as { lang: Lang };
+if (!LANGS.includes(lang)) return new Response("Not found", { status: 404 });
+
+const lgds = new Set(districts.map((d) => d.lgd_code));
+const known = (p: string) => isKnownPage(p, CROPS, lgds);
+const asked = Astro.url.searchParams.get("page") ?? "";
+let page = known(asked) ? asked : "";
+
+let sent = false;
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const checked = checkReport(form, known);
+  if (checked.ok) page = checked.report.page;
+  if (!checked.ok && checked.bot) {
+    sent = true;   // nothing is saved; the bot sees the same reply as a person
+  } else if (!checked.ok) {
+    error = t(lang, "reportInvalid");
+  } else if (!ready()) {
+    error = t(lang, "reportFailed");
+  } else {
+    try {
+      if (!(await takeSlot("reports-", REPORTS_DAILY_CAP))) {
+        error = t(lang, "reportLimit");
+      } else {
+        await saveReport(lang, checked.report);
+        sent = true;
+      }
+    } catch (e) {
+      console.error("report save failed", e);
+      error = t(lang, "reportFailed");
+    }
+  }
+}
+const back = `/${lang}/${page}`;
+---
+<Base lang={lang} title={t(lang, "reportLink")} path="report/">
+  <meta name="robots" content="noindex" slot="head" />
+  <h1>{t(lang, "reportLink")}</h1>
+  {sent ? (
+    <p>{t(lang, "reportThanks")}</p>
+  ) : (
+    <form method="post">
+      <p>{t(lang, "reportLead")}</p>
+      {error && <p class="neg">{error}</p>}
+      <p class="muted">{t(lang, "reportPage")}: <a href={back}>{back}</a></p>
+      <input type="hidden" name="page" value={page} />
+      <label>{t(lang, "reportFigure")}<input name="figure" maxlength={MAX_TEXT} /></label>
+      <label>{t(lang, "reportProblem")}<textarea name="problem" rows="4" maxlength={MAX_TEXT} required></textarea></label>
+      <label>{t(lang, "reportCorrect")}<input name="correct" maxlength={MAX_TEXT} /></label>
+      <label>{t(lang, "reportSource")}<input name="source" maxlength={MAX_TEXT} /></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <p class="note">{t(lang, "reportPrivacy")}</p>
+      <button type="submit">{t(lang, "reportSend")}</button>
+    </form>
+  )}
+  <p><a href={back}>{t(lang, "reportBack")}</a></p>
+</Base>
+
+<style>
+  form { max-width: 640px; }
+  label { display: block; margin: 12px 0; font-weight: 600; }
+  input, textarea { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+  .hp { position: absolute; left: -10000px; }
+  button { background: var(--leaf); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; cursor: pointer; }
+</style>

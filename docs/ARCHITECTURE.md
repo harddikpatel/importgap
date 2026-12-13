@@ -48,12 +48,12 @@ flowchart LR
 | Nova Lite through the `apac` inference profile | Lowest price of the models tried, and it writes usable English and Hindi; any Bedrock model works by changing one setting |
 | S3 for saved briefs and the daily counter | Two small prefixes, conditional writes for the counter, no table to manage |
 | CloudFormation for the Amplify app | The app, both environments, their roles and integrations are reviewed in a pull request and created the same way every time; code is deployed separately with `aws amplifygen3 deploy` |
-| Own roles instead of the default role | The default role has `PowerUserAccess` and the build runs with the whole role; ours give the build nothing and the runtime two S3 prefixes and one model |
+| Own roles instead of the default role | The default role has `PowerUserAccess` and the build runs with the whole role; ours give the build nothing and the runtime three S3 prefixes and one model |
 
 ## Security
 
 - **Identity.** Each environment has its own role. The trust policy allows only `amplifygen3.amazonaws.com`, only for this account and this app's environment (`aws:SourceAccount`, `aws:SourceArn`).
-- **Permissions.** S3 `GetObject` and `PutObject` on `briefs/*` and `limits/*`, `ListBucket` on the bucket (so a missing brief is a 404, not a 403), `InvokeModel` on one inference profile and its model, and log writes. Both environments run in `SCOPED` mode, so Amplify narrows the runtime again to what the integrations need.
+- **Permissions.** S3 `GetObject` and `PutObject` on `briefs/*` and `limits/*`, `PutObject` only on `reports/*`, `ListBucket` on the bucket (so a missing brief is a 404, not a 403), `InvokeModel` on one inference profile and its model, and log writes. Both environments run in `SCOPED` mode, so Amplify narrows the runtime again to what the integrations need.
 - **Data.** The bucket blocks public access, encrypts at rest (SSE-S3) and refuses requests without HTTPS. Briefs hold only public data: no names, phone numbers or sign-in.
 - **Abuse.** The model runs only on POST, within a daily limit, behind an off switch. Brief pages are `noindex`. Amplify's managed firewall (AWS WAF managed rules) is on by default.
 - **Secrets.** None in the repo. AWS access comes from the environment role. The budget email is passed at deploy time.

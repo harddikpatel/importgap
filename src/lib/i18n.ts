@@ -128,6 +128,29 @@ const T = {
     hi: "आज के नए सार की सीमा पूरी हो गई है। कृपया कल कोशिश करें। पहले बने सार खुलते रहेंगे।",
   },
   briefFailed: { en: "The brief could not be made. Please try again.", hi: "सार नहीं बन सका। कृपया फिर से कोशिश करें।" },
+  reportLink: { en: "Report a wrong number", hi: "गलत आँकड़े की सूचना दें" },
+  reportLead: {
+    en: "Tell us which number on this page looks wrong. We check every report against the source and correct the site.",
+    hi: "बताएँ कि इस पेज पर कौन सा आँकड़ा गलत लगता है। हम हर सूचना को स्रोत से मिलाकर साइट ठीक करते हैं।",
+  },
+  reportPage: { en: "Page", hi: "पेज" },
+  reportFigure: { en: "Which number (for example: MSP, imports, profit per acre)", hi: "कौन सा आँकड़ा (जैसे: MSP, आयात, प्रति एकड़ लाभ)" },
+  reportProblem: { en: "What is wrong (required)", hi: "क्या गलत है (ज़रूरी)" },
+  reportCorrect: { en: "The right value, if you know it", hi: "सही आँकड़ा, अगर आपको पता हो" },
+  reportSource: { en: "Where it comes from (a website, a document or a mandi)", hi: "यह कहाँ से है (वेबसाइट, दस्तावेज़ या मंडी)" },
+  reportPrivacy: {
+    en: "Don't write your name, phone number or email. We keep only what you type here, with the date.",
+    hi: "अपना नाम, फ़ोन नंबर या ईमेल न लिखें। हम केवल यहाँ लिखी बात और तारीख रखते हैं।",
+  },
+  reportSend: { en: "Send", hi: "भेजें" },
+  reportThanks: { en: "Thank you. We will check this number.", hi: "धन्यवाद। हम इस आँकड़े की जाँच करेंगे।" },
+  reportBack: { en: "Back to the page", hi: "पेज पर वापस जाएँ" },
+  reportInvalid: {
+    en: "Please say what is wrong, in no more than 500 characters per box.",
+    hi: "कृपया बताएँ कि क्या गलत है, हर खाने में 500 अक्षरों तक।",
+  },
+  reportLimit: { en: "Today's limit for reports is reached. Please try tomorrow.", hi: "आज की सूचनाओं की सीमा पूरी हो गई है। कृपया कल कोशिश करें।" },
+  reportFailed: { en: "The report could not be sent. Please try again later.", hi: "सूचना नहीं भेजी जा सकी। कृपया बाद में कोशिश करें।" },
   mm: { en: "mm", hi: "मिमी" },
 } as const;
 
