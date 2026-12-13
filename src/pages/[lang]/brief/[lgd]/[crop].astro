@@ -3,6 +3,7 @@
 import Base from "../../../../layouts/Base.astro";
 import { LANGS, CROPS, CROP_NAME, t, type Lang, type Crop } from "../../../../lib/i18n";
 import { districts } from "../../../../lib/data";
+import YourFarm from "../../../../components/YourFarm.astro";
 import { enabled, facts, writeBrief } from "../../../../lib/brief";
 import { ready, getBrief, saveBrief, takeSlot } from "../../../../lib/briefStore";
 
@@ -60,6 +61,7 @@ const blocks = (brief ?? "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
     </form>
   )}
   <p class="note">{t(lang, "briefNote")}</p>
+  <YourFarm lang={lang} crop={crop} state={d.state} />
   {brief && <button class="no-print" onclick="window.print()">{t(lang, "briefPrint")}</button>}
 </Base>
 
