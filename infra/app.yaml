@@ -11,7 +11,7 @@ Parameters:
     AllowedPattern: "^[a-z][a-z0-9-]{0,39}$"
   BriefsBucketName:
     Type: String
-    Description: Existing bucket for saved briefs (briefs/) and the daily counter (limits/).
+    Description: Existing bucket for saved briefs (briefs/), the daily counters (limits/) and reports (reports/).
   BedrockModelId:
     Type: String
     Default: apac.amazon.nova-lite-v1:0
@@ -42,6 +42,10 @@ Resources:
             Resource:
               - !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}/briefs/*
               - !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}/limits/*
+          - Sid: ReportObjects
+            Effect: Allow
+            Action: s3:PutObject
+            Resource: !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}/reports/*
           - Sid: MissingKeyIs404
             Effect: Allow
             Action: s3:ListBucket

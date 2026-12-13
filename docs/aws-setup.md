@@ -32,7 +32,7 @@ First-time order: steps 1 to 7 once, in order. For later changes, see step 8.
 
 ## 1. S3 bucket
 
-The bucket holds saved briefs (`briefs/`) and the daily counter (`limits/`). It must not be public.
+The bucket holds saved briefs (`briefs/`), the daily counters (`limits/`) and reports of wrong numbers (`reports/`). It must not be public.
 
 ```bash
 aws s3api create-bucket --bucket $BUCKET --region ap-south-1 \
@@ -242,6 +242,18 @@ Limits in the code:
 - Only valid district, crop and language combinations reach the model.
 - `BRIEFS_ENABLED=false` stops new briefs at once.
 - No bucket configured: no new briefs.
+- Reports of wrong numbers: at most 30 a day (separate counter), 500 characters per box, only for pages on the site. No name, phone or email is asked for.
+
+## Read the reports of wrong numbers
+
+Each report is one JSON file under `reports/<date>/`. To list and download them:
+
+```bash
+aws s3 ls s3://$BUCKET/reports/ --recursive --region ap-south-1
+aws s3 cp s3://$BUCKET/reports/ ./reports/ --recursive --region ap-south-1
+```
+
+Check each report against the source, fix the data in a pull request, then delete the report (`aws s3 rm s3://$BUCKET/reports/<date>/<file> --region ap-south-1`).
 
 ## Remove
 
