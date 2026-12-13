@@ -1,13 +1,13 @@
 # AWS setup
 
-FasalFit uses AWS only for the FPO brief and, later, for hosting. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
+FasalFit uses AWS for hosting and for the FPO brief. Everything runs in Asia Pacific (Mumbai), `ap-south-1`.
 
 | Part | Service | Status |
 |---|---|---|
 | Brief storage and daily limit | Amazon S3 | In use |
 | Brief text | Amazon Bedrock | In use |
-| Hosting | AWS Amplify Gen 3 | Planned |
-| Cost alert | AWS Budgets | Planned |
+| Hosting | AWS Amplify Gen 3 | `infra/app.yaml` |
+| Cost alert | AWS Budgets | `infra/budget.yaml` |
 
 Every step below creates or changes something in your AWS account. Run each one only when you mean to.
 
@@ -60,30 +60,36 @@ Anthropic (Claude) models need a one-time use-case form per account:
 
 Source: [Amazon Bedrock model catalog](https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-model-catalog.html).
 
-## 3. Hosting on Amplify Gen 3 (planned)
+## 3. Amplify app, roles and integrations (CloudFormation)
 
-The site builds with `@aws-amplifygen3/adapter-astro`: static pages plus one server route for the brief.
+`infra/app.yaml` creates the Amplify Gen 3 app `fasalfit` with its `preview` and `production` environments, one IAM role per environment, and the S3 and Bedrock integrations. The integrations set `BUCKET_NAME`, `BUCKET_REGION`, `BEDROCK_MODEL_ID` and `BEDROCK_REGION` in both environments.
+
+```bash
+aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-app   --template-file infra/app.yaml --capabilities CAPABILITY_NAMED_IAM   --parameter-overrides BriefsBucketName=$BUCKET
+```
+
+Check the plan first with `--no-execute-changeset`, then run `aws cloudformation execute-change-set` with the change set it prints.
+
+Change app settings in `infra/app.yaml` and deploy the stack again. A change made with `aws amplifygen3 env edit` or in the console is undone by the next stack update.
+
+## 4. Deploy the site
 
 ```bash
 export AWS_AMPLIFY_TELEMETRY=0
-npm run build                                          # check the build locally first
-aws amplifygen3 create --region ap-south-1             # app with preview and production environments
-aws amplifygen3 deploy                                 # deploys to preview
-
-# Bucket from step 1: gives BUCKET_NAME and BUCKET_REGION
-aws amplifygen3 integration connect s3 --name briefs --id $BUCKET
-
-# Model as a system-defined inference profile: gives BEDROCK_MODEL_ID and BEDROCK_REGION
-aws amplifygen3 integration connect bedrock --name brief-model   --arn arn:aws:bedrock:ap-south-1:$ACCOUNT:inference-profile/apac.amazon.nova-lite-v1:0
+npm run build                                  # check the build locally first
+aws amplifygen3 deploy --region ap-south-1     # preview
+aws amplifygen3 deploy -e production --region ap-south-1
 ```
 
-Both integrations connect to the `preview` environment unless `--env` is given. A deploy to production is a separate step (`aws amplifygen3 deploy -e production`).
+`deploy` reads `amplify.jsonc`, uploads the working tree without ignored files (`.env` is ignored), builds on Amplify and prints the URL. The preview URL is public, so anyone with the link can make briefs up to the preview limit of 10 a day.
 
-The app's server code can only reach the resources of its integrations (default `scoped` mode). The managed firewall (AWS WAF managed rules) is on by default.
+## 5. Cost alert
 
-## 4. Cost alert (planned)
+`infra/budget.yaml` creates a $10 monthly cost budget with email alerts at 80% of actual spend and 100% of forecast spend. Budgets without actions are free.
 
-An AWS Budgets alert at $10 a month, by email.
+```bash
+aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-budget   --template-file infra/budget.yaml --parameter-overrides AlertEmail=<your email>
+```
 
 ## Costs and limits
 
@@ -102,6 +108,13 @@ Limits in the code:
 - No bucket configured: no new briefs.
 
 ## Remove
+
+```bash
+aws cloudformation delete-stack --stack-name fasalfit-app --region ap-south-1
+aws cloudformation delete-stack --stack-name fasalfit-budget --region ap-south-1
+```
+
+The bucket is not part of a stack. To delete it with its briefs:
 
 ```bash
 aws s3 rm s3://$BUCKET --recursive --region ap-south-1

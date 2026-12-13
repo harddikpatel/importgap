@@ -42,3 +42,15 @@ jobs:
           python-version: "3.12"
       - name: Pipeline scripts compile
         run: python -m compileall -q pipeline
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: CloudFormation lint (no AWS access)
+        run: |
+          pip install cfn-lint
+          cfn-lint --regions ap-south-1 -- infra/*.yaml

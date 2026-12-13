@@ -1,0 +1,159 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  FasalFit on AWS Amplify Gen 3: app with preview and production environments, one least-privilege
+  role per environment, and the S3 and Bedrock integrations for the FPO brief. Code is deployed
+  separately with `aws amplifygen3 deploy`.
+
+Parameters:
+  AppName:
+    Type: String
+    Default: fasalfit
+    AllowedPattern: "^[a-z][a-z0-9-]{0,39}$"
+  BriefsBucketName:
+    Type: String
+    Description: Existing bucket for saved briefs (briefs/) and the daily counter (limits/).
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+    Description: System-defined inference profile the brief calls.
+  BedrockModelName:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+    Description: Foundation model behind the inference profile.
+  PreviewDailyCap:
+    Type: Number
+    Default: 10
+  ProductionDailyCap:
+    Type: Number
+    Default: 50
+
+Resources:
+  # What the brief needs at runtime, shared by both roles. The build needs no AWS access.
+  BriefPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: !Sub ${AppName}-brief
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: BriefObjects
+            Effect: Allow
+            Action: [s3:GetObject, s3:PutObject]
+            Resource:
+              - !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}/briefs/*
+              - !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}/limits/*
+          - Sid: MissingKeyIs404
+            Effect: Allow
+            Action: s3:ListBucket
+            Resource: !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}
+          - Sid: BriefModel
+            Effect: Allow
+            Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+            Resource:
+              - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockModelId}
+              - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/${BedrockModelName}
+          - Sid: Logs
+            Effect: Allow
+            Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+            Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:*
+
+  # One role per environment, so a change to preview cannot affect production.
+  # The build needs no AWS access; runtime access is narrowed further by the SCOPED session policy.
+  PreviewRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${AppName}-preview-role
+      AssumeRolePolicyDocument: !Sub
+        - |
+          {"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
+            "Principal": {"Service": "amplifygen3.amazonaws.com"}, "Action": "sts:AssumeRole",
+            "Condition": {"StringEquals": {"aws:SourceAccount": "${AWS::AccountId}"},
+                          "ArnLike": {"aws:SourceArn": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/${AppName}/environment/${Env}"}}}]}
+        - Env: preview
+      ManagedPolicyArns: [!Ref BriefPolicy]
+
+  ProductionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${AppName}-production-role
+      AssumeRolePolicyDocument: !Sub
+        - |
+          {"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
+            "Principal": {"Service": "amplifygen3.amazonaws.com"}, "Action": "sts:AssumeRole",
+            "Condition": {"StringEquals": {"aws:SourceAccount": "${AWS::AccountId}"},
+                          "ArnLike": {"aws:SourceArn": "arn:${AWS::Partition}:amplifygen3:${AWS::Region}:${AWS::AccountId}:app/${AppName}/environment/${Env}"}}}]}
+        - Env: production
+      ManagedPolicyArns: [!Ref BriefPolicy]
+
+  App:
+    Type: AWS::AmplifyGen3::App
+    Properties:
+      AppName: !Ref AppName
+      Web:
+        BuildConfig:
+          InstallCommand: npm ci
+          BuildCommand: npm run build
+          OutputDirectory: .amplify
+      PreviewEnvironment:
+        EnvironmentRoleArn: !GetAtt PreviewRole.Arn
+        EnvironmentRolePermissionMode: SCOPED
+        EnvironmentVariables:
+          - { Key: BRIEFS_ENABLED, Value: "true", Type: PLAINTEXT }
+          - { Key: BRIEFS_DAILY_CAP, Value: !Ref PreviewDailyCap, Type: PLAINTEXT }
+      ProductionEnvironment:
+        EnvironmentRoleArn: !GetAtt ProductionRole.Arn
+        EnvironmentRolePermissionMode: SCOPED
+        EnvironmentVariables:
+          - { Key: BRIEFS_ENABLED, Value: "true", Type: PLAINTEXT }
+          - { Key: BRIEFS_DAILY_CAP, Value: !Ref ProductionDailyCap, Type: PLAINTEXT }
+      Tags:
+        - { Key: app, Value: !Ref AppName }
+
+  # Integrations set BUCKET_NAME, BUCKET_REGION, BEDROCK_MODEL_ID and BEDROCK_REGION in each environment.
+  BriefsBucket:
+    Type: AWS::AmplifyGen3::IntegrationConfiguration
+    Properties:
+      IntegrationName: !Sub ${AppName}-briefs
+      IntegrationTypeId: aws:s3:bucket
+      ResourceConfiguration:
+        S3:
+          BucketArn: !Sub arn:${AWS::Partition}:s3:::${BriefsBucketName}
+
+  BriefModel:
+    Type: AWS::AmplifyGen3::IntegrationConfiguration
+    Properties:
+      IntegrationName: !Sub ${AppName}-brief-model
+      IntegrationTypeId: aws:bedrock:model
+      ResourceConfiguration:
+        Bedrock:
+          RegionName: !Ref AWS::Region
+          ModelId: !Ref BedrockModelId
+
+  BucketToPreview:
+    Type: AWS::AmplifyGen3::IntegrationConnection
+    Properties:
+      IntegrationArn: !Ref BriefsBucket
+      EnvironmentArn: !GetAtt App.PreviewEnvironment.EnvironmentArn
+  BucketToProduction:
+    Type: AWS::AmplifyGen3::IntegrationConnection
+    Properties:
+      IntegrationArn: !Ref BriefsBucket
+      EnvironmentArn: !GetAtt App.ProductionEnvironment.EnvironmentArn
+  ModelToPreview:
+    Type: AWS::AmplifyGen3::IntegrationConnection
+    Properties:
+      IntegrationArn: !Ref BriefModel
+      EnvironmentArn: !GetAtt App.PreviewEnvironment.EnvironmentArn
+  ModelToProduction:
+    Type: AWS::AmplifyGen3::IntegrationConnection
+    Properties:
+      IntegrationArn: !Ref BriefModel
+      EnvironmentArn: !GetAtt App.ProductionEnvironment.EnvironmentArn
+
+Outputs:
+  AppArn:
+    Value: !GetAtt App.AppArn
+  PreviewEnvironmentArn:
+    Value: !GetAtt App.PreviewEnvironment.EnvironmentArn
+  ProductionEnvironmentArn:
+    Value: !GetAtt App.ProductionEnvironment.EnvironmentArn
