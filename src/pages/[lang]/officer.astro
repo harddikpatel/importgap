@@ -1,0 +1,68 @@
+---
+// One grid per state: districts down, crops across, each cell the fit. Static, built with the site.
+import Base from "../../layouts/Base.astro";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, type Lang } from "../../lib/i18n";
+import { districts, fit, STATES } from "../../lib/data";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+const fitOf = (lgd: string, crop: (typeof CROPS)[number]) => fit.get(lgd)?.[crop]?.overall ?? "none";
+const key = (f: string) => (FIT[f] ? f : "none");
+---
+<Base lang={lang} title={t(lang, "officer")} path="officer/">
+  <h1>{t(lang, "officer")}</h1>
+  <p>{t(lang, "officerLead")}</p>
+  <p><a href="/district-crop-fit.csv" download>{t(lang, "officerCsv")}</a></p>
+  <p class="muted">{STATES.map((s, i) => <>{i > 0 && " · "}<a href={`#${s.replaceAll(" ", "-")}`}>{STATE_NAME[s][lang]}</a></>)}</p>
+  <p class="legend">{["optimal", "climate_ok", "possible", "needs_irrigation", "unsuitable", "none"].map((f) => (
+    <span><span class={`dot ${f}`} style={`background: var(--fit-${f})`}></span>{FIT[f][lang]}</span>
+  ))}</p>
+
+  {STATES.map((s) => {
+    const list = districts.filter((d) => d.state === s);
+    return (
+      <section id={s.replaceAll(" ", "-")}>
+        <h2>{STATE_NAME[s][lang]}</h2>
+        <div class="table-scroll">
+          <table class="grid-fit">
+            <thead>
+              <tr>
+                <th>{t(lang, "district")}</th>
+                {CROPS.map((c) => <th><a href={`/${lang}/crop/${c}/`}>{CROP_NAME[c][lang]}</a></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((d) => (
+                <tr>
+                  <td><a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></td>
+                  {CROPS.map((c) => {
+                    const f = key(fitOf(d.lgd_code, c));
+                    return <td class={`cell ${f}`} style={`background: var(--fit-${f})`} title={FIT[f][lang]}>{FIT[f][lang]}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>{t(lang, "goodFitCount")}</th>
+                {CROPS.map((c) => <th class="n">{list.filter((d) => fitOf(d.lgd_code, c) === "optimal").length} / {list.length}</th>)}
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+  <p class="note">{t(lang, "officerNote")}</p>
+</Base>
+
+<style>
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .grid-fit { font-size: 0.85rem; }
+  .grid-fit th, .grid-fit td { padding: 5px 6px; }
+  .grid-fit thead th { white-space: nowrap; }
+  .cell { color: #fff; border: 1px solid #fff; white-space: nowrap; }
+  .cell.possible, .cell.none { color: var(--ink); }
+</style>

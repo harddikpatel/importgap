@@ -95,6 +95,22 @@ const T = {
   sources: { en: "Sources", hi: "स्रोत" },
   dataAsOf: { en: "Imports up to", hi: "आयात डेटा" },
   backHome: { en: "All districts", hi: "सभी ज़िले" },
+  rankOrder: {
+    en: "Order: fit first, then profit per acre at MSP (state average), then imports.",
+    hi: "क्रम: पहले मेल, फिर एमएसपी पर प्रति एकड़ मुनाफ़ा (राज्य औसत), फिर आयात।",
+  },
+  officer: { en: "For district officials", hi: "ज़िला अधिकारियों के लिए" },
+  officerLead: {
+    en: "Which of the 10 crops can grow in each district, for all 3 states on one page. Each district links to its crops in order: fit first, then profit per acre at MSP, then imports.",
+    hi: "हर ज़िले में 10 में से कौन सी फ़सलें उग सकती हैं, तीनों राज्यों के लिए एक पेज पर। हर ज़िले के पेज पर फ़सलें इस क्रम में हैं: पहले मेल, फिर एमएसपी पर प्रति एकड़ मुनाफ़ा, फिर आयात।",
+  },
+  officerCsv: { en: "Download all districts and crops (CSV)", hi: "सभी ज़िले और फ़सलें डाउनलोड करें (CSV)" },
+  goodFitCount: { en: "Districts with a good fit", hi: "अच्छे मेल वाले ज़िले" },
+  district: { en: "District", hi: "ज़िला" },
+  officerNote: {
+    en: "Fit comes from long-term climate and soil at one point in each district. Profit uses state averages (CACP), so it is the same for every district in a state. This page does not show what is grown today. It is a first screen, not advice: check with the KVK and the state agriculture department.",
+    hi: "मेल हर ज़िले के एक बिंदु की दीर्घकालीन जलवायु और मिट्टी से है। मुनाफ़ा राज्य औसत (CACP) से है, इसलिए एक राज्य के हर ज़िले में एक जैसा है। यह पेज नहीं दिखाता कि आज क्या बोया जाता है। यह पहली जाँच है, सलाह नहीं: KVK और राज्य कृषि विभाग से पुष्टि करें।",
+  },
   noImportPrice: { en: "small imports", hi: "कम आयात" },
   dutyTitle: { en: "What if the import duty changes?", hi: "अगर आयात शुल्क बदले तो?" },
   dutyNow: { en: "Import duty today is about {n}%.", hi: "आज आयात शुल्क लगभग {n}% है।" },

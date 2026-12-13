@@ -3,6 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import FitChip from "../../../components/FitChip.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, t, num, signedInr, type Lang } from "../../../lib/i18n";
 import { districts, climate, fit, margin, importValueCr, season } from "../../../lib/data";
+import { rankCrops } from "../../../lib/rank";
 
 export const getStaticPaths = () =>
   LANGS.flatMap((lang) => districts.map((d) => ({ params: { lang, lgd: d.lgd_code }, props: { d } })));
@@ -11,8 +12,14 @@ const lang = Astro.params.lang as Lang;
 const { d } = Astro.props;
 const c = climate.get(d.lgd_code);
 const fits = fit.get(d.lgd_code);
-const RANK: Record<string, number> = { optimal: 0, climate_ok: 1, possible: 2, needs_irrigation: 3, unsuitable: 4 };
-const rows = [...CROPS].sort((a, b) => (RANK[fits?.[a]?.overall ?? ""] ?? 9) - (RANK[fits?.[b]?.overall ?? ""] ?? 9));
+const rows = rankCrops(
+  CROPS.map((crop) => ({
+    crop,
+    fit: fits?.[crop]?.overall,
+    profitAtMsp: margin(crop, d.state)?.margin_c2_at_msp_inr_per_acre,
+    importCr: importValueCr(crop),
+  })),
+) as (typeof CROPS)[number][];
 const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v));
 ---
 <Base lang={lang} title={d.name} path={`district/${d.lgd_code}/`}>
@@ -20,6 +27,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
   <h1>{d.name}</h1>
 
   <h2>{t(lang, "crops")}</h2>
+  <p class="muted">{t(lang, "rankOrder")}</p>
   <div class="table-scroll">
     <table>
       <thead>

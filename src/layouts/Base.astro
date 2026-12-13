@@ -21,6 +21,7 @@ const other: Lang = lang === "en" ? "hi" : "en";
       <div class="wrap bar">
         <a class="brand" href={`/${lang}/`}>FasalFit</a>
         <nav>
+          <a href={`/${lang}/officer/`}>{t(lang, "officer")}</a>
           <a href={`/${lang}/sources/`}>{t(lang, "sources")}</a>
           <a class="lang" href={`/${other}/${path}`} lang={other}>{other === "hi" ? "हिन्दी" : "English"}</a>
         </nav>
