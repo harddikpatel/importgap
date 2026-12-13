@@ -15,11 +15,26 @@
       "Resource": ["arn:aws:iam::691139898020:role/fasalfit-*", "arn:aws:iam::691139898020:policy/fasalfit-*"]
     },
     {
-      "Sid": "PassEnvironmentRolesToAmplify",
+      "Sid": "PassRolesToAmplify",
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::691139898020:role/fasalfit-*",
+      "Resource": [
+        "arn:aws:iam::691139898020:role/fasalfit-*",
+        "arn:aws:iam::691139898020:role/service-role/AmplifyGen3ServiceRole"
+      ],
       "Condition": { "StringEquals": { "iam:PassedToService": "amplifygen3.amazonaws.com" } }
+    },
+    {
+      "Sid": "AmplifyServiceRoleTemplate",
+      "Effect": "Allow",
+      "Action": "iam:GetRoleTemplateVersion",
+      "Resource": "arn:aws:iam::aws:role-template/amplifygen3.amazonaws.com/AmplifyGen3ServiceRole:*"
+    },
+    {
+      "Sid": "ReadAmplifyServiceRole",
+      "Effect": "Allow",
+      "Action": "iam:GetRole",
+      "Resource": "arn:aws:iam::691139898020:role/service-role/AmplifyGen3ServiceRole"
     },
     {
       "Sid": "AmplifyAppInMumbai",
