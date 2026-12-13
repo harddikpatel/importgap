@@ -28,7 +28,7 @@ BUCKET=importgap-briefs-$ACCOUNT
 ROLE=arn:aws:iam::$ACCOUNT:role/fasalfit-cfn-deploy
 ```
 
-First-time order: steps 1 to 6 once, in order. Later code changes need only step 6.
+First-time order: steps 1 to 7 once, in order. For later changes, see step 8.
 
 ## 1. S3 bucket
 
@@ -141,6 +141,75 @@ aws amplifygen3 deploy -e production --region ap-south-1
 aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-budget --template-file infra/budget.yaml \
   --role-arn "$ROLE" --parameter-overrides AlertEmail=<your email>
 ```
+
+## 8. Change and redeploy
+
+After the first setup, find the kind of change and run only its steps. Set `ACCOUNT`, `BUCKET` and `ROLE` from step 0 first.
+
+| Change | Files | Steps |
+|---|---|---|
+| Pages, text, data, pipeline output | `src/`, `data/`, `config/`, `public/` | A, then C |
+| Build settings | `amplify.jsonc`, `astro.config.mjs`, `package.json` | A, then C |
+| App variable, such as `BRIEFS_DAILY_CAP` or `BRIEFS_ENABLED` | `infra/app.yaml` | B, then C (a deployment keeps the values it was built with) |
+| Another AWS service or integration for the app | `infra/app.yaml`, and `infra/deploy-role/policy.json` if the stack needs new IAM actions | D, then B, then C |
+| Budget amount or email | `infra/budget.yaml` | Step 7 again |
+
+**A. Check locally.** On a branch, then merge the pull request and switch back to `main`:
+
+```bash
+git checkout main && git pull
+npm ci && npm test && npm run build
+git status    # must be clean: deploy uploads uncommitted files too
+```
+
+**B. Update the app stack.** Shows the change set first, then applies it:
+
+```bash
+aws cloudformation deploy --region ap-south-1 --stack-name fasalfit-app --template-file infra/app.yaml \
+  --capabilities CAPABILITY_NAMED_IAM --role-arn "$ROLE" \
+  --parameter-overrides BriefsBucketName=$BUCKET --tags app=fasalfit --no-execute-changeset
+aws cloudformation execute-change-set --region ap-south-1 --change-set-name <ARN it prints>
+aws cloudformation wait stack-update-complete --region ap-south-1 --stack-name fasalfit-app
+aws amplifygen3 var list --all -e preview --region ap-south-1    # check the values
+```
+
+**C. Deploy to preview and check it.**
+
+```bash
+export AWS_AMPLIFY_TELEMETRY=0
+aws amplifygen3 deploy --region ap-south-1
+U=https://preview-2qeb--fasalfit.amplify.app
+for p in /en/ /hi/ /en/crop/soybean/ /en/district/390/ /en/brief/390/groundnut/ /en/nope/; do
+  printf "%-26s " $p; curl -s -o /dev/null -w "%{http_code}\n" "$U$p"
+done    # 200 for all, 404 for /en/nope/
+```
+
+Then open one brief page in a browser and choose **Make the brief** once. Production follows only after the preview is checked (step 6).
+
+**D. Give the deploy role new permissions.** Add the actions to `infra/deploy-role/policy.json`, check the file, then apply it:
+
+```bash
+aws accessanalyzer validate-policy --region ap-south-1 --policy-type IDENTITY_POLICY \
+  --policy-document file://infra/deploy-role/policy.json    # no findings
+aws iam put-role-policy --role-name fasalfit-cfn-deploy --policy-name fasalfit-cfn-deploy \
+  --policy-document file://infra/deploy-role/policy.json
+sleep 15
+```
+
+If a stack still fails with `AccessDenied`, look up the denied action in CloudTrail (`us-east-1` for IAM calls, `ap-south-1` for the rest) and add it.
+
+**When a deploy fails or the site breaks:**
+
+```bash
+aws amplifygen3 deployment list -e preview --region ap-south-1               # (ACTIVE) marks the live one
+aws amplifygen3 logs get --log-type build -d <deployment-id> --region ap-south-1
+aws amplifygen3 logs get --since 1h --region ap-south-1                      # server (brief page) logs
+aws amplifygen3 rollback --env preview --region ap-south-1                   # serve the previous deployment, no rebuild
+```
+
+A rollback lasts until the next deploy, so fix the code and deploy again.
+
+Keep `trailingSlash: "ignore"` in `astro.config.mjs`. Amplify passes the brief page its path without the trailing slash, and `"always"` makes that page redirect to itself forever.
 
 ## When a step fails
 
