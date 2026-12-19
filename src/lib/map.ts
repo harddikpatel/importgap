@@ -34,11 +34,11 @@ export const HEIGHT = Math.ceil(path.bounds(all)[1][1] + 8);
 
 // Whole pixels and relative steps ("l dx dy") keep the page small; a negative number needs no separator.
 const num = (v: number) => (v < 0 ? String(v) : " " + v);
-const toPath = (ring: number[][]) => {
+const toPath = (ring: number[][], tol = 2) => {
   let d = "", lx = NaN, ly = NaN;
   for (const p of ring) {
     const [x, y] = projection(p as [number, number])!.map(Math.round);
-    if (Math.abs(x - lx) < 2 && Math.abs(y - ly) < 2) continue; // drop points within a pixel of the last one
+    if (Math.abs(x - lx) < tol && Math.abs(y - ly) < tol) continue; // drop points within tol pixels of the last one
     d += d ? num(x - lx) + num(y - ly) : `M${x} ${y}l`;
     lx = x; ly = y;
   }
@@ -50,7 +50,8 @@ export const shapes = all.features.map((f: { properties: Props; geometry: any })
   lgd: f.properties.lgd_code,
   name: f.properties.name,
   state: f.properties.state,
-  d: rings(f.geometry).map(toPath).join(""),
+  d: rings(f.geometry).map((r) => toPath(r)).join(""),
+  box: path.bounds(f as any).flat().map(Math.round) as [number, number, number, number], // x0 y0 x1 y1
 }));
 
 // One label per state, at the centre of its area.
@@ -58,3 +59,8 @@ export const stateLabels = [...new Set<string>(geo.features.map((f: { properties
   const [x, y] = path.centroid(merge(topo, obj.geometries.filter((g: any) => g.properties.state === state)) as any);
   return { state, x: Math.round(x), y: Math.round(y) };
 });
+
+// Each state as one outline, for the small locator map on district pages; coarser, as it is drawn small.
+export const stateOutline: Record<string, string> = Object.fromEntries(
+  stateLabels.map(({ state }) => [state, rings(merge(topo, obj.geometries.filter((g: any) => g.properties.state === state)) as any).map((r) => toPath(r, 6)).join("")]), // drawn about a third of full size
+);
