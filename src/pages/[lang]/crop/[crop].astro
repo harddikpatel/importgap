@@ -98,7 +98,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
   )}
 
   <h2>{t(lang, "whereItFits")}</h2>
-  <DistrictMap lang={lang} colour={(lgd) => `var(--fit-${fitOf(lgd)})`} label={`${CROP_NAME[crop][lang]}: ${t(lang, "whereItFits")}`}>
+  <DistrictMap lang={lang} colour={(lgd) => `var(--fit-${fitOf(lgd)})`} info={(lgd) => `${CROP_NAME[crop][lang]}: ${FIT[fitOf(lgd)][lang]}`} label={`${CROP_NAME[crop][lang]}: ${t(lang, "whereItFits")}`}>
     <figcaption class="legend">
       {keys.map((k) => (
         <span><FitChip fit={k} lang={lang} /> {districts.filter((d) => fitOf(d.lgd_code) === k).length}</span>
