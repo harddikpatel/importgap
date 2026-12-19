@@ -2,18 +2,53 @@
 // One grid per state: districts down, crops across, each cell the fit. Static, built with the site.
 import Base from "../../layouts/Base.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, type Lang } from "../../lib/i18n";
-import { districts, fit, STATES } from "../../lib/data";
+import { districts, fit, STATES, importsLatest } from "../../lib/data";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 
 const fitOf = (lgd: string, crop: (typeof CROPS)[number]) => fit.get(lgd)?.[crop]?.overall ?? "none";
 const key = (f: string) => (FIT[f] ? f : "none");
+
+// Which figures are official and which are ours, for this page and the CSV.
+const PROVENANCE = [
+  {
+    figure: { en: "District list and LGD codes", hi: "ज़िलों की सूची और LGD कोड" },
+    kind: "kindOfficial",
+    source: { en: "Local Government Directory (LGD), Ministry of Panchayati Raj", hi: "स्थानीय सरकार निर्देशिका (LGD), पंचायती राज मंत्रालय" },
+    asOf: { en: "copy of 5 Dec 2026", hi: "5 दिसंबर 2026 की प्रति" },
+  },
+  {
+    figure: { en: "Fit (good fit, possible, not suited)", hi: "मेल (अच्छा मेल, संभव, उपयुक्त नहीं)" },
+    kind: "kindOurs",
+    source: {
+      en: "Our rules: FAO ECOCROP crop ranges compared with NASA POWER climate and ISRIC SoilGrids 2.0 soil at the district centre",
+      hi: "हमारे नियम: FAO ECOCROP की फ़सल सीमाएँ, ज़िले के केंद्र पर NASA POWER जलवायु और ISRIC SoilGrids 2.0 मिट्टी से मिलाकर",
+    },
+    asOf: { en: "climate 2001-2025", hi: "जलवायु 2001-2025" },
+    method: true,
+  },
+  {
+    figure: { en: "Profit per acre at MSP and at the import price (CSV)", hi: "एमएसपी और आयात कीमत पर प्रति एकड़ मुनाफ़ा (CSV)" },
+    kind: "kindFromOfficial",
+    source: {
+      en: "MSP: Union Cabinet decisions (PIB). Yield and cost: CACP price policy reports, state averages. Import price: DGCI&S unit value plus CBIC duty",
+      hi: "एमएसपी: केंद्रीय मंत्रिमंडल के फ़ैसले (PIB)। उपज और लागत: CACP मूल्य नीति रिपोर्ट, राज्य औसत। आयात कीमत: DGCI&S इकाई मूल्य और CBIC शुल्क",
+    },
+    asOf: { en: "kharif 2026-27, rabi 2027-28", hi: "ख़रीफ़ 2026-27, रबी 2027-28" },
+  },
+  {
+    figure: { en: "India's imports, last 12 months (CSV)", hi: "भारत का आयात, पिछले 12 महीने (CSV)" },
+    kind: "kindOfficial",
+    source: { en: "DGCI&S foreign trade data, via TradeStat (Ministry of Commerce)", hi: "DGCI&S विदेश व्यापार डेटा, TradeStat के ज़रिए (वाणिज्य मंत्रालय)" },
+    asOf: { en: `up to ${importsLatest}`, hi: `${importsLatest} तक` },
+  },
+] as const;
 ---
 <Base lang={lang} title={t(lang, "officer")} path="officer/">
   <h1>{t(lang, "officer")}</h1>
   <p>{t(lang, "officerLead")}</p>
-  <p><a href="/district-crop-fit.csv" download>{t(lang, "officerCsv")}</a></p>
+  <p><a href="/district-crop-fit.csv" download>{t(lang, "officerCsv")}</a> · <a href="#sources">{t(lang, "provTitle")}</a></p>
   <p class="muted">{STATES.map((s, i) => <>{i > 0 && " · "}<a href={`#${s.replaceAll(" ", "-")}`}>{STATE_NAME[s][lang]}</a></>)}</p>
   <p class="legend">{["optimal", "climate_ok", "possible", "needs_irrigation", "unsuitable", "none"].map((f) => (
     <span><span class={`dot ${f}`} style={`background: var(--fit-${f})`}></span>{FIT[f][lang]}</span>
@@ -54,6 +89,27 @@ const key = (f: string) => (FIT[f] ? f : "none");
       </section>
     );
   })}
+  <section id="sources">
+    <h2>{t(lang, "provTitle")}</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>{t(lang, "provFigure")}</th><th>{t(lang, "provKind")}</th><th>{t(lang, "provSource")}</th><th>{t(lang, "provAsOf")}</th></tr>
+        </thead>
+        <tbody>
+          {PROVENANCE.map((p) => (
+            <tr>
+              <td>{p.figure[lang]}</td>
+              <td><span class={`kind ${p.kind}`}>{t(lang, p.kind)}</span></td>
+              <td>{p.source[lang]}{"method" in p && <> (<a href={`/${lang}/method/`}>{t(lang, "method")}</a>)</>}</td>
+              <td>{p.asOf[lang]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><a href={`/${lang}/sources/`}>{t(lang, "sources")}</a></p>
+  </section>
   <p class="note">{t(lang, "officerNote")}</p>
 </Base>
 
@@ -65,4 +121,6 @@ const key = (f: string) => (FIT[f] ? f : "none");
   .grid-fit thead th { white-space: nowrap; }
   .cell { color: #fff; border: 1px solid #fff; white-space: nowrap; }
   .cell.possible, .cell.none { color: var(--ink); }
+  .kind { font-weight: 600; }
+  .kind.kindOurs { color: var(--soil); }
 </style>

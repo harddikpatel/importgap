@@ -1,0 +1,83 @@
+---
+// How the fit rating is worked out, with the crop ranges it uses. Static, built with the site.
+import Base from "../../layouts/Base.astro";
+import { LANGS, CROP_NAME, FIT, t, type Crop, type Lang } from "../../lib/i18n";
+import requirementsCsv from "../../../config/crop_requirements.csv?raw";
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+
+// The source column is last and holds commas, so only the first 15 columns are split out.
+const [head, ...lines] = requirementsCsv.trim().split(/\r?\n/);
+const cols = head.split(",");
+const crops = lines.map((l) => Object.fromEntries(l.split(",").slice(0, 15).map((v, i) => [cols[i], v])));
+const span = (c: Record<string, string>, pre: string, post = "") =>
+  `${c[`${pre}_opt_min${post}`]}–${c[`${pre}_opt_max${post}`]} (${c[`${pre}_abs_min${post}`]}–${c[`${pre}_abs_max${post}`]})`;
+const SEASON = { kharif: { en: "Kharif (June to October)", hi: "ख़रीफ़ (जून से अक्टूबर)" }, rabi: { en: "Rabi (November to February)", hi: "रबी (नवंबर से फ़रवरी)" }, perennial: { en: "Perennial (whole year)", hi: "बारहमासी (पूरा साल)" } } as Record<string, Record<Lang, string>>;
+
+const TEXT = {
+  lead: {
+    en: "The fit rating is calculated by FasalFit. It is not an official rating from any government body. It compares three public datasets at one point in each district, the district centre:",
+    hi: "मेल की रेटिंग FasalFit की गणना है। यह किसी सरकारी संस्था की रेटिंग नहीं है। यह हर ज़िले के एक बिंदु (ज़िले के केंद्र) पर तीन सार्वजनिक डेटासेट मिलाती है:",
+  },
+  inputs: [
+    { en: "Crop needs: FAO ECOCROP, the best range and the outer limits for temperature, rain and topsoil pH.", hi: "फ़सल की ज़रूरत: FAO ECOCROP, तापमान, बारिश और ऊपरी मिट्टी के pH की सबसे अच्छी सीमा और बाहरी सीमा।" },
+    { en: "Climate: NASA POWER, averages for 2001-2025: mean temperature in the crop's season and rain per year.", hi: "जलवायु: NASA POWER, 2001-2025 का औसत: फ़सल के मौसम का औसत तापमान और सालाना बारिश।" },
+    { en: "Soil: ISRIC SoilGrids 2.0, topsoil pH at 0-30 cm.", hi: "मिट्टी: ISRIC SoilGrids 2.0, 0-30 सेमी ऊपरी मिट्टी का pH।" },
+  ],
+  rulesTitle: { en: "Rules", hi: "नियम" },
+  rules: [
+    { en: `Temperature and rain are each rated: inside the best range is "${FIT.optimal.en}", inside the outer limits is "${FIT.possible.en}", outside is "${FIT.unsuitable.en}".`, hi: `तापमान और बारिश दोनों की अलग रेटिंग होती है: सबसे अच्छी सीमा के अंदर "${FIT.optimal.hi}", बाहरी सीमा के अंदर "${FIT.possible.hi}", उसके बाहर "${FIT.unsuitable.hi}"।` },
+    { en: `Rain below the outer limit gives "${FIT.needs_irrigation.en}", because irrigation can make up for it. Rain up to 25% above the outer limit still counts as "${FIT.possible.en}".`, hi: `बाहरी सीमा से कम बारिश पर "${FIT.needs_irrigation.hi}", क्योंकि सिंचाई से कमी पूरी हो सकती है। बाहरी सीमा से 25% तक ज़्यादा बारिश भी "${FIT.possible.hi}" मानी जाती है।` },
+    { en: `Topsoil pH outside the outer limits lowers a crop to "${FIT.possible.en}" and never rules it out. It is one point per district, and the ECOCROP pH limits are narrower than the black soils these crops grow on (urad in Dewas and Vidisha grows above pH 7.5).`, hi: `बाहरी सीमा से बाहर pH फ़सल को "${FIT.possible.hi}" तक घटाता है, कभी बाहर नहीं करता। यह ज़िले का एक ही बिंदु है, और ECOCROP की pH सीमा उन काली मिट्टियों से संकरी है जिन पर ये फ़सलें उगती हैं (देवास और विदिशा में उड़द pH 7.5 से ऊपर उगती है)।` },
+    { en: "The overall rating is the worst of the factors.", hi: "कुल रेटिंग सबसे कमज़ोर कारक के बराबर होती है।" },
+    { en: `Cashew and dates are rated "${FIT.climate_ok.en}" at best, because their ranges cannot tell the Konkan coast, where cashew grows, from the plateau above it.`, hi: `काजू और खजूर को अधिकतम "${FIT.climate_ok.hi}" मिलता है, क्योंकि उनकी सीमाएँ कोंकण तट (जहाँ काजू उगता है) और उसके ऊपर के पठार में फ़र्क नहीं कर पातीं।` },
+    { en: "Soil texture is shown on the district page but not scored.", hi: "मिट्टी की बनावट ज़िले के पेज पर दिखती है, पर उसकी रेटिंग नहीं होती।" },
+  ],
+  limitsTitle: { en: "What it does not include", hi: "इसमें क्या शामिल नहीं है" },
+  limits: {
+    en: "One point cannot show the whole district. The climate is a long-term average, not this year's monsoon. The rating does not include irrigation, markets or what farmers grow today. Check with the Krishi Vigyan Kendra (KVK) and the state agriculture department before you decide.",
+    hi: "एक बिंदु पूरे ज़िले को नहीं दिखा सकता। जलवायु दीर्घकालीन औसत है, इस साल का मानसून नहीं। रेटिंग में सिंचाई, बाज़ार या आज बोई जाने वाली फ़सलें शामिल नहीं हैं। फ़ैसले से पहले कृषि विज्ञान केंद्र (KVK) और राज्य कृषि विभाग से पुष्टि करें।",
+  },
+  tableTitle: { en: "Crop ranges used (FAO ECOCROP)", hi: "इस्तेमाल की गई फ़सल सीमाएँ (FAO ECOCROP)" },
+  tableNote: { en: "Best range, with the outer limits in brackets.", hi: "सबसे अच्छी सीमा, बाहरी सीमा कोष्ठक में।" },
+  crop: { en: "Crop", hi: "फ़सल" },
+  season: { en: "Season used for temperature", hi: "तापमान के लिए मौसम" },
+  temp: { en: "Mean temperature, °C", hi: "औसत तापमान, °C" },
+  rain: { en: "Rain per year, mm", hi: "सालाना बारिश, मिमी" },
+  ph: { en: "Topsoil pH", hi: "ऊपरी मिट्टी का pH" },
+};
+---
+<Base lang={lang} title={t(lang, "method")} path="method/">
+  <h1>{t(lang, "method")}</h1>
+  <p>{TEXT.lead[lang]}</p>
+  <ul>{TEXT.inputs.map((x) => <li>{x[lang]}</li>)}</ul>
+
+  <h2>{TEXT.rulesTitle[lang]}</h2>
+  <ol>{TEXT.rules.map((x) => <li>{x[lang]}</li>)}</ol>
+
+  <h2>{TEXT.tableTitle[lang]}</h2>
+  <p class="muted">{TEXT.tableNote[lang]}</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>{TEXT.crop[lang]}</th><th>{TEXT.season[lang]}</th><th>{TEXT.temp[lang]}</th><th>{TEXT.rain[lang]}</th><th>{TEXT.ph[lang]}</th></tr>
+      </thead>
+      <tbody>
+        {crops.map((c) => (
+          <tr>
+            <td><a href={`/${lang}/crop/${c.crop}/`}>{CROP_NAME[c.crop as Crop][lang]}</a> <span class="muted">({c.scientific_name})</span></td>
+            <td>{SEASON[c.season][lang]}</td>
+            <td>{span(c, "temp", "_c")}</td>
+            <td>{span(c, "rain", "_mm")}</td>
+            <td>{span(c, "ph")}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>{TEXT.limitsTitle[lang]}</h2>
+  <p>{TEXT.limits[lang]}</p>
+  <p><a href={`/${lang}/sources/`}>{t(lang, "sources")}</a> · <a href={`/${lang}/officer/`}>{t(lang, "officer")}</a></p>
+</Base>
