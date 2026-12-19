@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rankCrops, toCsv } from "../src/lib/rank.ts";
+import { rankCrops, toCsv, littleGrown } from "../src/lib/rank.ts";
 
 test("puts better fit first, whatever the profit", () => {
   const order = rankCrops([
@@ -31,4 +31,13 @@ test("missing fit and missing profit go last", () => {
 
 test("writes CSV with quotes where needed", () => {
   assert.equal(toCsv(["name", "n"], [["Ahmadabad", 1], ['Dang, "x"', null]]), 'name,n\r\nAhmadabad,1\r\n"Dang, ""x""",\r\n');
+});
+
+test("flags a good fit only where the district grows little of the crop", () => {
+  assert.equal(littleGrown("optimal", 0), true);
+  assert.equal(littleGrown("optimal", 999), true);
+  assert.equal(littleGrown("optimal", 1000), false);
+  assert.equal(littleGrown("possible", 0), false);
+  assert.equal(littleGrown("optimal", null), false);
+  assert.equal(littleGrown("optimal", undefined), false);
 });

@@ -15,6 +15,12 @@ export function rankCrops(rows: CropFacts[]): string[] {
     .map((r) => r.crop);
 }
 
+// "Good fit, little grown here": rated good fit, but the district grew under LITTLE_GROWN_HA a year (DES).
+// No area (null: district formed after the DES years; undefined: crop not in DES) is never flagged.
+export const LITTLE_GROWN_HA = 1000;
+export const littleGrown = (fit: string | undefined, areaHa: number | null | undefined) =>
+  fit === "optimal" && typeof areaHa === "number" && areaHa < LITTLE_GROWN_HA;
+
 const cell = (v: unknown) => {
   const s = v == null ? "" : String(v);
   return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;

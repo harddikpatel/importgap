@@ -2,8 +2,8 @@
 import Base from "../../../layouts/Base.astro";
 import FitChip from "../../../components/FitChip.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, t, num, signedInr, type Lang } from "../../../lib/i18n";
-import { districts, climate, fit, margin, importValueCr, season } from "../../../lib/data";
-import { rankCrops } from "../../../lib/rank";
+import { districts, climate, fit, margin, importValueCr, season, areaHa, areaYears } from "../../../lib/data";
+import { rankCrops, littleGrown } from "../../../lib/rank";
 
 export const getStaticPaths = () =>
   LANGS.flatMap((lang) => districts.map((d) => ({ params: { lang, lgd: d.lgd_code }, props: { d } })));
@@ -21,6 +21,8 @@ const rows = rankCrops(
   })),
 ) as (typeof CROPS)[number][];
 const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v));
+const little = rows.filter((crop) => littleGrown(fits?.[crop]?.overall, areaHa(d.lgd_code, crop)));
+const noArea = CROPS.some((crop) => typeof areaHa(d.lgd_code, crop) !== "number");
 ---
 <Base lang={lang} title={d.name} path={`district/${d.lgd_code}/`}>
   <p class="muted"><a href={`/${lang}/`}>{t(lang, "backHome")}</a> / {STATE_NAME[d.state][lang]}</p>
@@ -37,6 +39,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
           <th>{t(lang, "fit")}</th>
           <th class="n">{t(lang, "marginMsp")}<br />{t(lang, "perAcre")}</th>
           <th class="n">{t(lang, "marginImport")}<br />{t(lang, "perAcre")}</th>
+          <th class="n">{t(lang, "areaGrown")}<br />{t(lang, "haYear")}</th>
           <th class="n">{t(lang, "imports12m")}</th>
           <th>{t(lang, "brief")}</th>
         </tr>
@@ -56,6 +59,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
               <td class={`n ${(m?.margin_c2_at_import_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
                 {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
               </td>
+              <td class="n">{typeof areaHa(d.lgd_code, crop) === "number" ? num(areaHa(d.lgd_code, crop) as number) : "–"}</td>
               <td class="n">₹{num(importValueCr(crop))} {t(lang, "crore")}</td>
               <td><a href={`/${lang}/brief/${d.lgd_code}/${crop}/`} rel="nofollow">{t(lang, "brief")}</a></td>
             </tr>
@@ -65,6 +69,19 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
     </table>
   </div>
   <p class="note">{t(lang, "marginNote")}</p>
+  <p class="muted small">{t(lang, "areaGrown")}: DES, {areaYears}. {noArea && t(lang, "noAreaData")}</p>
+
+  {little.length > 0 && (
+    <section class="little">
+      <h2>{t(lang, "littleGrownTitle")}</h2>
+      <p>{t(lang, "littleGrownLead").replace("{years}", areaYears)}</p>
+      <ul>
+        {little.map((crop) => (
+          <li><a href={`/${lang}/crop/${crop}/`}>{CROP_NAME[crop][lang]}</a>{`: ${num(areaHa(d.lgd_code, crop) as number)} ${t(lang, "haYear")}`}</li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <h2>{t(lang, "climateSoil")}</h2>
   {c && (
@@ -88,6 +105,8 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
 
 <style>
   .small { font-size: 0.8rem; }
+  .little { border: 1px solid var(--line); border-left: 4px solid var(--fit-optimal); border-radius: 8px; padding: 4px 16px 8px; margin-top: 16px; }
+  .little h2 { margin-top: 10px; }
   .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 0; }
   .facts div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
   .facts dt { color: var(--muted); font-size: 0.85rem; }

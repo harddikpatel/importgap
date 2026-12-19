@@ -5,6 +5,7 @@ import suitabilityJson from "../../data/suitability.json";
 import marginsJson from "../../data/crop_margins.json";
 import importsJson from "../../data/imports_summary.json";
 import landedJson from "../../data/landed_prices.json";
+import areaJson from "../../data/district_area.json";
 import { CROPS, type Crop } from "./i18n";
 
 export type District = { lgd_code: string; name: string; state: string; lon: number; lat: number; has_boundary: boolean };
@@ -44,6 +45,12 @@ export const importVsMsp = (crop: Crop): number | null => {
   const tonnes = imports[crop].find((r) => r.form === l.form && r.relation === l.relation)?.tonnes_12m ?? 0;
   return tonnes >= MIN_IMPORT_T ? l.landed_vs_msp_pct : null;
 };
+
+// Hectares a year under the crop (DES, mean of areaYears). null: district formed after those years; undefined: crop not in DES.
+export const areaHa = (lgd: string, crop: Crop): number | null | undefined =>
+  (areaJson.area_ha as Record<string, Record<string, number | null>>)[lgd]?.[crop];
+export const areaYears = areaJson.years;
+export const areaCheck = areaJson.check as Record<string, { area_ha: number; share: Record<string, number> }>;
 
 export const season = (crop: Crop) =>
   crop === "cashew" || crop === "dates" ? "perennial" : ["chana", "masoor", "mustard"].includes(crop) ? "rabi" : "kharif";
