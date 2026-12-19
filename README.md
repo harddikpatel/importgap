@@ -15,6 +15,7 @@ Coverage: 10 crops, 125 districts in 3 states, English and Hindi.
 - **District pages.** Rain, temperature, topsoil pH and texture, and the fit of every crop.
 - **FPO opportunity brief.** A printable one-page brief for one district and crop, written by Amazon Bedrock. Every number in it comes from the site's data, never from the model.
 - **Report a wrong number.** A short form linked from every page. Reports are kept without names or contact details and checked against the source.
+- **Where each figure comes from.** The page for district officials and its CSV mark each figure as official or calculated by FasalFit. A method page gives the fit rules and the crop ranges they use.
 - **English and Hindi** on every page, and a sources page that names each data source.
 
 ## Architecture

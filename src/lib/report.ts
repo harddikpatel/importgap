@@ -4,9 +4,9 @@ export const MAX_TEXT = 500;
 export type Report = { page: string; figure: string; problem: string; correct: string; source: string };
 export type Checked = { ok: true; report: Report } | { ok: false; bot: boolean };
 
-// Paths as Base.astro gets them: "", "sources/", "officer/", "crop/<crop>/", "district/<lgd>/", "brief/<lgd>/<crop>/".
+// Paths as Base.astro gets them: "", "sources/", "officer/", "method/", "crop/<crop>/", "district/<lgd>/", "brief/<lgd>/<crop>/".
 export function isKnownPage(path: string, crops: readonly string[], lgds: ReadonlySet<string>): boolean {
-  if (path === "" || path === "sources/" || path === "officer/") return true;
+  if (path === "" || path === "sources/" || path === "officer/" || path === "method/") return true;
   const p = path.split("/");
   if (p.length === 3 && p[2] === "") {
     if (p[0] === "crop") return crops.includes(p[1]);

@@ -17,9 +17,14 @@ const SOURCES = [
     url: "https://www.cbic.gov.in/",
   },
   {
-    name: "Union Cabinet MSP decisions (as reported by All India Radio News)",
-    use: { en: "MSP for kharif 2026-27 and rabi 2027-28", hi: "ख़रीफ़ 2026-27 और रबी 2027-28 के लिए एमएसपी" },
-    url: "https://newsonair.gov.in/union-cabinet-hikes-minimum-support-prices-for-rabi-crops-for-2027-28-marketing-season/",
+    name: "Union Cabinet MSP for kharif crops 2026-27 (PIB press release, 13 May 2026)",
+    use: { en: "MSP for soybean, sunflower, groundnut, tur and urad", hi: "सोयाबीन, सूरजमुखी, मूँगफली, तुअर और उड़द का एमएसपी" },
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617",
+  },
+  {
+    name: "Union Cabinet MSP for rabi crops 2027-28 (PIB press release, 30 September 2026)",
+    use: { en: "MSP for chana, masoor and mustard", hi: "चना, मसूर और सरसों का एमएसपी" },
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316941",
   },
   {
     name: "CACP Price Policy reports, Annex Table 5.5",
@@ -42,9 +47,12 @@ const SOURCES = [
     url: "https://gaez.fao.org/pages/ecocrop",
   },
   {
-    name: "Local Government Directory (LGD), via ramSeraph/opendata",
-    use: { en: "District list and codes", hi: "ज़िलों की सूची और कोड" },
-    url: "https://ramseraph.github.io/opendata/lgd/",
+    name: "Local Government Directory (LGD), Ministry of Panchayati Raj",
+    use: {
+      en: "District list and codes. We read them from the ramSeraph/opendata copy of LGD (ramseraph.github.io/opendata/lgd), taken on 5 December 2026.",
+      hi: "ज़िलों की सूची और कोड। हमने इन्हें LGD की ramSeraph/opendata प्रति (ramseraph.github.io/opendata/lgd) से 5 दिसंबर 2026 को लिया।",
+    },
+    url: "https://lgdirectory.gov.in/",
   },
   {
     name: "District boundaries: ramSeraph/indian_admin_boundaries (CC0 1.0), from datameet and LGD/Bharatmaps",
@@ -67,5 +75,6 @@ const SOURCES = [
       </tbody>
     </table>
   </div>
+  <p><a href={`/${lang}/method/`}>{t(lang, "method")}</a></p>
   <p class="note">{t(lang, "kvk")}</p>
 </Base>
