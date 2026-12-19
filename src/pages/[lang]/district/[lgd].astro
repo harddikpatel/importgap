@@ -1,114 +1,368 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import FitChip from "../../../components/FitChip.astro";
-import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, t, num, signedInr, type Lang } from "../../../lib/i18n";
+import DistrictLocator from "../../../components/DistrictLocator.astro";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, FIT, t, num, signedInr, type Lang } from "../../../lib/i18n";
 import { districts, climate, fit, margin, importValueCr, season, areaHa, areaYears } from "../../../lib/data";
 import { rankCrops, littleGrown } from "../../../lib/rank";
 
 export const getStaticPaths = () =>
   LANGS.flatMap((lang) => districts.map((d) => ({ params: { lang, lgd: d.lgd_code }, props: { d } })));
 
+type C = (typeof CROPS)[number];
 const lang = Astro.params.lang as Lang;
 const { d } = Astro.props;
 const c = climate.get(d.lgd_code);
 const fits = fit.get(d.lgd_code);
+const fitOf = (crop: C) => fits?.[crop]?.overall ?? "none";
+const mspProfit = (crop: C) => margin(crop, d.state)?.margin_c2_at_msp_inr_per_acre;
 const rows = rankCrops(
-  CROPS.map((crop) => ({
-    crop,
-    fit: fits?.[crop]?.overall,
-    profitAtMsp: margin(crop, d.state)?.margin_c2_at_msp_inr_per_acre,
-    importCr: importValueCr(crop),
-  })),
-) as (typeof CROPS)[number][];
+  CROPS.map((crop) => ({ crop, fit: fitOf(crop), profitAtMsp: mspProfit(crop), importCr: importValueCr(crop) })),
+) as C[];
 const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v));
-const little = rows.filter((crop) => littleGrown(fits?.[crop]?.overall, areaHa(d.lgd_code, crop)));
-const noArea = CROPS.some((crop) => typeof areaHa(d.lgd_code, crop) !== "number");
+const area = (crop: C) => {
+  const a = areaHa(d.lgd_code, crop);
+  return typeof a === "number" ? a : null;
+};
+const little = rows.filter((crop) => littleGrown(fitOf(crop), areaHa(d.lgd_code, crop)));
+const noArea = CROPS.some((crop) => area(crop) == null);
+const fill = (s: string, v: Record<string, string | number>) => Object.entries(v).reduce((out, [k, x]) => out.replace(`{${k}}`, String(x)), s);
+
+// The answer first: how many crops fit, and which of them pays best at MSP.
+const good = rows.filter((crop) => fitOf(crop) === "optimal");
+const possible = rows.filter((crop) => fitOf(crop) === "possible");
+const byProfit = (list: C[]) => list.filter((crop) => mspProfit(crop) != null).sort((a, b) => mspProfit(b)! - mspProfit(a)!);
+const best = byProfit(good)[0];
+const verdict =
+  good.length === 0
+    ? fill(t(lang, "verdictNone"), { n: possible.length })
+    : good.length === 1 ? t(lang, "verdictGoodOne") : fill(t(lang, "verdictGood"), { n: good.length });
+const tally = ["optimal", "possible", "needs_irrigation", "climate_ok", "unsuitable"]
+  .map((f) => ({ f, n: rows.filter((crop) => fitOf(crop) === f).length }))
+  .filter((x) => x.n > 0);
+
+// Best kharif crop, then best rabi crop on the same field, both good fits.
+const pairK = byProfit(good.filter((crop) => season(crop) === "kharif"))[0];
+const pairR = byProfit(good.filter((crop) => season(crop) === "rabi"))[0];
+
+// Bars: profit against the best crop here; area against the district that grows the most of it in the state.
+const maxProfit = Math.max(1, ...rows.map((crop) => Math.abs(mspProfit(crop) ?? 0)));
+const sameState = districts.filter((x) => x.state === d.state);
+const topArea = (crop: C) =>
+  sameState.reduce<{ ha: number; name: string } | null>((top, x) => {
+    const a = areaHa(x.lgd_code, crop);
+    return typeof a === "number" && (!top || a > top.ha) ? { ha: a, name: x.name } : top;
+  }, null);
+const pct = (v: number, of: number) => `${Math.max(2, Math.min(100, (Math.abs(v) / of) * 100)).toFixed(1)}%`;
+
+// Season strip, months from June: kharif June to October, rabi November to March, tree crops all year.
+const months = t(lang, "months").split(" ");
+const SPAN: Record<string, [number, number]> = { kharif: [0, 5], rabi: [5, 5], perennial: [0, 12] };
+const lanes = (["kharif", "rabi", "perennial"] as const)
+  .map((s) => ({ s, crops: rows.filter((crop) => season(crop) === s && ["optimal", "possible", "climate_ok"].includes(fitOf(crop))) }))
+  .filter((l) => l.crops.length > 0);
+
+// Gauges: where the district sits on a fixed scale.
+const at = (v: number, lo: number, hi: number) => `${Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100)).toFixed(1)}%`;
+const RAIN_MAX = 2600;
 ---
 <Base lang={lang} title={d.name} path={`district/${d.lgd_code}/`}>
-  <p class="muted"><a href={`/${lang}/`}>{t(lang, "backHome")}</a> / {STATE_NAME[d.state][lang]}</p>
-  <h1>{d.name}</h1>
+  <section class="hero">
+    <div>
+      <p class="muted crumbs"><a href={`/${lang}/`}>{t(lang, "backHome")}</a> / {STATE_NAME[d.state][lang]}</p>
+      <h1>{d.name}</h1>
+      <p class="verdict">
+        {verdict}
+        {best && <> {fill(t(lang, "verdictBest"), { crop: CROP_NAME[best][lang], money: money(mspProfit(best)) })}</>}
+      </p>
+      <ul class="tally">
+        {tally.map((x) => (
+          <li><span class="dot" style={`background: var(--fit-${x.f})`}></span><b>{x.n}</b> {FIT[x.f][lang]}</li>
+        ))}
+      </ul>
+    </div>
+    <DistrictLocator lgd={d.lgd_code} state={d.state} label={fill(t(lang, "locatorLabel"), { state: STATE_NAME[d.state][lang], district: d.name })} />
+  </section>
+
+  {(little.length > 0 || (pairK && pairR)) && (
+    <div class="callouts">
+      {little.length > 0 && (
+        <section class="callout opp">
+          <p class="eyebrow">{t(lang, "opportunity")}</p>
+          <h2>{t(lang, "littleGrownTitle")}</h2>
+          <p>{t(lang, "littleGrownLead").replace("{years}", areaYears)}</p>
+          <ul class="pills">
+            {little.map((crop) => (
+              <li><a href={`#crop-${crop}`}>{CROP_NAME[crop][lang]}</a> <span>{num(area(crop)!)} {t(lang, "haYear")}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {pairK && pairR && (
+        <section class="callout pair">
+          <p class="eyebrow">{SEASON.kharif[lang]} + {SEASON.rabi[lang]}</p>
+          <h2>{t(lang, "pairTitle")}</h2>
+          <p class="pairsum">{money(mspProfit(pairK)! + mspProfit(pairR)!)}</p>
+          <p>{fill(t(lang, "pairLead"), { k: CROP_NAME[pairK][lang], r: CROP_NAME[pairR][lang] })}</p>
+        </section>
+      )}
+    </div>
+  )}
 
   <h2>{t(lang, "crops")}</h2>
   <p class="muted">{t(lang, "rankOrder")}</p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>{lang === "en" ? "Crop" : "फ़सल"}</th>
-          <th>{t(lang, "season")}</th>
-          <th>{t(lang, "fit")}</th>
-          <th class="n">{t(lang, "marginMsp")}<br />{t(lang, "perAcre")}</th>
-          <th class="n">{t(lang, "marginImport")}<br />{t(lang, "perAcre")}</th>
-          <th class="n">{t(lang, "areaGrown")}<br />{t(lang, "haYear")}</th>
-          <th class="n">{t(lang, "imports12m")}</th>
-          <th>{t(lang, "brief")}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((crop) => {
-          const m = margin(crop, d.state);
-          return (
-            <tr>
-              <td><a href={`/${lang}/crop/${crop}/`}>{CROP_NAME[crop][lang]}</a></td>
-              <td>{SEASON[season(crop)][lang]}</td>
-              <td><FitChip fit={fits?.[crop]?.overall ?? "none"} lang={lang} /></td>
-              <td class={`n ${(m?.margin_c2_at_msp_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
-                {money(m?.margin_c2_at_msp_inr_per_acre)}
-                {m && m.cost_basis !== d.state && <div class="muted small">{t(lang, "allIndiaCost")}</div>}
-              </td>
-              <td class={`n ${(m?.margin_c2_at_import_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
-                {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
-              </td>
-              <td class="n">{typeof areaHa(d.lgd_code, crop) === "number" ? num(areaHa(d.lgd_code, crop) as number) : "–"}</td>
-              <td class="n">₹{num(importValueCr(crop))} {t(lang, "crore")}</td>
-              <td><a href={`/${lang}/brief/${d.lgd_code}/${crop}/`} rel="nofollow">{t(lang, "brief")}</a></td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+  <div class="cards">
+    {rows.map((crop) => {
+      const m = margin(crop, d.state);
+      const p = m?.margin_c2_at_msp_inr_per_acre;
+      const a = area(crop);
+      const top = topArea(crop);
+      const f = fitOf(crop);
+      return (
+        <article id={`crop-${crop}`} class={`crop s-${season(crop)} ${f === "unsuitable" ? "dim" : ""}`} style={`--fit: var(--fit-${f})`}>
+          <div class="top">
+            <span class="season">{SEASON[season(crop)][lang]}</span>
+            {little.includes(crop) && <span class="ribbon">{t(lang, "opportunity")}</span>}
+          </div>
+          <h3><a href={`/${lang}/crop/${crop}/`}>{CROP_NAME[crop][lang]}</a></h3>
+          <FitChip fit={f} lang={lang} />
+          {p != null && (
+            <div class="metric">
+              <span class="lbl">{t(lang, "marginMsp")} {t(lang, "perAcre")}</span>
+              <span class={`val ${p < 0 ? "neg" : "pos"}`}>{money(p)}</span>
+              <span class={`meter ${p < 0 ? "minus" : ""}`}><i style={`width: ${pct(p, maxProfit)}`}></i></span>
+              <span class="sub">
+                {m && m.cost_basis !== d.state && <>{t(lang, "allIndiaCost")} · </>}
+                {t(lang, "atImport")}: {m?.margin_c2_at_import_inr_per_acre == null
+                  ? t(lang, "noImportPrice")
+                  : <span class={m.margin_c2_at_import_inr_per_acre < 0 ? "neg" : ""}>{money(m.margin_c2_at_import_inr_per_acre)}</span>}
+              </span>
+            </div>
+          )}
+          {a != null && (
+            <div class="metric">
+              <span class="lbl">{t(lang, "areaGrown")}</span>
+              <span class="val">{num(a)} <small>{t(lang, "haYear")}</small></span>
+              {top && <span class="meter area"><i style={`width: ${pct(a, top.ha)}`}></i></span>}
+              {top && <span class="sub">{fill(t(lang, "topInState"), { state: STATE_NAME[d.state][lang], ha: num(top.ha), district: top.name })}</span>}
+            </div>
+          )}
+          <p class="imports">{fill(t(lang, "importBill"), { v: `₹${num(importValueCr(crop))} ${t(lang, "crore")}` })}</p>
+          <a class="btn" href={`/${lang}/brief/${d.lgd_code}/${crop}/`} rel="nofollow">{t(lang, "brief")} →</a>
+        </article>
+      );
+    })}
   </div>
+
+  <details class="tableview">
+    <summary>{t(lang, "tableView")}</summary>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{lang === "en" ? "Crop" : "फ़सल"}</th>
+            <th>{t(lang, "season")}</th>
+            <th>{t(lang, "fit")}</th>
+            <th class="n">{t(lang, "marginMsp")}<br />{t(lang, "perAcre")}</th>
+            <th class="n">{t(lang, "marginImport")}<br />{t(lang, "perAcre")}</th>
+            <th class="n">{t(lang, "areaGrown")}<br />{t(lang, "haYear")}</th>
+            <th class="n">{t(lang, "imports12m")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((crop) => {
+            const m = margin(crop, d.state);
+            return (
+              <tr>
+                <td>{CROP_NAME[crop][lang]}</td>
+                <td>{SEASON[season(crop)][lang]}</td>
+                <td><FitChip fit={fitOf(crop)} lang={lang} /></td>
+                <td class={`n ${(m?.margin_c2_at_msp_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>{money(m?.margin_c2_at_msp_inr_per_acre)}</td>
+                <td class={`n ${(m?.margin_c2_at_import_inr_per_acre ?? 0) < 0 ? "neg" : ""}`}>
+                  {m && m.margin_c2_at_import_inr_per_acre == null ? <span class="muted small">{t(lang, "noImportPrice")}</span> : money(m?.margin_c2_at_import_inr_per_acre)}
+                </td>
+                <td class="n">{area(crop) != null ? num(area(crop)!) : "–"}</td>
+                <td class="n">₹{num(importValueCr(crop))} {t(lang, "crore")}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </details>
   <p class="note">{t(lang, "marginNote")}</p>
   <p class="muted small">{t(lang, "areaGrown")}: DES, {areaYears}. {noArea && t(lang, "noAreaData")}</p>
 
-  {little.length > 0 && (
-    <section class="little">
-      <h2>{t(lang, "littleGrownTitle")}</h2>
-      <p>{t(lang, "littleGrownLead").replace("{years}", areaYears)}</p>
-      <ul>
-        {little.map((crop) => (
-          <li><a href={`/${lang}/crop/${crop}/`}>{CROP_NAME[crop][lang]}</a>{`: ${num(areaHa(d.lgd_code, crop) as number)} ${t(lang, "haYear")}`}</li>
+  {lanes.length > 0 && (
+    <>
+      <h2>{t(lang, "seasonTitle")}</h2>
+      <div class="strip">
+        <div class="months">{months.map((m) => <span>{m}</span>)}</div>
+        {lanes.map((l) => (
+          <div class="lane">
+            <div class={`band s-${l.s}`} style={`margin-left: ${((SPAN[l.s][0] / 12) * 100).toFixed(2)}%; width: ${((SPAN[l.s][1] / 12) * 100).toFixed(2)}%`}>
+              <span class="bandname">{SEASON[l.s][lang]}</span>
+              {l.crops.map((crop) => (
+                <a class="tag" href={`#crop-${crop}`} style={`--fit: var(--fit-${fitOf(crop)})`}>{CROP_NAME[crop][lang]}</a>
+              ))}
+            </div>
+          </div>
         ))}
-      </ul>
-    </section>
+      </div>
+      <p class="muted small">{t(lang, "seasonNote")}</p>
+    </>
   )}
 
   <h2>{t(lang, "climateSoil")}</h2>
   {c && (
-    <dl class="facts">
-      <div><dt>{t(lang, "rainAnnual")}</dt><dd>{num(c.rain_annual_mm)} {t(lang, "mm")}</dd></div>
-      <div><dt>{t(lang, "rainKharif")}</dt><dd>{num(c.rain_kharif_mm)} {t(lang, "mm")}</dd></div>
-      <div><dt>{t(lang, "tempKharif")}</dt><dd>{c.temp_kharif_c} °C</dd></div>
-      <div><dt>{t(lang, "tempRabi")}</dt><dd>{c.temp_rabi_c} °C</dd></div>
-      {c.soil_ph != null ? (
-        <>
-          <div><dt>{t(lang, "soilPh")}</dt><dd>{c.soil_ph}</dd></div>
-          <div><dt>{t(lang, "texture")}</dt><dd>{TEXTURE[c.texture as string]?.[lang]}</dd></div>
-        </>
-      ) : (
-        <div><dt>{t(lang, "texture")}</dt><dd class="muted">{t(lang, "noSoil")}</dd></div>
+    <div class="gauges">
+      <div class="gauge">
+        <p class="lbl">{t(lang, "rain")}</p>
+        <div class="tubes">
+          {[c.rain_annual_mm, c.rain_kharif_mm].map((v, i) => (
+            <div class="tube-wrap">
+              <div class="tube"><i style={`height: ${at(v, 0, RAIN_MAX)}`}></i></div>
+              <div><b>{num(v)}</b> <span class="muted small">{t(lang, "mm")}</span><br /><span class="muted small">{i === 0 ? t(lang, "perYear") : t(lang, "junSep")}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="gauge">
+        <p class="lbl">{t(lang, "meanTemp")}</p>
+        <div class="scale temp">
+          <span class="pin" style={`left: ${at(c.temp_kharif_c, 10, 40)}`}><em>{SEASON.kharif[lang]}</em><b>{c.temp_kharif_c} °C</b></span>
+          <span class="pin below" style={`left: ${at(c.temp_rabi_c, 10, 40)}`}><b>{c.temp_rabi_c} °C</b><em>{SEASON.rabi[lang]}</em></span>
+        </div>
+        <div class="ends"><span>10 °C</span><span>40 °C</span></div>
+      </div>
+      {c.soil_ph != null && (
+        <div class="gauge">
+          <p class="lbl">{t(lang, "soilPh")}</p>
+          <div class="scale ph">
+            <span class="pin" style={`left: ${at(c.soil_ph, 4, 9)}`}><b>{c.soil_ph}</b></span>
+          </div>
+          <div class="ends"><span>4 · {t(lang, "acidic")}</span><span>{t(lang, "neutral")}</span><span>{t(lang, "alkaline")} · 9</span></div>
+        </div>
       )}
-    </dl>
+      <div class="gauge">
+        <p class="lbl">{t(lang, "texture")}</p>
+        {c.soil_ph != null ? (
+          <>
+            <div class="texture">
+              {["light", "medium", "heavy"].map((x) => <span class={x === c.texture ? "on" : ""}>{TEXTURE[x][lang]}</span>)}
+            </div>
+            <p class="muted small">{fill(t(lang, "claySand"), { c: c.clay_pct ?? "–", s: c.sand_pct ?? "–" })}</p>
+          </>
+        ) : (
+          <p class="muted">{t(lang, "noSoil")}</p>
+        )}
+      </div>
+    </div>
   )}
   <p class="note">{t(lang, "kvk")}</p>
+  <script is:inline>addEventListener("beforeprint", () => document.querySelectorAll("details.tableview").forEach((x) => (x.open = true)));</script>
 </Base>
 
 <style>
   .small { font-size: 0.8rem; }
-  .little { border: 1px solid var(--line); border-left: 4px solid var(--fit-optimal); border-radius: 8px; padding: 4px 16px 8px; margin-top: 16px; }
-  .little h2 { margin-top: 10px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; margin: 0; }
-  .facts div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .facts dt { color: var(--muted); font-size: 0.85rem; }
-  .facts dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 600; }
+  .hero { display: grid; grid-template-columns: 1fr minmax(160px, 280px); gap: 24px; align-items: center; padding: 8px 0; }
+  .crumbs { margin: 0; }
+  .hero h1 { font-size: 2.6rem; margin: 4px 0 8px; }
+  .verdict { font-size: 1.25rem; line-height: 1.45; margin: 0 0 14px; max-width: 34em; }
+  .tally { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); }
+  .tally b { color: var(--ink); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+  .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; margin: 18px 0 4px; }
+  .callout { border-radius: 14px; padding: 16px 18px; }
+  .callout h2 { margin: 2px 0 6px; font-size: 1.15rem; }
+  .callout p { margin: 0 0 8px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 700; }
+  .opp { background: linear-gradient(135deg, #eef5ec, #f8fbf6); border: 1px solid #cfe2cb; }
+  .opp .eyebrow { color: var(--fit-optimal); }
+  .pair { background: linear-gradient(135deg, #eef4f8, #fbf5e6); border: 1px solid #dde3e6; }
+  .pair .eyebrow { color: var(--fit-needs_irrigation); }
+  .pairsum { font-size: 1.9rem; font-weight: 700; color: var(--fit-optimal); }
+  .pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { background: #fff; border: 1px solid #cfe2cb; border-radius: 999px; padding: 3px 12px; }
+  .pills span { color: var(--muted); font-size: 0.85rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .crop { border: 1px solid var(--line); border-top: 4px solid var(--fit); border-radius: 14px; padding: 12px 16px 14px; background: #fff;
+    box-shadow: 0 1px 2px rgba(74, 52, 38, 0.06), 0 6px 18px rgba(74, 52, 38, 0.06); display: flex; flex-direction: column; gap: 6px; scroll-margin-top: 16px; }
+  .crop:target { outline: 3px solid var(--fit); outline-offset: 2px; }
+  .crop.dim { opacity: 0.72; }
+  .crop .top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
+  .season { font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; }
+  .s-kharif .season { background: #e3eef5; color: #2c5d78; }
+  .s-rabi .season { background: #f7ecd2; color: #7a5a14; }
+  .s-perennial .season { background: #ece8e1; color: var(--muted); }
+  .ribbon { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; background: var(--fit-optimal); padding: 2px 9px; border-radius: 999px; }
+  .crop h3 { margin: 2px 0 0; font-size: 1.2rem; }
+  .crop h3 a { color: var(--ink); text-decoration: none; }
+  .crop h3 a:hover, .crop h3 a:focus { text-decoration: underline; }
+  .crop :global(.chip) { align-self: flex-start; }
+  .metric { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; margin-top: 6px; }
+  .metric .lbl { color: var(--muted); font-size: 0.82rem; }
+  .metric .val { font-size: 1.25rem; font-weight: 700; text-align: right; white-space: nowrap; }
+  .metric .val small { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+  .metric .meter, .metric .sub { grid-column: 1 / -1; }
+  .meter { display: block; height: 6px; background: #f0ece6; border-radius: 999px; overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6fa77a, var(--fit-optimal)); }
+  .meter.minus i { background: var(--fit-unsuitable); }
+  .meter.area i { background: linear-gradient(90deg, #b59a7d, var(--soil-light)); }
+  .sub { color: var(--muted); font-size: 0.78rem; }
+  .imports { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 0.85rem; color: var(--muted); }
+  .btn { align-self: flex-start; margin-top: 4px; font-weight: 600; text-decoration: none; }
+  .btn:hover, .btn:focus { text-decoration: underline; }
+
+  .tableview { margin: 16px 0 0; }
+  .tableview summary { cursor: pointer; color: var(--leaf); font-weight: 600; }
+
+  .strip { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; background: var(--panel); }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 0.72rem; color: var(--muted); text-align: center; margin-bottom: 6px; }
+  .lane { margin-top: 6px; }
+  .band { border-radius: 10px; padding: 6px 8px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+  .band.s-kharif { background: linear-gradient(90deg, #cfe3ef, #e3eef5); }
+  .band.s-rabi { background: linear-gradient(90deg, #f3e2b8, #f7ecd2); }
+  .band.s-perennial { background: #e6e1d8; }
+  .bandname { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--soil); margin-right: 4px; }
+  .tag { font-size: 0.8rem; background: #fff; color: var(--ink); text-decoration: none; border-radius: 999px; padding: 1px 10px 1px 8px; }
+  .tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--fit); margin-right: 6px; }
+  .tag:hover, .tag:focus { text-decoration: underline; }
+
+  .gauges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+  .gauge { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 14px; }
+  .gauge .lbl { color: var(--muted); font-size: 0.82rem; margin: 0 0 12px; }
+  .tubes { display: flex; gap: 20px; }
+  .tube-wrap { display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; }
+  .tube { flex: none; width: 24px; height: 90px; border: 2px solid #b9d3e2; border-top: none; border-radius: 0 0 10px 10px; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(#fff 0 21px, #dbe8f0 21px 22px); }
+  .tube i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#7fb6d6, #3b7ea1); }
+  .scale { position: relative; height: 10px; border-radius: 999px; margin: 44px 0 6px; }
+  .scale.temp { background: linear-gradient(90deg, #6aa6c8, #e9d58b, #d9773f); }
+  .scale.ph { background: linear-gradient(90deg, #d9773f, #e9d58b 45%, #6fa77a 60%, #3b7ea1); }
+  .pin { position: absolute; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: 0.85rem; line-height: 1.15; white-space: nowrap; }
+  .pin::after { content: ""; width: 3px; height: 18px; margin-top: 2px; background: var(--ink); border-radius: 2px; box-shadow: 0 0 0 2px #fff; }
+  .pin.below { bottom: auto; top: 0; flex-direction: column-reverse; }
+  .pin.below::after { margin: 0 0 2px; }
+  .scale.temp { margin-bottom: 46px; }
+  .pin em { font-style: normal; font-size: 0.7rem; color: var(--muted); }
+  .ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+  .texture { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .texture span { text-align: center; font-size: 0.78rem; padding: 22px 4px 6px; border-radius: 8px; background-color: #f3efe9; background-repeat: repeat-x; color: var(--muted); }
+  .texture span:nth-child(1) { background-image: radial-gradient(#d8c8a8 1px, transparent 1.5px); background-size: 6px 6px; background-position: 0 4px; }
+  .texture span:nth-child(2) { background-image: radial-gradient(#c7ad8a 1.5px, transparent 2px); background-size: 5px 5px; background-position: 0 4px; }
+  .texture span:nth-child(3) { background-image: repeating-linear-gradient(0deg, #c9b49a 0 1px, transparent 1px 4px); background-size: 100% 14px; background-position: 0 4px; }
+  .texture span.on { outline: 2px solid var(--soil); color: var(--ink); font-weight: 700; background-color: #fff; }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.1rem; }
+    .months span:nth-child(even) { visibility: hidden; }
+  }
+  @media print {
+    .cards { display: none; }
+    .callout, .gauge { box-shadow: none; }
+  }
 </style>

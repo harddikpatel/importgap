@@ -1,0 +1,26 @@
+---
+// The state outline with the district filled in, from the same shapes as the home page map.
+import { shapes, stateOutline } from "../lib/map";
+
+interface Props { lgd: string; state: string; label: string }
+const { lgd, state, label } = Astro.props;
+const inState = shapes.filter((s: { state: string }) => s.state === state);
+const me = inState.find((s: { lgd: string }) => s.lgd === lgd);
+const pad = 6;
+const x0 = Math.min(...inState.map((s: any) => s.box[0])) - pad;
+const y0 = Math.min(...inState.map((s: any) => s.box[1])) - pad;
+const x1 = Math.max(...inState.map((s: any) => s.box[2])) + pad;
+const y1 = Math.max(...inState.map((s: any) => s.box[3])) + pad;
+---
+{me && (
+  <svg class="locator" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} role="img" aria-label={label}>
+    <path class="state" d={stateOutline[state]} />
+    <path class="me" d={me.d} />
+  </svg>
+)}
+
+<style>
+  .locator { width: 100%; max-width: 280px; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(74, 52, 38, 0.18)); }
+  .state { fill: #ebe3d5; stroke: #d8ccb9; stroke-width: 1; stroke-linejoin: round; }
+  .me { fill: var(--leaf); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+</style>
