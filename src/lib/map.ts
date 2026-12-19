@@ -64,3 +64,9 @@ export const stateLabels = [...new Set<string>(geo.features.map((f: { properties
 export const stateOutline: Record<string, string> = Object.fromEntries(
   stateLabels.map(({ state }) => [state, rings(merge(topo, obj.geometries.filter((g: any) => g.properties.state === state)) as any).map((r) => toPath(r, 6)).join("")]), // drawn about a third of full size
 );
+
+// Coarser district shapes for the small per-crop maps on the officer page (drawn at about a quarter of full size).
+export const miniShapes = all.features.map((f: { properties: Props; geometry: any }) => ({
+  lgd: f.properties.lgd_code,
+  d: rings(f.geometry).map((r) => toPath(r, 5)).join(""),
+}));
