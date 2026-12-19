@@ -163,13 +163,15 @@ const mapped = new Set(shapes.map((s: { lgd: string }) => s.lgd));
       const el = document.querySelector(".count");
       if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const to = +el.dataset.to, nf = new Intl.NumberFormat("en-IN"), t0 = performance.now();
+      let done = false;
       const step = (t) => {
+        if (done) return;
         const k = Math.min(1, (t - t0) / 1400);
         el.textContent = "₹" + nf.format(Math.round(to * (1 - Math.pow(1 - k, 3))));
         if (k < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
-      setTimeout(() => (el.textContent = "₹" + nf.format(to)), 1600); // the exact total, even if frames are throttled
+      setTimeout(() => ((done = true), (el.textContent = "₹" + nf.format(to))), 1600); // the exact total, even if frames are throttled
     })();
   </script>
 </Base>
@@ -185,7 +187,7 @@ const mapped = new Set(shapes.map((s: { lgd: string }) => s.lgd));
 
   .hero { padding: 8px 0 4px; }
   .hero h1 { font-size: 2.4rem; }
-  .lead { max-width: 44em; margin: 4px 0 0; }
+  .lead { margin: 4px 0 0; }
   .total { margin: 6px 0 0; line-height: 1.05; }
   .count { font-size: clamp(2.6rem, 8vw, 4.4rem); font-weight: 800; color: var(--leaf); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .unit { font-size: 1.6rem; font-weight: 700; color: var(--leaf); }
