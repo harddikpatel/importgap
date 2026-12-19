@@ -13,6 +13,7 @@ const goodCount = (lgd: string) => FIELD.filter((c) => fit.get(lgd)?.[c]?.overal
 const SHADES = ["#e9e4da", "#d6dcc0", "#b9c99a", "#94b172", "#6d954f", "#4b7a3a", "#2f5d3a"];
 const shade = (n: number) => SHADES[Math.min(SHADES.length - 1, Math.round((n / FIELD.length) * (SHADES.length - 1)))];
 const legend = lang === "en" ? "Number of field crops that are a good fit" : "अच्छे मेल वाली खेत फ़सलों की संख्या";
+const goodFitLabel = lang === "en" ? "field crops are a good fit" : "खेत फ़सलों का अच्छा मेल";
 ---
 <Base lang={lang} title={t(lang, "tagline")} path="">
   <h1>{t(lang, "tagline")}</h1>
@@ -39,7 +40,7 @@ const legend = lang === "en" ? "Number of field crops that are a good fit" : "�
 
   <h2>{t(lang, "pickDistrict")}</h2>
   <p class="muted">{t(lang, "pickDistrictHint")}</p>
-  <DistrictMap lang={lang} colour={(lgd) => shade(goodCount(lgd))} label={legend}>
+  <DistrictMap lang={lang} colour={(lgd) => shade(goodCount(lgd))} info={(lgd) => `${goodCount(lgd)} / ${FIELD.length} ${goodFitLabel}`} label={legend}>
     <figcaption class="legend">
       <span>{legend}:</span>
       <span><i style={`background:${shade(0)}`}></i> 0</span>

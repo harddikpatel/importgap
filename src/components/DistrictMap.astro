@@ -1,25 +1,107 @@
 ---
-// District map: each shape links to its district page. `colour` gives the fill per LGD code.
-import { shapes, WIDTH, HEIGHT } from "../lib/map";
-import { type Lang } from "../lib/i18n";
+// District map: each shape links to its district page. `colour` gives the fill and `info` the hover text per LGD code.
+// Layers: a shadow under all districts, then per state a white halo (it shows as the state border) and the fills,
+// then thin district lines. Strokes in the fill colour hide sub-pixel gaps between neighbours in the source shapes.
+// Styles are global under .map: scoped ones would add an attribute to each of the ~500 map elements.
+import { shapes, stateLabels, WIDTH, HEIGHT } from "../lib/map";
+import { STATE_NAME, type Lang } from "../lib/i18n";
 
-interface Props { lang: Lang; colour: (lgd: string) => string; label: string }
-const { lang, colour, label } = Astro.props;
+interface Props { lang: Lang; colour: (lgd: string) => string; info: (lgd: string) => string; label: string }
+const { lang, colour, info, label } = Astro.props;
+const states = [...new Set(shapes.map((s) => s.state))];
 ---
 <figure class="map">
-  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label}>
-    {shapes.map((s) => (
-      <a href={`/${lang}/district/${s.lgd}/`}>
-        <path d={s.d} fill={colour(s.lgd)}><title>{s.name}</title></path>
-      </a>
-    ))}
-  </svg>
+  <div class="frame">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label}>
+      <defs>
+        <filter id="map-shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1f1a17" flood-opacity="0.22" />
+        </filter>
+        {shapes.map((s) => <path id={`d${s.lgd}`} d={s.d} />)}
+      </defs>
+      <g class="base" filter="url(#map-shadow)">{shapes.map((s) => <use href={`#d${s.lgd}`} />)}</g>
+      {states.map((st) => (
+        <g>
+          <g class="halo">{shapes.filter((s) => s.state === st).map((s) => <use href={`#d${s.lgd}`} />)}</g>
+          {shapes.filter((s) => s.state === st).map((s) => (
+            <a href={`/${lang}/district/${s.lgd}/`} aria-label={`${s.name}: ${info(s.lgd)}`}>
+              <use class="district" href={`#d${s.lgd}`} fill={colour(s.lgd)} stroke={colour(s.lgd)}
+                data-name={s.name} data-state={STATE_NAME[s.state][lang]} data-info={info(s.lgd)} />
+            </a>
+          ))}
+        </g>
+      ))}
+      <g class="lines">{shapes.map((s) => <use href={`#d${s.lgd}`} />)}</g>
+      {stateLabels.map((l) => <text class="state-label" x={l.x} y={l.y}>{STATE_NAME[l.state][lang]}</text>)}
+      <use class="hl" href="" />
+    </svg>
+    <div class="tip" hidden><strong></strong><span class="tip-state"></span><span class="tip-info"></span></div>
+  </div>
   <slot />
 </figure>
 
-<style>
+<script>
+  // Hover card and outline for the district under the pointer or keyboard focus. Links work without it.
+  for (const frame of document.querySelectorAll<HTMLElement>(".map .frame")) {
+    const tip = frame.querySelector<HTMLElement>(".tip")!;
+    const hl = frame.querySelector<SVGUseElement>("use.hl")!;
+    const show = (p: SVGUseElement, x: number, y: number) => {
+      hl.setAttribute("href", p.getAttribute("href") ?? "");
+      tip.querySelector("strong")!.textContent = p.dataset.name ?? "";
+      tip.querySelector(".tip-state")!.textContent = p.dataset.state ?? "";
+      tip.querySelector(".tip-info")!.textContent = p.dataset.info ?? "";
+      tip.hidden = false;
+      const box = frame.getBoundingClientRect();
+      const left = Math.min(x - box.left + 14, box.width - tip.offsetWidth - 4);
+      const top = y - box.top - tip.offsetHeight - 12;
+      tip.style.left = `${Math.max(4, left)}px`;
+      tip.style.top = `${top < 4 ? y - box.top + 18 : top}px`;
+    };
+    const hide = () => { tip.hidden = true; hl.setAttribute("href", ""); };
+    frame.addEventListener("pointermove", (e) => {
+      const p = (e.target as Element).closest<SVGUseElement>("use.district");
+      if (p) show(p, e.clientX, e.clientY);
+      else hide();
+    });
+    frame.addEventListener("pointerleave", hide);
+    frame.addEventListener("focusin", (e) => {
+      const p = (e.target as Element).querySelector<SVGUseElement>("use.district");
+      if (!p) return;
+      const r = p.getBoundingClientRect();
+      show(p, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    frame.addEventListener("focusout", hide);
+  }
+</script>
+
+<style is:global>
   .map { margin: 0; }
-  svg { width: 100%; height: auto; max-height: 620px; display: block; }
-  path { stroke: #fff; stroke-width: 0.8; cursor: pointer; }
-  a:hover path, a:focus path { stroke: var(--soil); stroke-width: 2; }
+  .map .frame {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 40%, #fbfaf6 0%, #eef0e6 100%);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .map svg { width: 100%; height: auto; max-height: 640px; display: block; }
+  .map .base use { fill: #fff; }
+  .map .halo use { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+  .map .district { stroke-width: 0.8; stroke-linejoin: round; cursor: pointer; }
+  .map .lines use { fill: none; stroke: #fff; stroke-width: 0.6; stroke-opacity: 0.9; stroke-linejoin: round; pointer-events: none; }
+  .map .hl { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+  .map .state-label {
+    font: 700 14px/1 system-ui, sans-serif; letter-spacing: 0.12em;
+    fill: #fff; fill-opacity: 0.95; text-anchor: middle; pointer-events: none;
+    paint-order: stroke; stroke: #1f1a17; stroke-width: 3px; stroke-opacity: 0.35; stroke-linejoin: round;
+  }
+  .map a:focus { outline: none; }
+  .map .tip {
+    position: absolute; z-index: 2; pointer-events: none; min-width: 140px; max-width: 240px;
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(31, 26, 23, 0.16); padding: 8px 10px; font-size: 0.85rem; line-height: 1.35;
+  }
+  .map .tip strong { display: block; color: var(--ink); font-size: 0.95rem; }
+  .map .tip-state { display: block; color: var(--muted); font-size: 0.78rem; }
+  .map .tip-info { display: block; margin-top: 4px; color: var(--leaf); font-weight: 600; }
+  @media print { .map .tip { display: none; } .map .frame { background: none; } }
 </style>
