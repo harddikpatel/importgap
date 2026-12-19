@@ -2,7 +2,8 @@
 // One grid per state: districts down, crops across, each cell the fit. Static, built with the site.
 import Base from "../../layouts/Base.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, type Lang } from "../../lib/i18n";
-import { districts, fit, STATES, importsLatest } from "../../lib/data";
+import { districts, fit, STATES, importsLatest, areaHa, areaYears } from "../../lib/data";
+import { littleGrown } from "../../lib/rank";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -38,6 +39,15 @@ const PROVENANCE = [
     asOf: { en: "kharif 2026-27, rabi 2027-28", hi: "ख़रीफ़ 2026-27, रबी 2027-28" },
   },
   {
+    figure: { en: "Area grown per district and crop (CSV, district pages)", hi: "ज़िले और फ़सल के अनुसार बुवाई का रकबा (CSV, ज़िला पेज)" },
+    kind: "kindOfficial",
+    source: {
+      en: "Directorate of Economics and Statistics (DES), Ministry of Agriculture, district APY statistics; mean of three years",
+      hi: "अर्थशास्त्र एवं सांख्यिकी निदेशालय (DES), कृषि मंत्रालय, ज़िलेवार APY आँकड़े; तीन साल का औसत",
+    },
+    asOf: { en: areaYears, hi: areaYears },
+  },
+  {
     figure: { en: "India's imports, last 12 months (CSV)", hi: "भारत का आयात, पिछले 12 महीने (CSV)" },
     kind: "kindOfficial",
     source: { en: "DGCI&S foreign trade data, via TradeStat (Ministry of Commerce)", hi: "DGCI&S विदेश व्यापार डेटा, TradeStat के ज़रिए (वाणिज्य मंत्रालय)" },
@@ -52,7 +62,7 @@ const PROVENANCE = [
   <p class="muted">{STATES.map((s, i) => <>{i > 0 && " · "}<a href={`#${s.replaceAll(" ", "-")}`}>{STATE_NAME[s][lang]}</a></>)}</p>
   <p class="legend">{["optimal", "climate_ok", "possible", "needs_irrigation", "unsuitable", "none"].map((f) => (
     <span><span class={`dot ${f}`} style={`background: var(--fit-${f})`}></span>{FIT[f][lang]}</span>
-  ))}</p>
+  ))}<span>○ {t(lang, "littleGrownMark")} (DES {areaYears})</span></p>
 
   {STATES.map((s) => {
     const list = districts.filter((d) => d.state === s);
@@ -73,7 +83,12 @@ const PROVENANCE = [
                   <td><a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></td>
                   {CROPS.map((c) => {
                     const f = key(fitOf(d.lgd_code, c));
-                    return <td class={`cell ${f}`} style={`background: var(--fit-${f})`} title={FIT[f][lang]}>{FIT[f][lang]}</td>;
+                    const little = littleGrown(f, areaHa(d.lgd_code, c));
+                    return (
+                      <td class={`cell ${f}`} style={`background: var(--fit-${f})`} title={little ? t(lang, "littleGrownMark") : FIT[f][lang]}>
+                        {FIT[f][lang]}{little && " ○"}
+                      </td>
+                    );
                   })}
                 </tr>
               ))}

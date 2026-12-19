@@ -35,6 +35,7 @@ pip install -r requirements.txt
 python pipeline/districts.py         # district list and map
 python pipeline/climate_soil.py      # climate and topsoil per district
 python pipeline/suitability.py       # can each crop grow in each district
+python pipeline/district_area.py     # area sown per district and crop (DES), and the check of the fit rating
 python pipeline/imports.py           # monthly imports from TradeStat
 python pipeline/landed.py            # landed price after import duty
 python pipeline/margins.py           # profit per acre at MSP and at the import price

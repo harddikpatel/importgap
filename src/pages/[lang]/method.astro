@@ -1,7 +1,8 @@
 ---
 // How the fit rating is worked out, with the crop ranges it uses. Static, built with the site.
 import Base from "../../layouts/Base.astro";
-import { LANGS, CROP_NAME, FIT, t, type Crop, type Lang } from "../../lib/i18n";
+import { LANGS, CROP_NAME, FIT, t, num, type Crop, type Lang } from "../../lib/i18n";
+import { areaCheck, areaYears } from "../../lib/data";
 import requirementsCsv from "../../../config/crop_requirements.csv?raw";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -14,6 +15,16 @@ const crops = lines.map((l) => Object.fromEntries(l.split(",").slice(0, 15).map(
 const span = (c: Record<string, string>, pre: string, post = "") =>
   `${c[`${pre}_opt_min${post}`]}–${c[`${pre}_opt_max${post}`]} (${c[`${pre}_abs_min${post}`]}–${c[`${pre}_abs_max${post}`]})`;
 const SEASON = { kharif: { en: "Kharif (June to October)", hi: "ख़रीफ़ (जून से अक्टूबर)" }, rabi: { en: "Rabi (November to February)", hi: "रबी (नवंबर से फ़रवरी)" }, perennial: { en: "Perennial (whole year)", hi: "बारहमासी (पूरा साल)" } } as Record<string, Record<Lang, string>>;
+
+// Share of each crop's sown area (DES) that lies in districts of each rating.
+const check = Object.entries(areaCheck).map(([crop, c]) => ({
+  crop: crop as Crop, area: c.area_ha, good: c.share.optimal ?? 0, possible: c.share.possible ?? 0,
+  other: 1 - (c.share.optimal ?? 0) - (c.share.possible ?? 0),
+}));
+const strictNames = check.filter((c) => c.good < 0.5).map((c) => CROP_NAME[c.crop][lang]);
+const strict = strictNames.length < 2 ? strictNames.join("")
+  : `${strictNames.slice(0, -1).join(", ")} ${lang === "en" ? "and" : "और"} ${strictNames.at(-1)}`;
+const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 const TEXT = {
   lead: {
@@ -34,6 +45,17 @@ const TEXT = {
     { en: `Cashew and dates are rated "${FIT.climate_ok.en}" at best, because their ranges cannot tell the Konkan coast, where cashew grows, from the plateau above it.`, hi: `काजू और खजूर को अधिकतम "${FIT.climate_ok.hi}" मिलता है, क्योंकि उनकी सीमाएँ कोंकण तट (जहाँ काजू उगता है) और उसके ऊपर के पठार में फ़र्क नहीं कर पातीं।` },
     { en: "Soil texture is shown on the district page but not scored.", hi: "मिट्टी की बनावट ज़िले के पेज पर दिखती है, पर उसकी रेटिंग नहीं होती।" },
   ],
+  checkTitle: { en: "Check against what farmers grow", hi: "किसान जो बोते हैं, उससे जाँच" },
+  checkLead: {
+    en: `DES records the land sown with each crop in each district. If the rating works, most of that land should lie in districts rated "${FIT.optimal.en}". Mean of ${areaYears}, all seasons, three states together. Cashew and dates are not in the DES district data.`,
+    hi: `DES हर ज़िले में हर फ़सल की बुवाई का रकबा दर्ज करता है। अगर रेटिंग सही है, तो ज़्यादातर रकबा "${FIT.optimal.hi}" वाले ज़िलों में होना चाहिए। ${areaYears} का औसत, सभी मौसम, तीनों राज्य मिलाकर। काजू और खजूर DES के ज़िलेवार डेटा में नहीं हैं।`,
+  },
+  checkStrict: {
+    en: `For ${strict}, most of the land is in districts rated "${FIT.possible.en}": for these crops the rating is stricter than what farmers do.`,
+    hi: `${strict} के लिए ज़्यादातर रकबा "${FIT.possible.hi}" वाले ज़िलों में है: इन फ़सलों के लिए रेटिंग किसानों के अनुभव से ज़्यादा सख़्त है।`,
+  },
+  areaCol: { en: "Area sown, ha a year", hi: "बुवाई, हेक्टेयर प्रति वर्ष" },
+  otherCol: { en: "Other ratings", hi: "अन्य रेटिंग" },
   limitsTitle: { en: "What it does not include", hi: "इसमें क्या शामिल नहीं है" },
   limits: {
     en: "One point cannot show the whole district. The climate is a long-term average, not this year's monsoon. The rating does not include irrigation, markets or what farmers grow today. Check with the Krishi Vigyan Kendra (KVK) and the state agriculture department before you decide.",
@@ -76,6 +98,28 @@ const TEXT = {
       </tbody>
     </table>
   </div>
+
+  <h2>{TEXT.checkTitle[lang]}</h2>
+  <p>{TEXT.checkLead[lang]}</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>{TEXT.crop[lang]}</th><th class="n">{TEXT.areaCol[lang]}</th><th class="n">{FIT.optimal[lang]}</th><th class="n">{FIT.possible[lang]}</th><th class="n">{TEXT.otherCol[lang]}</th></tr>
+      </thead>
+      <tbody>
+        {check.map((c) => (
+          <tr>
+            <td><a href={`/${lang}/crop/${c.crop}/`}>{CROP_NAME[c.crop][lang]}</a></td>
+            <td class="n">{num(c.area)}</td>
+            <td class="n">{pct(c.good)}</td>
+            <td class="n">{pct(c.possible)}</td>
+            <td class="n">{pct(Math.max(0, c.other))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {strictNames.length > 0 && <p>{TEXT.checkStrict[lang]}</p>}
 
   <h2>{TEXT.limitsTitle[lang]}</h2>
   <p>{TEXT.limits[lang]}</p>

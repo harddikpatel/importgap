@@ -1,0 +1,1319 @@
+{
+ "source": "DES APY statistics, data.desagri.gov.in",
+ "years": "2020-21 to 2022-23",
+ "area_ha": {
+  "438": {
+   "tur": 10997,
+   "urad": 5527,
+   "chana": 54404,
+   "mustard": 2302,
+   "groundnut": 178,
+   "soybean": 175,
+   "masoor": null,
+   "sunflower": null
+  },
+  "439": {
+   "tur": 2652,
+   "urad": 1667,
+   "chana": 90625,
+   "mustard": 57,
+   "groundnut": 183250,
+   "soybean": 6254,
+   "masoor": null,
+   "sunflower": null
+  },
+  "440": {
+   "tur": 32,
+   "urad": 6,
+   "chana": 7393,
+   "mustard": 1374,
+   "groundnut": 13,
+   "soybean": 18,
+   "masoor": null,
+   "sunflower": null
+  },
+  "672": {
+   "tur": 3396,
+   "urad": 11571,
+   "chana": 15716,
+   "mustard": 2022,
+   "groundnut": 66796,
+   "soybean": 30179,
+   "masoor": null,
+   "sunflower": null
+  },
+  "441": {
+   "tur": 211,
+   "urad": 1953,
+   "chana": 886,
+   "mustard": 160954,
+   "groundnut": 159291,
+   "soybean": 45,
+   "masoor": null,
+   "sunflower": null
+  },
+  "442": {
+   "tur": 79511,
+   "urad": 1073,
+   "chana": 2115,
+   "mustard": 1,
+   "groundnut": 223,
+   "soybean": 5937,
+   "masoor": null,
+   "sunflower": null
+  },
+  "443": {
+   "tur": 1025,
+   "urad": 849,
+   "chana": 31810,
+   "mustard": 5,
+   "groundnut": 123091,
+   "soybean": 204,
+   "masoor": null,
+   "sunflower": null
+  },
+  "676": {
+   "tur": 396,
+   "urad": 298,
+   "chana": 30713,
+   "mustard": 660,
+   "groundnut": 58457,
+   "soybean": 128,
+   "masoor": null,
+   "sunflower": null
+  },
+  "668": {
+   "tur": 13787,
+   "urad": 5596,
+   "chana": 1397,
+   "groundnut": 618,
+   "soybean": 13793,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "445": {
+   "tur": 8682,
+   "urad": 2151,
+   "chana": 42459,
+   "groundnut": 1127,
+   "soybean": 25047,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "444": {
+   "tur": 3513,
+   "urad": 9485,
+   "chana": 16131,
+   "groundnut": 4358,
+   "soybean": 1010,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "674": {
+   "urad": 2032,
+   "chana": 62671,
+   "mustard": 6661,
+   "groundnut": 213413,
+   "soybean": 66,
+   "tur": 0,
+   "masoor": null,
+   "sunflower": null
+  },
+  "446": {
+   "tur": 10,
+   "urad": 936,
+   "chana": 1231,
+   "mustard": 1435,
+   "groundnut": 12665,
+   "soybean": 118,
+   "masoor": null,
+   "sunflower": null
+  },
+  "675": {
+   "tur": 1302,
+   "urad": 8575,
+   "chana": 29155,
+   "mustard": 42,
+   "groundnut": 65702,
+   "soybean": 15962,
+   "masoor": null,
+   "sunflower": null
+  },
+  "447": {
+   "tur": 1769,
+   "urad": 2404,
+   "chana": 95905,
+   "mustard": 2837,
+   "groundnut": 189566,
+   "soybean": 1067,
+   "masoor": null,
+   "sunflower": null
+  },
+  "448": {
+   "tur": 10677,
+   "urad": 9951,
+   "chana": 89101,
+   "mustard": 2,
+   "groundnut": 234995,
+   "soybean": 39493,
+   "masoor": null,
+   "sunflower": null
+  },
+  "449": {
+   "tur": 30,
+   "urad": 1487,
+   "chana": 315,
+   "mustard": 33400,
+   "groundnut": 55868,
+   "soybean": 7,
+   "masoor": null,
+   "sunflower": null
+  },
+  "450": {
+   "tur": 615,
+   "urad": 371,
+   "chana": 1536,
+   "mustard": 2142,
+   "groundnut": 8615,
+   "soybean": 732,
+   "masoor": null,
+   "sunflower": null
+  },
+  "451": {
+   "tur": 89,
+   "urad": 13713,
+   "chana": 998,
+   "mustard": 20552,
+   "groundnut": 23796,
+   "soybean": 90,
+   "masoor": null,
+   "sunflower": null
+  },
+  "669": {
+   "tur": 3613,
+   "urad": 424,
+   "chana": 12294,
+   "mustard": 303,
+   "groundnut": 3391,
+   "soybean": 1626,
+   "masoor": null,
+   "sunflower": null
+  },
+  "673": {
+   "tur": 1153,
+   "urad": 5088,
+   "chana": 31246,
+   "mustard": 6789,
+   "groundnut": 89041,
+   "soybean": 2902,
+   "masoor": null,
+   "sunflower": null
+  },
+  "452": {
+   "tur": 20426,
+   "urad": 715,
+   "chana": 1154,
+   "groundnut": 121,
+   "soybean": 1601,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "453": {
+   "tur": 509,
+   "urad": 273,
+   "chana": 1695,
+   "groundnut": 28,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null,
+   "soybean": 0
+  },
+  "454": {
+   "tur": 15777,
+   "urad": 906,
+   "chana": 1521,
+   "mustard": 285,
+   "groundnut": 778,
+   "soybean": 2210,
+   "masoor": null,
+   "sunflower": null
+  },
+  "455": {
+   "tur": 306,
+   "urad": 26402,
+   "chana": 48590,
+   "mustard": 34166,
+   "groundnut": 1716,
+   "soybean": 6,
+   "masoor": null,
+   "sunflower": null
+  },
+  "456": {
+   "tur": 40,
+   "urad": 222,
+   "chana": 44809,
+   "groundnut": 82555,
+   "soybean": 283,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "457": {
+   "tur": 3311,
+   "urad": 1846,
+   "chana": 110000,
+   "mustard": 153,
+   "groundnut": 265343,
+   "soybean": 8819,
+   "masoor": null,
+   "sunflower": null
+  },
+  "458": {
+   "tur": 5838,
+   "urad": 10599,
+   "chana": 3573,
+   "mustard": 2867,
+   "groundnut": 76709,
+   "soybean": 14177,
+   "masoor": null,
+   "sunflower": null
+  },
+  "459": {
+   "tur": 8499,
+   "urad": 1114,
+   "chana": 1433,
+   "mustard": 40,
+   "groundnut": 1187,
+   "soybean": 8961,
+   "masoor": null,
+   "sunflower": null
+  },
+  "460": {
+   "tur": 1724,
+   "urad": 5365,
+   "chana": 54907,
+   "mustard": 8181,
+   "groundnut": 43876,
+   "soybean": 427,
+   "masoor": null,
+   "sunflower": null
+  },
+  "641": {
+   "tur": 10561,
+   "urad": 694,
+   "chana": 4620,
+   "groundnut": 4279,
+   "soybean": 7808,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null
+  },
+  "461": {
+   "tur": 26639,
+   "urad": 61,
+   "chana": 464,
+   "mustard": 69,
+   "groundnut": 38,
+   "soybean": 9233,
+   "masoor": null,
+   "sunflower": null
+  },
+  "462": {
+   "tur": 6788,
+   "urad": 4908,
+   "chana": 3074,
+   "groundnut": 25,
+   "masoor": null,
+   "mustard": 0,
+   "sunflower": null,
+   "soybean": 0
+  },
+  "789": {
+   "tur": null,
+   "urad": null,
+   "chana": null,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": null,
+   "groundnut": null,
+   "soybean": null
+  },
+  "667": {
+   "tur": 25,
+   "urad": 2562,
+   "chana": 9470,
+   "masoor": 12142,
+   "mustard": 7555,
+   "groundnut": 252,
+   "soybean": 176287,
+   "sunflower": null
+  },
+  "639": {
+   "tur": 2649,
+   "urad": 38971,
+   "chana": 17671,
+   "mustard": 173,
+   "groundnut": 13647,
+   "soybean": 46475,
+   "masoor": 0,
+   "sunflower": null
+  },
+  "390": {
+   "tur": 2390,
+   "urad": 969,
+   "chana": 10261,
+   "masoor": 19747,
+   "mustard": 5229,
+   "groundnut": 115,
+   "soybean": 3458,
+   "sunflower": null
+  },
+  "391": {
+   "tur": 56,
+   "urad": 38114,
+   "chana": 45094,
+   "masoor": 22482,
+   "mustard": 50653,
+   "groundnut": 2909,
+   "soybean": 249369,
+   "sunflower": null
+  },
+  "392": {
+   "tur": 616,
+   "urad": 310,
+   "chana": 50594,
+   "masoor": 545,
+   "mustard": 7346,
+   "groundnut": 35,
+   "soybean": 15,
+   "sunflower": null
+  },
+  "393": {
+   "tur": 1751,
+   "urad": 1936,
+   "chana": 14452,
+   "mustard": 174,
+   "groundnut": 7724,
+   "soybean": 35673,
+   "masoor": 0,
+   "sunflower": null
+  },
+  "394": {
+   "tur": 10798,
+   "urad": 846,
+   "chana": 57121,
+   "masoor": 588,
+   "mustard": 3620,
+   "groundnut": 2984,
+   "soybean": 216741,
+   "sunflower": null
+  },
+  "395": {
+   "tur": 34,
+   "urad": 597,
+   "chana": 3469,
+   "masoor": 267,
+   "mustard": 234382,
+   "groundnut": 346,
+   "soybean": 40,
+   "sunflower": null
+  },
+  "396": {
+   "tur": 185,
+   "urad": 998,
+   "chana": 3644,
+   "masoor": 243,
+   "mustard": 787,
+   "groundnut": 75,
+   "soybean": 117140,
+   "sunflower": null
+  },
+  "397": {
+   "tur": 4795,
+   "urad": 205,
+   "chana": 21153,
+   "masoor": 0,
+   "mustard": 174,
+   "groundnut": 227,
+   "soybean": 14103,
+   "sunflower": null
+  },
+  "398": {
+   "tur": 2760,
+   "urad": 196114,
+   "chana": 87534,
+   "masoor": 4372,
+   "mustard": 49095,
+   "groundnut": 56741,
+   "soybean": 18880,
+   "sunflower": null
+  },
+  "399": {
+   "tur": 19401,
+   "urad": 3354,
+   "chana": 48183,
+   "masoor": 1779,
+   "mustard": 2539,
+   "groundnut": 6241,
+   "soybean": 25616,
+   "sunflower": null
+  },
+  "400": {
+   "tur": 4102,
+   "urad": 147379,
+   "chana": 105191,
+   "masoor": 38993,
+   "mustard": 2570,
+   "groundnut": 46,
+   "soybean": 64209,
+   "sunflower": null
+  },
+  "401": {
+   "tur": 7,
+   "urad": 42911,
+   "chana": 12937,
+   "masoor": 489,
+   "mustard": 23214,
+   "groundnut": 32958,
+   "soybean": 147,
+   "sunflower": null
+  },
+  "402": {
+   "tur": 802,
+   "urad": 2767,
+   "chana": 79651,
+   "masoor": 365,
+   "mustard": 407,
+   "groundnut": 97,
+   "soybean": 387026,
+   "sunflower": null
+  },
+  "403": {
+   "tur": 857,
+   "urad": 546,
+   "chana": 57611,
+   "masoor": 495,
+   "mustard": 193,
+   "groundnut": 1413,
+   "soybean": 314656,
+   "sunflower": null
+  },
+  "404": {
+   "tur": 2907,
+   "urad": 2134,
+   "chana": 36585,
+   "masoor": 39097,
+   "mustard": 10035,
+   "groundnut": 21,
+   "soybean": 7566,
+   "sunflower": null
+  },
+  "406": {
+   "tur": 9,
+   "urad": 22490,
+   "chana": 48942,
+   "masoor": 7381,
+   "mustard": 69726,
+   "groundnut": 20,
+   "soybean": 258301,
+   "sunflower": null
+  },
+  "407": {
+   "tur": 19,
+   "urad": 7969,
+   "chana": 8418,
+   "masoor": 44,
+   "mustard": 54933,
+   "groundnut": 815,
+   "soybean": 741,
+   "sunflower": null
+  },
+  "408": {
+   "tur": 144,
+   "urad": 15702,
+   "chana": 79852,
+   "masoor": 72,
+   "mustard": 795,
+   "groundnut": 8,
+   "soybean": 155509,
+   "sunflower": null
+  },
+  "410": {
+   "tur": 32,
+   "urad": 22,
+   "chana": 9496,
+   "masoor": 113,
+   "mustard": 177,
+   "groundnut": 296,
+   "soybean": 243065,
+   "sunflower": null
+  },
+  "411": {
+   "tur": 6406,
+   "urad": 60497,
+   "chana": 24965,
+   "masoor": 4961,
+   "mustard": 1917,
+   "groundnut": 31,
+   "soybean": 2273,
+   "sunflower": null
+  },
+  "412": {
+   "tur": 2257,
+   "urad": 1860,
+   "chana": 17726,
+   "masoor": 5,
+   "mustard": 192,
+   "groundnut": 4121,
+   "soybean": 81296,
+   "sunflower": null
+  },
+  "413": {
+   "tur": 1351,
+   "urad": 7885,
+   "chana": 24498,
+   "masoor": 2490,
+   "mustard": 8510,
+   "groundnut": 9,
+   "soybean": 42,
+   "sunflower": null
+  },
+  "405": {
+   "tur": 2938,
+   "urad": 5495,
+   "chana": 70262,
+   "masoor": 14,
+   "mustard": 475,
+   "groundnut": 594,
+   "soybean": 218508,
+   "sunflower": null
+  },
+  "414": {
+   "tur": 4323,
+   "urad": 176,
+   "chana": 99915,
+   "masoor": 2,
+   "mustard": 628,
+   "groundnut": 2077,
+   "soybean": 79281,
+   "sunflower": null
+  },
+  "784": {
+   "tur": null,
+   "urad": null,
+   "chana": null,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": null,
+   "groundnut": null,
+   "soybean": null
+  },
+  "415": {
+   "tur": 2416,
+   "urad": 1909,
+   "chana": 13874,
+   "masoor": 25135,
+   "mustard": 6967,
+   "groundnut": 1,
+   "soybean": 58,
+   "sunflower": null
+  },
+  "416": {
+   "tur": 15,
+   "urad": 14461,
+   "chana": 56867,
+   "masoor": 9685,
+   "mustard": 16693,
+   "groundnut": 1000,
+   "soybean": 320808,
+   "sunflower": null
+  },
+  "766": {
+   "tur": null,
+   "urad": null,
+   "chana": null,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": null,
+   "groundnut": null,
+   "soybean": null
+  },
+  "417": {
+   "tur": 1114,
+   "urad": 1454,
+   "chana": 2263,
+   "masoor": 68,
+   "mustard": 175385,
+   "groundnut": 464,
+   "soybean": 725,
+   "sunflower": null
+  },
+  "409": {
+   "tur": 2156,
+   "urad": 8589,
+   "chana": 46077,
+   "masoor": 295,
+   "mustard": 572,
+   "groundnut": 14,
+   "soybean": 40416,
+   "sunflower": null
+  },
+  "418": {
+   "tur": 25832,
+   "urad": 42353,
+   "chana": 81016,
+   "masoor": 25510,
+   "mustard": 389,
+   "groundnut": 10,
+   "soybean": 27294,
+   "sunflower": null
+  },
+  "419": {
+   "tur": 5,
+   "urad": 3248,
+   "chana": 31351,
+   "masoor": 1907,
+   "mustard": 13167,
+   "groundnut": 9756,
+   "soybean": 137328,
+   "sunflower": null
+  },
+  "722": {
+   "tur": 0,
+   "urad": 33143,
+   "chana": 1905,
+   "masoor": 341,
+   "mustard": 3394,
+   "groundnut": 38483,
+   "soybean": 325,
+   "sunflower": null
+  },
+  "785": {
+   "tur": null,
+   "urad": null,
+   "chana": null,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": null,
+   "groundnut": null,
+   "soybean": null
+  },
+  "420": {
+   "tur": 6092,
+   "urad": 67726,
+   "chana": 68538,
+   "masoor": 16463,
+   "mustard": 16740,
+   "groundnut": 91,
+   "soybean": 3088,
+   "sunflower": null
+  },
+  "421": {
+   "tur": 18804,
+   "urad": 20294,
+   "chana": 110006,
+   "masoor": 30373,
+   "mustard": 459,
+   "groundnut": 45,
+   "soybean": 76836,
+   "sunflower": null
+  },
+  "422": {
+   "tur": 180,
+   "urad": 1975,
+   "chana": 33530,
+   "masoor": 44506,
+   "mustard": 48158,
+   "groundnut": 319,
+   "soybean": 430562,
+   "sunflower": null
+  },
+  "423": {
+   "tur": 102,
+   "urad": 1335,
+   "chana": 33234,
+   "masoor": 2427,
+   "mustard": 4590,
+   "groundnut": 168,
+   "soybean": 294552,
+   "sunflower": null
+  },
+  "424": {
+   "tur": 7665,
+   "urad": 19466,
+   "chana": 22893,
+   "masoor": 9597,
+   "mustard": 21083,
+   "soybean": 323,
+   "sunflower": null,
+   "groundnut": 0
+  },
+  "425": {
+   "tur": 2946,
+   "urad": 183861,
+   "chana": 109578,
+   "masoor": 83107,
+   "mustard": 2511,
+   "groundnut": 280,
+   "soybean": 288961,
+   "sunflower": null
+  },
+  "426": {
+   "tur": 6317,
+   "urad": 46508,
+   "chana": 30999,
+   "masoor": 6246,
+   "mustard": 12179,
+   "groundnut": 12,
+   "soybean": 5712,
+   "sunflower": null
+  },
+  "427": {
+   "tur": 1375,
+   "urad": 7252,
+   "chana": 51007,
+   "masoor": 5102,
+   "mustard": 541,
+   "groundnut": 108,
+   "soybean": 318865,
+   "sunflower": null
+  },
+  "428": {
+   "tur": 3004,
+   "urad": 3870,
+   "chana": 37816,
+   "masoor": 12025,
+   "mustard": 5613,
+   "groundnut": 607,
+   "soybean": 2058,
+   "sunflower": null
+  },
+  "429": {
+   "tur": 7162,
+   "urad": 4261,
+   "chana": 5765,
+   "masoor": 500,
+   "mustard": 2871,
+   "groundnut": 19,
+   "soybean": 1994,
+   "sunflower": null
+  },
+  "430": {
+   "tur": 205,
+   "urad": 301,
+   "chana": 16307,
+   "masoor": 27281,
+   "mustard": 2766,
+   "groundnut": 274,
+   "soybean": 287843,
+   "sunflower": null
+  },
+  "431": {
+   "tur": 442,
+   "urad": 24245,
+   "chana": 28267,
+   "masoor": 28,
+   "mustard": 65031,
+   "groundnut": 1258,
+   "soybean": 23623,
+   "sunflower": null
+  },
+  "432": {
+   "tur": 36,
+   "urad": 54861,
+   "chana": 48283,
+   "masoor": 29590,
+   "mustard": 93567,
+   "groundnut": 125085,
+   "soybean": 185759,
+   "sunflower": null
+  },
+  "433": {
+   "tur": 18156,
+   "urad": 8381,
+   "chana": 11584,
+   "masoor": 1885,
+   "mustard": 7463,
+   "soybean": 10,
+   "sunflower": null,
+   "groundnut": 0
+  },
+  "638": {
+   "tur": 20422,
+   "urad": 4751,
+   "chana": 17297,
+   "masoor": 3212,
+   "mustard": 18949,
+   "groundnut": 24,
+   "soybean": 15,
+   "sunflower": null
+  },
+  "434": {
+   "tur": 3,
+   "urad": 154056,
+   "chana": 6854,
+   "masoor": 1569,
+   "mustard": 15274,
+   "groundnut": 45575,
+   "soybean": 11359,
+   "sunflower": null
+  },
+  "435": {
+   "tur": 90,
+   "urad": 739,
+   "chana": 25035,
+   "masoor": 1557,
+   "mustard": 1871,
+   "groundnut": 92,
+   "soybean": 509960,
+   "sunflower": null
+  },
+  "436": {
+   "tur": 6748,
+   "urad": 2929,
+   "chana": 37557,
+   "masoor": 3143,
+   "mustard": 2800,
+   "groundnut": 1,
+   "soybean": 1159,
+   "sunflower": null
+  },
+  "437": {
+   "tur": 506,
+   "urad": 85190,
+   "chana": 95383,
+   "masoor": 65066,
+   "mustard": 8455,
+   "groundnut": 54,
+   "soybean": 367947,
+   "sunflower": null
+  },
+  "466": {
+   "tur": 22473,
+   "urad": 29886,
+   "chana": 111713,
+   "sunflower": 305,
+   "groundnut": 13614,
+   "soybean": 99693,
+   "masoor": null,
+   "mustard": null
+  },
+  "467": {
+   "tur": 55931,
+   "urad": 14458,
+   "chana": 101558,
+   "sunflower": 1,
+   "groundnut": 3945,
+   "soybean": 231792,
+   "masoor": null,
+   "mustard": null
+  },
+  "468": {
+   "tur": 113892,
+   "urad": 5172,
+   "chana": 110056,
+   "sunflower": 3,
+   "groundnut": 1950,
+   "soybean": 248202,
+   "masoor": null,
+   "mustard": null
+  },
+  "470": {
+   "tur": 58401,
+   "urad": 37186,
+   "chana": 96232,
+   "sunflower": 86,
+   "groundnut": 6400,
+   "soybean": 299309,
+   "masoor": null,
+   "mustard": null
+  },
+  "471": {
+   "tur": 10964,
+   "urad": 56,
+   "chana": 20420,
+   "groundnut": 6,
+   "soybean": 303,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  },
+  "472": {
+   "tur": 91479,
+   "urad": 17965,
+   "chana": 205410,
+   "sunflower": 1343,
+   "groundnut": 6242,
+   "soybean": 435166,
+   "masoor": null,
+   "mustard": null
+  },
+  "473": {
+   "tur": 49751,
+   "urad": 36,
+   "chana": 47342,
+   "groundnut": 163,
+   "soybean": 84132,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  },
+  "469": {
+   "tur": 38111,
+   "urad": 2933,
+   "chana": 66561,
+   "sunflower": 1339,
+   "groundnut": 9595,
+   "soybean": 22422,
+   "masoor": null,
+   "mustard": null
+  },
+  "488": {
+   "tur": 60326,
+   "urad": 43186,
+   "chana": 233977,
+   "sunflower": 9271,
+   "groundnut": 5784,
+   "soybean": 317746,
+   "masoor": null,
+   "mustard": null
+  },
+  "474": {
+   "tur": 12193,
+   "urad": 13003,
+   "chana": 55634,
+   "sunflower": 85,
+   "groundnut": 19803,
+   "soybean": 24066,
+   "masoor": null,
+   "mustard": null
+  },
+  "475": {
+   "tur": 5401,
+   "urad": 70,
+   "chana": 11912,
+   "sunflower": 3,
+   "groundnut": 7,
+   "soybean": 40,
+   "masoor": null,
+   "mustard": null
+  },
+  "476": {
+   "tur": 5877,
+   "urad": 27,
+   "chana": 7249,
+   "sunflower": 5,
+   "groundnut": 4,
+   "soybean": 2,
+   "masoor": null,
+   "mustard": null
+  },
+  "477": {
+   "tur": 45474,
+   "urad": 22607,
+   "chana": 119732,
+   "sunflower": 157,
+   "groundnut": 2475,
+   "soybean": 248745,
+   "masoor": null,
+   "mustard": null
+  },
+  "478": {
+   "tur": 18596,
+   "urad": 32524,
+   "chana": 83797,
+   "sunflower": 1803,
+   "groundnut": 5229,
+   "soybean": 29349,
+   "masoor": null,
+   "mustard": null
+  },
+  "479": {
+   "tur": 54838,
+   "urad": 11283,
+   "chana": 62529,
+   "sunflower": 363,
+   "groundnut": 3063,
+   "soybean": 184167,
+   "masoor": null,
+   "mustard": null
+  },
+  "480": {
+   "tur": 822,
+   "urad": 1133,
+   "chana": 4865,
+   "sunflower": 264,
+   "groundnut": 40352,
+   "soybean": 44302,
+   "masoor": null,
+   "mustard": null
+  },
+  "481": {
+   "tur": 98467,
+   "urad": 6521,
+   "chana": 253317,
+   "sunflower": 2570,
+   "groundnut": 2814,
+   "soybean": 469000,
+   "masoor": null,
+   "mustard": null
+  },
+  "482": {
+   "tur": 0,
+   "urad": 0,
+   "chana": 0,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0,
+   "groundnut": 0,
+   "soybean": 0
+  },
+  "483": {
+   "tur": 0,
+   "urad": 0,
+   "chana": 0,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0,
+   "groundnut": 0,
+   "soybean": 0
+  },
+  "484": {
+   "tur": 67899,
+   "urad": 1019,
+   "chana": 74636,
+   "groundnut": 1834,
+   "soybean": 128415,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  },
+  "485": {
+   "tur": 78409,
+   "urad": 21994,
+   "chana": 194316,
+   "sunflower": 224,
+   "groundnut": 10871,
+   "soybean": 412939,
+   "masoor": null,
+   "mustard": null
+  },
+  "486": {
+   "tur": 20032,
+   "urad": 10169,
+   "chana": 28789,
+   "sunflower": 723,
+   "groundnut": 6946,
+   "soybean": 29775,
+   "masoor": null,
+   "mustard": null
+  },
+  "487": {
+   "tur": 6367,
+   "urad": 5259,
+   "chana": 53852,
+   "sunflower": 15,
+   "groundnut": 27014,
+   "soybean": 89949,
+   "masoor": null,
+   "mustard": null
+  },
+  "665": {
+   "tur": 2764,
+   "urad": 3107,
+   "chana": 1342,
+   "sunflower": 14,
+   "groundnut": 25,
+   "masoor": null,
+   "mustard": null,
+   "soybean": 0
+  },
+  "489": {
+   "tur": 47168,
+   "urad": 9041,
+   "chana": 99189,
+   "sunflower": 23,
+   "groundnut": 3153,
+   "soybean": 264149,
+   "masoor": null,
+   "mustard": null
+  },
+  "490": {
+   "tur": 1768,
+   "urad": 1460,
+   "chana": 65218,
+   "sunflower": 252,
+   "groundnut": 23637,
+   "soybean": 33028,
+   "masoor": null,
+   "mustard": null
+  },
+  "491": {
+   "tur": 826,
+   "urad": 9,
+   "chana": 1096,
+   "groundnut": 20,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0,
+   "soybean": 0
+  },
+  "492": {
+   "tur": 45,
+   "urad": 20,
+   "chana": 31,
+   "sunflower": 2,
+   "groundnut": 61,
+   "masoor": null,
+   "mustard": null,
+   "soybean": 0
+  },
+  "493": {
+   "tur": 10819,
+   "urad": 17195,
+   "chana": 25005,
+   "sunflower": 628,
+   "groundnut": 34839,
+   "soybean": 46436,
+   "masoor": null,
+   "mustard": null
+  },
+  "494": {
+   "tur": 1166,
+   "urad": 4112,
+   "chana": 32530,
+   "sunflower": 145,
+   "groundnut": 36454,
+   "soybean": 78867,
+   "masoor": null,
+   "mustard": null
+  },
+  "495": {
+   "tur": 1,
+   "urad": 24,
+   "groundnut": 1829,
+   "chana": 0,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0,
+   "soybean": 0
+  },
+  "496": {
+   "tur": 59495,
+   "urad": 40028,
+   "chana": 79407,
+   "sunflower": 2886,
+   "groundnut": 7778,
+   "soybean": 59140,
+   "masoor": null,
+   "mustard": null
+  },
+  "497": {
+   "tur": 1081,
+   "urad": 583,
+   "chana": 2839,
+   "groundnut": 24,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0,
+   "soybean": 0
+  },
+  "498": {
+   "tur": 75603,
+   "urad": 34,
+   "chana": 55540,
+   "groundnut": 1735,
+   "soybean": 129257,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  },
+  "499": {
+   "tur": 64161,
+   "urad": 9336,
+   "chana": 77012,
+   "groundnut": 6887,
+   "soybean": 305502,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  },
+  "500": {
+   "tur": 136042,
+   "urad": 6668,
+   "chana": 129654,
+   "groundnut": 9746,
+   "soybean": 285138,
+   "masoor": null,
+   "mustard": null,
+   "sunflower": 0
+  }
+ },
+ "check": {
+  "tur": {
+   "area_ha": 1763927,
+   "share": {
+    "optimal": 0.953,
+    "possible": 0.047
+   }
+  },
+  "urad": {
+   "area_ha": 1906333,
+   "share": {
+    "optimal": 0.331,
+    "needs_irrigation": 0.002,
+    "possible": 0.668
+   }
+  },
+  "chana": {
+   "area_ha": 5474682,
+   "share": {
+    "optimal": 0.662,
+    "possible": 0.337,
+    "unsuitable": 0.001
+   }
+  },
+  "masoor": {
+   "area_ha": 563304,
+   "share": {
+    "optimal": 0.225,
+    "possible": 0.775
+   }
+  },
+  "mustard": {
+   "area_ha": 1370286,
+   "share": {
+    "optimal": 0.522,
+    "possible": 0.453,
+    "needs_irrigation": 0.024
+   }
+  },
+  "sunflower": {
+   "area_ha": 22510,
+   "share": {
+    "optimal": 0.82,
+    "possible": 0.179,
+    "unsuitable": 0.001
+   }
+  },
+  "groundnut": {
+   "area_ha": 2622950,
+   "share": {
+    "optimal": 0.904,
+    "possible": 0.096
+   }
+  },
+  "soybean": {
+   "area_ha": 10853406,
+   "share": {
+    "optimal": 0.991,
+    "possible": 0.009,
+    "unsuitable": 0.0
+   }
+  }
+ }
+}
