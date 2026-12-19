@@ -7,6 +7,9 @@ import importsJson from "../../data/imports_summary.json";
 import landedJson from "../../data/landed_prices.json";
 import areaJson from "../../data/district_area.json";
 import { CROPS, type Crop } from "./i18n";
+import importsCsv from "../../data/imports.csv?raw";
+import hsCsv from "../../config/crop_hs_codes.csv?raw";
+import { parseCsv, lastMonths, monthly, topCountries } from "./series";
 
 export type District = { lgd_code: string; name: string; state: string; lon: number; lat: number; has_boundary: boolean };
 export type Climate = (typeof climateJson.districts)[number];
@@ -54,3 +57,10 @@ export const areaCheck = areaJson.check as Record<string, { area_ha: number; sha
 
 export const season = (crop: Crop) =>
   crop === "cashew" || crop === "dates" ? "perennial" : ["chana", "masoor", "mustard"].includes(crop) ? "rabi" : "kharif";
+
+// Monthly imports per crop (₹ crore, last 24 months) and the main source countries over the last 12.
+const importRows = parseCsv(importsCsv);
+const cropOfHs = Object.fromEntries(parseCsv(hsCsv).map((r) => [r.hs_code, r.crop]));
+export const months24 = lastMonths(importRows, 24);
+export const monthlyCr = monthly(importRows, cropOfHs, months24) as Record<Crop, number[]>;
+export const sources = topCountries(importRows, cropOfHs, months24.slice(-12)) as Record<Crop, { country: string; share: number }[]>;
