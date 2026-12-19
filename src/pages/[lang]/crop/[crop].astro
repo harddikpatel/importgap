@@ -5,6 +5,7 @@ import FitChip from "../../../components/FitChip.astro";
 import DutySlider from "../../../components/DutySlider.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, FORM_NAME, FIT, SEASON, t, num, inr, signedInr, type Lang, type Crop } from "../../../lib/i18n";
 import { imports, landed, fit, margin, districts, STATES, season, importsWindow } from "../../../lib/data";
+import { countryName } from "../../../lib/series";
 
 export const getStaticPaths = () => LANGS.flatMap((lang) => CROPS.map((crop) => ({ params: { lang, crop } })));
 
@@ -53,7 +54,7 @@ const money = (v: number | null | undefined) => (v == null ? "–" : signedInr(v
                   </>
                 )}
               </td>
-              <td>{r.top_countries.slice(0, 3).map((c: any) => `${c.country} ${c.share_pct}%`).join(", ")}</td>
+              <td>{r.top_countries.slice(0, 3).map((c: any) => `${countryName(c.country)} ${c.share_pct}%`).join(", ")}</td>
             </tr>
           );
         })}
