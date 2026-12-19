@@ -1,15 +1,44 @@
 ---
-// One grid per state: districts down, crops across, each cell the fit. Static, built with the site.
+// Officer board: per-crop maps, the "good fit, little grown" list, and a sortable grid per state. Static, built with the site.
 import Base from "../../layouts/Base.astro";
-import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, type Lang } from "../../lib/i18n";
-import { districts, fit, STATES, importsLatest, areaHa, areaYears } from "../../lib/data";
+import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, num, signedInr, type Lang } from "../../lib/i18n";
+import { districts, fit, STATES, importsLatest, areaHa, areaYears, importValueCr, margin } from "../../lib/data";
 import { littleGrown } from "../../lib/rank";
+import { miniShapes, WIDTH, HEIGHT } from "../../lib/map";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
+type C = (typeof CROPS)[number];
 
-const fitOf = (lgd: string, crop: (typeof CROPS)[number]) => fit.get(lgd)?.[crop]?.overall ?? "none";
+const fitOf = (lgd: string, crop: C) => fit.get(lgd)?.[crop]?.overall ?? "none";
 const key = (f: string) => (FIT[f] ? f : "none");
+// Short class per fit, and a mark so the grid does not rely on colour alone.
+const CODE: Record<string, string> = { optimal: "o", climate_ok: "c", possible: "p", needs_irrigation: "i", unsuitable: "u", none: "n" };
+const MARK: Record<string, string> = { o: "✓", c: "✓", p: "~", i: "≈", u: "×", n: "" };
+const LEGEND = ["optimal", "climate_ok", "possible", "needs_irrigation", "unsuitable", "none"];
+const fill = (s: string, v: Record<string, string | number>) => Object.entries(v).reduce((out, [k, x]) => out.replace(`{${k}}`, String(x)), s);
+
+const little = (lgd: string, crop: C) => littleGrown(fitOf(lgd, crop), areaHa(lgd, crop));
+const littleCount = districts.reduce((n, d) => n + CROPS.filter((c) => little(d.lgd_code, c)).length, 0);
+
+// Opportunities: crops by India's import bill, districts grouped by state.
+const opp = [...CROPS]
+  .sort((a, b) => importValueCr(b) - importValueCr(a))
+  .map((crop) => ({
+    crop,
+    byState: STATES.map((s) => ({ s, list: districts.filter((d) => d.state === s && little(d.lgd_code, crop)) })).filter((x) => x.list.length),
+  }))
+  .filter((x) => x.byState.length);
+
+// Labels for the hover card, built here so the script stays small.
+const tipLabels = {
+  fit: Object.fromEntries(LEGEND.map((f) => [CODE[f], FIT[f][lang]])),
+  crop: CROPS.map((c) => CROP_NAME[c][lang]),
+  area: `${t(lang, "areaGrown")}`,
+  ha: t(lang, "haYear"),
+  profit: `${t(lang, "marginMsp")} ${t(lang, "perAcre")}`,
+  little: t(lang, "littleGrownMark"),
+};
 
 // Which figures are official and which are ours, for this page and the CSV.
 const PROVENANCE = [
@@ -57,53 +86,105 @@ const PROVENANCE = [
 ---
 <Base lang={lang} title={t(lang, "officer")} path="officer/">
   <h1>{t(lang, "officer")}</h1>
-  <p>{t(lang, "officerLead")}</p>
-  <p><a href="/district-crop-fit.csv" download>{t(lang, "officerCsv")}</a> · <a href="#sources">{t(lang, "provTitle")}</a></p>
-  <p class="muted">{STATES.map((s, i) => <>{i > 0 && " · "}<a href={`#${s.replaceAll(" ", "-")}`}>{STATE_NAME[s][lang]}</a></>)}</p>
-  <p class="legend">{["optimal", "climate_ok", "possible", "needs_irrigation", "unsuitable", "none"].map((f) => (
-    <span><span class={`dot ${f}`} style={`background: var(--fit-${f})`}></span>{FIT[f][lang]}</span>
-  ))}<span>○ {t(lang, "littleGrownMark")} (DES {areaYears})</span></p>
+  <p class="lead">{t(lang, "officerLead")}</p>
+  <ul class="kpis">
+    <li><b>{districts.length}</b> {t(lang, "kpiDistricts")}</li>
+    <li><b>{CROPS.length}</b> {t(lang, "kpiCrops")}</li>
+    <li><b>{num(districts.length * CROPS.length)}</b> {t(lang, "kpiRatings")}</li>
+    <li class="hl"><b>{littleCount}</b> {t(lang, "kpiLittle")}</li>
+  </ul>
+  <p><a href="/district-crop-fit.csv" download>{t(lang, "officerCsv")}</a> · <a href="#board">{t(lang, "boardTitle")}</a> · <a href="#sources">{t(lang, "provTitle")}</a></p>
 
-  {STATES.map((s) => {
-    const list = districts.filter((d) => d.state === s);
-    return (
-      <section id={s.replaceAll(" ", "-")}>
-        <h2>{STATE_NAME[s][lang]}</h2>
-        <div class="table-scroll">
-          <table class="grid-fit">
-            <thead>
-              <tr>
-                <th>{t(lang, "district")}</th>
-                {CROPS.map((c) => <th><a href={`/${lang}/crop/${c}/`}>{CROP_NAME[c][lang]}</a></th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((d) => (
-                <tr>
-                  <td><a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></td>
-                  {CROPS.map((c) => {
-                    const f = key(fitOf(d.lgd_code, c));
-                    const little = littleGrown(f, areaHa(d.lgd_code, c));
-                    return (
-                      <td class={`cell ${f}`} style={`background: var(--fit-${f})`} title={little ? t(lang, "littleGrownMark") : FIT[f][lang]}>
-                        {FIT[f][lang]}{little && " ○"}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th>{t(lang, "goodFitCount")}</th>
-                {CROPS.map((c) => <th class="n">{list.filter((d) => fitOf(d.lgd_code, c) === "optimal").length} / {list.length}</th>)}
-              </tr>
-            </tfoot>
-          </table>
+  <h2>{t(lang, "mapsTitle")}</h2>
+  <p class="muted">{t(lang, "mapsLead")}</p>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>{miniShapes.map((s: { lgd: string; d: string }) => <path id={`m${s.lgd}`} d={s.d} />)}</defs></svg>
+  <div class="minis">
+    {CROPS.map((crop) => (
+      <a class="mini" href={`/${lang}/crop/${crop}/`}>
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={CROP_NAME[crop][lang]}>
+          {miniShapes.map((s: { lgd: string }) => <use href={`#m${s.lgd}`} class={CODE[key(fitOf(s.lgd, crop))]} />)}
+        </svg>
+        <b>{CROP_NAME[crop][lang]}</b>
+        <span>{fill(t(lang, "goodOf"), { n: districts.filter((d) => fitOf(d.lgd_code, crop) === "optimal").length, m: districts.length })}</span>
+      </a>
+    ))}
+  </div>
+  <p class="legend">{LEGEND.map((f) => <span><span class="dot" style={`background: var(--fit-${f})`}></span>{FIT[f][lang]}</span>)}</p>
+
+  <section class="opp">
+    <h2>{t(lang, "oppTitle")}</h2>
+    <p>{fill(t(lang, "oppLead"), { n: littleCount, years: areaYears })}</p>
+    <div class="opp-list">
+      {opp.map((o) => (
+        <div class="opp-row">
+          <div class="opp-crop">
+            <a href={`/${lang}/crop/${o.crop}/`}><b>{CROP_NAME[o.crop][lang]}</b></a>
+            <span>{fill(t(lang, "importsIn12"), { v: num(importValueCr(o.crop)) })}</span>
+          </div>
+          <div class="opp-districts">
+            {o.byState.map((x) => (
+              <p><span class="st">{STATE_NAME[x.s][lang]}</span>{x.list.map((d) => <a class="pill" href={`/${lang}/district/${d.lgd_code}/#crop-${o.crop}`}>{d.name}</a>)}</p>
+            ))}
+          </div>
         </div>
-      </section>
-    );
-  })}
+      ))}
+    </div>
+  </section>
+
+  <section id="board" data-l={JSON.stringify(tipLabels)}>
+    <h2>{t(lang, "boardTitle")}</h2>
+    <p class="muted">{t(lang, "boardLead")}</p>
+    <div class="controls">
+      <div class="tabs" role="group">
+        <button type="button" data-s="" aria-pressed="true">{t(lang, "allStates")}</button>
+        {STATES.map((s) => <button type="button" data-s={s} aria-pressed="false">{STATE_NAME[s][lang]}</button>)}
+      </div>
+      <input type="search" id="find" placeholder={t(lang, "findDistrict")} aria-label={t(lang, "findDistrict")} />
+    </div>
+    <p class="legend">
+      {LEGEND.map((f) => <span><span class={`sq ${CODE[f]}`}>{MARK[CODE[f]]}</span>{FIT[f][lang]}</span>)}
+      <span><span class="sq o lg">✓</span>{t(lang, "littleGrownMark")} ({t(lang, "ringNote")}, DES {areaYears})</span>
+    </p>
+
+    {STATES.map((s) => {
+      const list = districts.filter((d) => d.state === s);
+      const profits = CROPS.map((c) => margin(c, s)?.margin_c2_at_msp_inr_per_acre);
+      return (
+        <section class="state" data-state={s} data-p={profits.map((p) => (p == null ? "" : signedInr(p))).join("|")}>
+          <h3>{STATE_NAME[s][lang]}</h3>
+          <div class="table-scroll">
+            <table class="board">
+              <thead>
+                <tr>
+                  <th><button type="button" data-c="-1">{t(lang, "district")}</button></th>
+                  {CROPS.map((c, i) => <th><button type="button" data-c={i}>{CROP_NAME[c][lang]}</button></th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((d) => (
+                  <tr data-a={CROPS.map((c) => { const a = areaHa(d.lgd_code, c); return typeof a === "number" ? num(a) : ""; }).join("|")}>
+                    <th><a href={`/${lang}/district/${d.lgd_code}/`}>{d.name}</a></th>
+                    {CROPS.map((c) => {
+                      const code = CODE[key(fitOf(d.lgd_code, c))];
+                      return <td class={little(d.lgd_code, c) ? `${code} lg` : code} tabindex="0">{MARK[code]}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>{t(lang, "goodFitCount")}</th>
+                  {CROPS.map((c) => <td>{list.filter((d) => fitOf(d.lgd_code, c) === "optimal").length}/{list.length}</td>)}
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      );
+    })}
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+
   <section id="sources">
     <h2>{t(lang, "provTitle")}</h2>
     <div class="table-scroll">
@@ -126,16 +207,145 @@ const PROVENANCE = [
     <p><a href={`/${lang}/sources/`}>{t(lang, "sources")}</a></p>
   </section>
   <p class="note">{t(lang, "officerNote")}</p>
+
+  <script is:inline>
+    (() => {
+      const board = document.getElementById("board");
+      const tip = document.getElementById("tip");
+      const L = JSON.parse(board.dataset.l);
+      const RANK = { o: 0, c: 1, p: 2, i: 3, u: 4, n: 5 };
+      const name = (tr) => tr.cells[0].textContent;
+
+      // State tabs.
+      const tabs = board.querySelectorAll(".tabs button");
+      tabs.forEach((b) => b.addEventListener("click", () => {
+        tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        board.querySelectorAll(".state").forEach((s) => (s.hidden = !!b.dataset.s && s.dataset.state !== b.dataset.s));
+      }));
+
+      // Search by district name.
+      document.getElementById("find").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (q) tabs[0].click(); // search all states
+        board.querySelectorAll("tbody tr").forEach((tr) => (tr.hidden = !!q && !name(tr).toLowerCase().includes(q)));
+      });
+
+      // Sort a state's districts by one crop's fit, or by name.
+      board.querySelectorAll("thead button").forEach((b) => b.addEventListener("click", () => {
+        const c = +b.dataset.c;
+        const table = b.closest("table");
+        const body = table.tBodies[0];
+        const rows = [...body.rows];
+        const r = (tr) => (c < 0 ? 0 : RANK[tr.cells[c + 1].className.split(" ")[0]]);
+        rows.sort((a, x) => r(a) - r(x) || name(a).localeCompare(name(x)));
+        rows.forEach((tr) => body.appendChild(tr));
+        table.querySelectorAll("thead th").forEach((th) => th.removeAttribute("aria-sort"));
+        b.parentElement.setAttribute("aria-sort", "ascending");
+      }));
+
+      // Hover card.
+      const show = (td) => {
+        const tr = td.parentElement;
+        const c = td.cellIndex - 1;
+        if (c < 0) return;
+        const code = td.className.split(" ")[0];
+        const area = tr.dataset.a.split("|")[c];
+        const profit = td.closest(".state").dataset.p.split("|")[c];
+        tip.replaceChildren();
+        const line = (text, bold) => { const p = document.createElement(bold ? "b" : "div"); p.textContent = text; tip.append(p); };
+        line(`${name(tr)} · ${L.crop[c]}`, true);
+        line(L.fit[code]);
+        if (td.classList.contains("lg")) line(L.little);
+        if (area) line(`${L.area}: ${area} ${L.ha}`);
+        if (profit) line(`${L.profit}: ${profit}`);
+        tip.hidden = false;
+        const box = td.getBoundingClientRect();
+        const w = tip.offsetWidth;
+        tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, box.left + box.width / 2 - w / 2))}px`;
+        tip.style.top = `${box.top > tip.offsetHeight + 16 ? box.top - tip.offsetHeight - 8 : box.bottom + 8}px`;
+      };
+      board.addEventListener("mouseover", (e) => e.target.matches("tbody td") && show(e.target));
+      board.addEventListener("focusin", (e) => e.target.matches("tbody td") && show(e.target));
+      board.addEventListener("mouseleave", () => (tip.hidden = true));
+      addEventListener("scroll", () => (tip.hidden = true), { passive: true });
+    })();
+  </script>
 </Base>
 
-<style>
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; }
+<style is:global>
+  /* Global (this page only) so the many grid cells and map shapes carry no scoped attributes. */
+  .defs { position: absolute; }
+  .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 46%), 1fr)); gap: 12px; }
+  .mini { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; text-decoration: none; color: var(--ink);
+    background: #fff; box-shadow: 0 1px 2px rgba(74, 52, 38, 0.06), 0 6px 18px rgba(74, 52, 38, 0.06); transition: transform 0.15s, box-shadow 0.15s; }
+  .mini:hover, .mini:focus { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(74, 52, 38, 0.08), 0 12px 24px rgba(74, 52, 38, 0.12); }
+  .mini svg { width: 100%; height: auto; margin-bottom: 4px; }
+  .mini use { stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+  .mini span { font-size: 0.8rem; color: var(--muted); }
+  .mini use.o, .board td.o { fill: var(--fit-optimal); background: var(--fit-optimal); }
+  .mini use.c, .board td.c { fill: var(--fit-climate_ok); background: var(--fit-climate_ok); }
+  .mini use.p, .board td.p { fill: var(--fit-possible); background: var(--fit-possible); }
+  .mini use.i, .board td.i { fill: var(--fit-needs_irrigation); background: var(--fit-needs_irrigation); }
+  .mini use.u, .board td.u { fill: var(--fit-unsuitable); background: var(--fit-unsuitable); }
+  .mini use.n, .board td.n { fill: var(--fit-none); background: var(--fit-none); }
+
+  .lead { max-width: 46em; }
+  .small { font-size: 0.8rem; }
+  .kpis { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .kpis li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px; color: var(--muted); background: var(--panel); }
+  .kpis b { display: block; font-size: 1.6rem; color: var(--soil); line-height: 1.2; }
+  .kpis .hl { background: #eef5ec; border-color: #cfe2cb; }
+  .kpis .hl b { color: var(--fit-optimal); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.88rem; color: var(--muted); align-items: center; }
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .grid-fit { font-size: 0.85rem; }
-  .grid-fit th, .grid-fit td { padding: 5px 6px; }
-  .grid-fit thead th { white-space: nowrap; }
-  .cell { color: #fff; border: 1px solid #fff; white-space: nowrap; }
-  .cell.possible, .cell.none { color: var(--ink); }
+
+  .opp { margin-top: 28px; padding: 4px 20px 16px; border-radius: 16px; background: linear-gradient(135deg, #eef5ec, #f8fbf6); border: 1px solid #cfe2cb; }
+  .opp h2 { margin-top: 16px; }
+  .opp-list { display: flex; flex-direction: column; gap: 10px; }
+  .opp-row { display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 12px; background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid #dfeadc; }
+  .opp-crop { display: flex; flex-direction: column; }
+  .opp-crop a { color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+  .opp-crop span { font-size: 0.8rem; color: var(--muted); }
+  .opp-districts p { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .st { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 4px; }
+  .pill { font-size: 0.82rem; border: 1px solid #cfe2cb; border-radius: 999px; padding: 0 9px; text-decoration: none; }
+  .pill:hover, .pill:focus { background: #eef5ec; }
+
+  #board { margin-top: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 8px 0; }
+  .tabs { display: inline-flex; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .tabs button { border: 0; background: none; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 0.9rem; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--soil); color: #fff; }
+  #find { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; min-width: 200px; }
+  .sq { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; margin-right: 6px; color: #fff; font-size: 0.8rem; vertical-align: -4px; }
+  .sq.o { background: var(--fit-optimal); } .sq.c { background: var(--fit-climate_ok); } .sq.p { background: var(--fit-possible); color: var(--ink); }
+  .sq.i { background: var(--fit-needs_irrigation); } .sq.u { background: var(--fit-unsuitable); } .sq.n { background: var(--fit-none); }
+  .sq.lg { box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px var(--fit-optimal); }
+
+  .state h3 { color: var(--soil); margin: 20px 0 6px; }
+  .board { border-collapse: separate; border-spacing: 3px; width: auto; font-size: 0.85rem; }
+  .board th, .board td { border: 0; padding: 0; }
+  .board thead th { vertical-align: bottom; position: sticky; top: 0; background: #fff; z-index: 1; }
+  .board thead button { border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--muted); cursor: pointer; padding: 4px 2px; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 120px; text-align: left; }
+  .board thead th:first-child button { writing-mode: horizontal-tb; transform: none; }
+  .board thead th[aria-sort] button { color: var(--soil); text-decoration: underline; }
+  .board tbody th { text-align: left; font-weight: 400; padding-right: 10px; white-space: nowrap; position: sticky; left: 0; background: #fff; }
+  .board td { width: 34px; height: 26px; text-align: center; color: #fff; border-radius: 6px; cursor: default; }
+  .board td.p, .board td.n { color: var(--ink); }
+  .board td.lg { box-shadow: inset 0 0 0 2px #fff, 0 0 0 1.5px var(--fit-optimal); }
+  .board tbody td:hover, .board tbody td:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .board tfoot td, .board tfoot th { color: var(--muted); font-size: 0.72rem; text-align: center; padding-top: 4px; }
+  .board tfoot th { text-align: left; font-weight: 600; }
+  #tip { position: fixed; z-index: 10; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.4; max-width: 260px; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
   .kind { font-weight: 600; }
   .kind.kindOurs { color: var(--soil); }
+
+  @media (max-width: 640px) {
+    .opp-row { grid-template-columns: 1fr; }
+    #find { flex: 1; }
+  }
+  @media print {
+    .controls, #tip { display: none; }
+    .state[hidden] { display: block; }
+  }
 </style>
