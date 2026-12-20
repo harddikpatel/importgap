@@ -52,7 +52,7 @@ A new address can take up to a minute to reach every edge location, so an error 
 ```bash
 U=https://fasalfit.amplify.app    # the Visit address
 for p in /en/ /hi/ /en/officer/ /en/crop/soybean/ /hi/district/466/ /en/sources/ \
-         /robots.txt /sitemap.xml /og.png /favicon.svg /en/brief/390/groundnut/ /en/nope/; do
+         /robots.txt /sitemap.xml /assets/og.png /assets/favicon.svg /en/brief/390/groundnut/ /en/nope/; do
   printf "%-28s " $p; curl -s -o /dev/null -w "%{http_code}\n" "$U$p"
 done    # 200 for all, 404 for /en/nope/
 curl -s $U/robots.txt | tail -1                   # Sitemap: <the Visit address>/sitemap.xml
