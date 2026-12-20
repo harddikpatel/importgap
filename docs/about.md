@@ -2,7 +2,7 @@
 
 ## Why we built it
 
-In the 12 months to September 2026, India spent ₹1,64,365 crore importing 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow: soybean and sunflower oil, groundnut and mustard, tur, urad, chana and masoor, cashew and dates. Soybean alone was ₹70,838 crore.
+In the 12 months to October 2026, India spent ₹1,69,291 crore importing 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow: soybean and sunflower oil, groundnut and mustard, tur, urad, chana and masoor, cashew and dates. Soybean alone was ₹75,067 crore.
 
 Farmer Producer Organisations (FPOs) are the groups that could grow more of these crops. They buy inputs and sell produce together, and they need bank credit to start a new crop. Under the 10,000-FPO scheme, these three states had 1,620 registered FPOs by June 2024 (PIB). NABARD reports that only about 1,600 FPOs in the whole country had received bank credit. A bank asks for a business case, and most FPOs have no analyst to write one.
 
@@ -20,14 +20,14 @@ The numbers for that case exist, but they are spread over eight government and r
 
 No farmer group reads customs notifications to work out the landed price of imported tur. FasalFit joins these sources and answers two questions for each of 125 districts: which of the 10 crops can grow here, and does growing them pay at MSP and at the import price?
 
-An example: Ahilyanagar in Maharashtra grows 29,886 hectares of urad a year. The climate and soil suit it, but at MSP an acre of urad in Maharashtra loses ₹2,158 after its full cost. Tur on the same fields makes ₹9,832 an acre, and tur in kharif followed by masoor in rabi makes ₹17,935 an acre in a year. Sunflower also fits the district, yet it grew only 305 hectares, while India imported ₹35,320 crore of sunflower oil.
+An example: Ahilyanagar in Maharashtra grows 29,886 hectares of urad a year. The climate and soil suit it, but at MSP an acre of urad in Maharashtra loses ₹2,158 after its full cost. Tur on the same fields makes ₹9,832 an acre, and tur in kharif followed by masoor in rabi makes ₹17,935 an acre in a year. Sunflower also fits the district, yet it grew only 305 hectares, while India imported ₹35,915 crore of sunflower oil.
 
 ### Who it is for
 
 | User | What they get |
 |---|---|
 | FPO board or CEO | The crops that fit their district, profit per acre, and a printable brief for the bank |
-| District agriculture officer | One board of all 1,250 district and crop ratings, and the 174 good-fit crops that are little grown |
+| District agriculture officer | One board of all 1,250 district and crop ratings, and the 185 good-fit crops that are little grown |
 | Krishi Vigyan Kendra (KVK) | A first check to confirm or correct with field knowledge |
 
 ### What it does not do

@@ -501,10 +501,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -546,10 +546,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -792,10 +792,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -837,10 +837,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -2237,10 +2237,10 @@
      "texture_listed": true
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -2282,10 +2282,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -3013,10 +3013,10 @@
      "texture_listed": true
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -3401,10 +3401,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -3595,10 +3595,10 @@
      "texture_listed": true
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -3640,10 +3640,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4177,10 +4177,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4274,10 +4274,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4468,10 +4468,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4513,10 +4513,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4665,7 +4665,7 @@
      "overall": "possible",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "possible"
      },
      "texture_listed": true
@@ -4707,10 +4707,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -4953,10 +4953,10 @@
      "texture_listed": true
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -5147,10 +5147,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -5192,10 +5192,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -5243,10 +5243,10 @@
      "texture_listed": null
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -5622,10 +5622,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -5667,10 +5667,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -5815,10 +5815,10 @@
      "texture_listed": null
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -5855,10 +5855,10 @@
      "texture_listed": null
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -6087,10 +6087,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -6769,7 +6769,7 @@
      "overall": "possible",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "possible"
      },
      "texture_listed": true
@@ -6811,10 +6811,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -6963,7 +6963,7 @@
      "overall": "possible",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "possible"
      },
      "texture_listed": true
@@ -7154,10 +7154,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7251,10 +7251,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7296,10 +7296,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7347,10 +7347,10 @@
      "texture_listed": null
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -7387,10 +7387,10 @@
      "texture_listed": null
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -7435,10 +7435,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7480,10 +7480,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7629,10 +7629,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7674,10 +7674,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7726,10 +7726,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -7771,10 +7771,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8017,10 +8017,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8062,10 +8062,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8114,10 +8114,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8159,10 +8159,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8405,10 +8405,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8450,10 +8450,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8505,7 +8505,7 @@
      "overall": "possible",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "possible"
      },
      "texture_listed": true
@@ -8547,10 +8547,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8696,10 +8696,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -8796,7 +8796,7 @@
      "overall": "possible",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "possible"
      },
      "texture_listed": true
@@ -9181,10 +9181,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -9226,10 +9226,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -10421,10 +10421,10 @@
      "texture_listed": null
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -10461,10 +10461,10 @@
      "texture_listed": null
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible"
+      "rain": "optimal"
      },
      "texture_listed": null
     },
@@ -10606,10 +10606,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11285,10 +11285,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11330,10 +11330,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11382,10 +11382,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11770,10 +11770,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11815,10 +11815,10 @@
      "texture_listed": true
     },
     "masoor": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11867,10 +11867,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
@@ -11964,10 +11964,10 @@
      "texture_listed": false
     },
     "urad": {
-     "overall": "possible",
+     "overall": "optimal",
      "factors": {
       "temp": "optimal",
-      "rain": "possible",
+      "rain": "optimal",
       "ph": "optimal"
      },
      "texture_listed": true
