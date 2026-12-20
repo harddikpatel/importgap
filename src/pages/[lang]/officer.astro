@@ -2,7 +2,7 @@
 // Officer board: per-crop maps, the "good fit, little grown" list, and a sortable grid per state. Static, built with the site.
 import Base from "../../layouts/Base.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, FIT, t, num, signedInr, type Lang } from "../../lib/i18n";
-import { districts, fit, STATES, importsLatest, areaHa, areaYears, importValueCr, margin } from "../../lib/data";
+import { districts, fit, STATES, importsLatest, areaHa, areaYears, areaYearsText, importValueCr, margin } from "../../lib/data";
 import { littleGrown } from "../../lib/rank";
 import { miniShapes, WIDTH, HEIGHT } from "../../lib/map";
 
@@ -74,7 +74,7 @@ const PROVENANCE = [
       en: "Directorate of Economics and Statistics (DES), Ministry of Agriculture, district APY statistics; mean of three years",
       hi: "अर्थशास्त्र एवं सांख्यिकी निदेशालय (DES), कृषि मंत्रालय, ज़िलेवार APY आँकड़े; तीन साल का औसत",
     },
-    asOf: { en: areaYears, hi: areaYears },
+    asOf: { en: areaYears, hi: areaYearsText("hi") },
   },
   {
     figure: { en: "India's imports, last 12 months (CSV)", hi: "भारत का आयात, पिछले 12 महीने (CSV)" },
@@ -113,7 +113,7 @@ const PROVENANCE = [
 
   <section class="opp">
     <h2>{t(lang, "oppTitle")}</h2>
-    <p>{fill(t(lang, "oppLead"), { n: littleCount, years: areaYears })}</p>
+    <p>{fill(t(lang, "oppLead"), { n: littleCount, years: areaYearsText(lang) })}</p>
     <div class="opp-list">
       {opp.map((o) => (
         <div class="opp-row">
@@ -143,7 +143,7 @@ const PROVENANCE = [
     </div>
     <p class="legend">
       {LEGEND.map((f) => <span><span class={`sq ${CODE[f]}`}>{MARK[CODE[f]]}</span>{FIT[f][lang]}</span>)}
-      <span><span class="sq o lg">✓</span>{t(lang, "littleGrownMark")} ({t(lang, "ringNote")}, DES {areaYears})</span>
+      <span><span class="sq o lg">✓</span>{t(lang, "littleGrownMark")} ({t(lang, "ringNote")}, DES {areaYearsText(lang)})</span>
     </p>
 
     {STATES.map((s) => {

@@ -2,7 +2,7 @@
 // How the fit rating is worked out, with the crop ranges it uses. Static, built with the site.
 import Base from "../../layouts/Base.astro";
 import { LANGS, CROP_NAME, FIT, t, num, type Crop, type Lang } from "../../lib/i18n";
-import { areaCheck, areaYears } from "../../lib/data";
+import { areaCheck, areaYearsText } from "../../lib/data";
 import requirementsCsv from "../../../config/crop_requirements.csv?raw";
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
@@ -41,14 +41,15 @@ const TEXT = {
     { en: `Temperature and rain are each rated: inside the best range is "${FIT.optimal.en}", inside the outer limits is "${FIT.possible.en}", outside is "${FIT.unsuitable.en}".`, hi: `तापमान और बारिश दोनों की अलग रेटिंग होती है: सबसे अच्छी सीमा के अंदर "${FIT.optimal.hi}", बाहरी सीमा के अंदर "${FIT.possible.hi}", उसके बाहर "${FIT.unsuitable.hi}"।` },
     { en: `Rain below the outer limit gives "${FIT.needs_irrigation.en}", because irrigation can make up for it. Rain up to 25% above the outer limit still counts as "${FIT.possible.en}".`, hi: `बाहरी सीमा से कम बारिश पर "${FIT.needs_irrigation.hi}", क्योंकि सिंचाई से कमी पूरी हो सकती है। बाहरी सीमा से 25% तक ज़्यादा बारिश भी "${FIT.possible.hi}" मानी जाती है।` },
     { en: `Topsoil pH outside the outer limits lowers a crop to "${FIT.possible.en}" and never rules it out. It is one point per district, and the ECOCROP pH limits are narrower than the black soils these crops grow on (urad in Dewas and Vidisha grows above pH 7.5).`, hi: `बाहरी सीमा से बाहर pH फ़सल को "${FIT.possible.hi}" तक घटाता है, कभी बाहर नहीं करता। यह ज़िले का एक ही बिंदु है, और ECOCROP की pH सीमा उन काली मिट्टियों से संकरी है जिन पर ये फ़सलें उगती हैं (देवास और विदिशा में उड़द pH 7.5 से ऊपर उगती है)।` },
+    { en: `For urad and masoor the best rain range ends at 1,200 mm a year, not at ECOCROP's 900 mm (urad) and 1,000 mm (masoor). With the ECOCROP limits only 33% of the urad area and 22% of the masoor area lay in districts rated "${FIT.optimal.en}": central India gets more rain than that, and masoor grows after the monsoon on stored soil moisture. The 1,200 mm figure is set from the check against DES below, not taken from an agronomy source.`, hi: `उड़द और मसूर के लिए बारिश की सबसे अच्छी सीमा 1,200 मिमी सालाना तक है, ECOCROP की 900 मिमी (उड़द) और 1,000 मिमी (मसूर) नहीं। ECOCROP की सीमा से उड़द का सिर्फ़ 33% और मसूर का 22% रकबा "${FIT.optimal.hi}" वाले ज़िलों में आता था: मध्य भारत में इससे ज़्यादा बारिश होती है, और मसूर मानसून के बाद मिट्टी की नमी पर उगती है। 1,200 मिमी नीचे दी गई DES जाँच से तय किया गया है, किसी कृषि-विज्ञान स्रोत से नहीं।` },
     { en: "The overall rating is the worst of the factors.", hi: "कुल रेटिंग सबसे कमज़ोर कारक के बराबर होती है।" },
     { en: `Cashew and dates are rated "${FIT.climate_ok.en}" at best, because their ranges cannot tell the Konkan coast, where cashew grows, from the plateau above it.`, hi: `काजू और खजूर को अधिकतम "${FIT.climate_ok.hi}" मिलता है, क्योंकि उनकी सीमाएँ कोंकण तट (जहाँ काजू उगता है) और उसके ऊपर के पठार में फ़र्क नहीं कर पातीं।` },
     { en: "Soil texture is shown on the district page but not scored.", hi: "मिट्टी की बनावट ज़िले के पेज पर दिखती है, पर उसकी रेटिंग नहीं होती।" },
   ],
   checkTitle: { en: "Check against what farmers grow", hi: "किसान जो बोते हैं, उससे जाँच" },
   checkLead: {
-    en: `DES records the land sown with each crop in each district. If the rating works, most of that land should lie in districts rated "${FIT.optimal.en}". Mean of ${areaYears}, all seasons, three states together. Cashew and dates are not in the DES district data.`,
-    hi: `DES हर ज़िले में हर फ़सल की बुवाई का रकबा दर्ज करता है। अगर रेटिंग सही है, तो ज़्यादातर रकबा "${FIT.optimal.hi}" वाले ज़िलों में होना चाहिए। ${areaYears} का औसत, सभी मौसम, तीनों राज्य मिलाकर। काजू और खजूर DES के ज़िलेवार डेटा में नहीं हैं।`,
+    en: `DES records the land sown with each crop in each district. If the rating works, most of that land should lie in districts rated "${FIT.optimal.en}". Mean of ${areaYearsText("en")}, all seasons, three states together. Cashew and dates are not in the DES district data.`,
+    hi: `DES हर ज़िले में हर फ़सल की बुवाई का रकबा दर्ज करता है। अगर रेटिंग सही है, तो ज़्यादातर रकबा "${FIT.optimal.hi}" वाले ज़िलों में होना चाहिए। ${areaYearsText("hi")} का औसत, सभी मौसम, तीनों राज्य मिलाकर। काजू और खजूर DES के ज़िलेवार डेटा में नहीं हैं।`,
   },
   checkStrict: {
     en: `For ${strict}, most of the land is in districts rated "${FIT.possible.en}": for these crops the rating is stricter than what farmers do.`,
@@ -62,7 +63,7 @@ const TEXT = {
     hi: "एक बिंदु पूरे ज़िले को नहीं दिखा सकता। जलवायु दीर्घकालीन औसत है, इस साल का मानसून नहीं। रेटिंग में सिंचाई, बाज़ार या आज बोई जाने वाली फ़सलें शामिल नहीं हैं। फ़ैसले से पहले कृषि विज्ञान केंद्र (KVK) और राज्य कृषि विभाग से पुष्टि करें।",
   },
   tableTitle: { en: "Crop ranges used (FAO ECOCROP)", hi: "इस्तेमाल की गई फ़सल सीमाएँ (FAO ECOCROP)" },
-  tableNote: { en: "Best range, with the outer limits in brackets.", hi: "सबसे अच्छी सीमा, बाहरी सीमा कोष्ठक में।" },
+  tableNote: { en: "Best range, with the outer limits in brackets. Urad and masoor rain: best range adjusted, see the rules above.", hi: "सबसे अच्छी सीमा, बाहरी सीमा कोष्ठक में। उड़द और मसूर की बारिश: सबसे अच्छी सीमा बदली गई है, ऊपर नियम देखें।" },
   crop: { en: "Crop", hi: "फ़सल" },
   season: { en: "Season used for temperature", hi: "तापमान के लिए मौसम" },
   temp: { en: "Mean temperature, °C", hi: "औसत तापमान, °C" },

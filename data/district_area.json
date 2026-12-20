@@ -1264,9 +1264,9 @@
   "urad": {
    "area_ha": 1906333,
    "share": {
-    "optimal": 0.331,
+    "optimal": 0.757,
     "needs_irrigation": 0.002,
-    "possible": 0.668
+    "possible": 0.241
    }
   },
   "chana": {
@@ -1280,8 +1280,8 @@
   "masoor": {
    "area_ha": 563304,
    "share": {
-    "optimal": 0.225,
-    "possible": 0.775
+    "optimal": 0.711,
+    "possible": 0.289
    }
   },
   "mustard": {

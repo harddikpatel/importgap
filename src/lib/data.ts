@@ -53,6 +53,7 @@ export const importVsMsp = (crop: Crop): number | null => {
 export const areaHa = (lgd: string, crop: Crop): number | null | undefined =>
   (areaJson.area_ha as Record<string, Record<string, number | null>>)[lgd]?.[crop];
 export const areaYears = areaJson.years;
+export const areaYearsText = (lang: "en" | "hi") => (lang === "hi" ? areaYears.replace(" to ", " से ") : areaYears);
 export const areaCheck = areaJson.check as Record<string, { area_ha: number; share: Record<string, number> }>;
 
 export const season = (crop: Crop) =>

@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import FitChip from "../../../components/FitChip.astro";
 import DistrictLocator from "../../../components/DistrictLocator.astro";
 import { LANGS, CROPS, CROP_NAME, STATE_NAME, TEXTURE, SEASON, FIT, t, num, signedInr, type Lang } from "../../../lib/i18n";
-import { districts, climate, fit, margin, importValueCr, season, areaHa, areaYears } from "../../../lib/data";
+import { districts, climate, fit, margin, importValueCr, season, areaHa, areaYearsText } from "../../../lib/data";
 import { rankCrops, littleGrown } from "../../../lib/rank";
 
 export const getStaticPaths = () =>
@@ -90,7 +90,7 @@ const RAIN_MAX = 2600;
         <section class="callout opp">
           <p class="eyebrow">{t(lang, "opportunity")}</p>
           <h2>{t(lang, "littleGrownTitle")}</h2>
-          <p>{t(lang, "littleGrownLead").replace("{years}", areaYears)}</p>
+          <p>{t(lang, "littleGrownLead").replace("{years}", areaYearsText(lang))}</p>
           <ul class="pills">
             {little.map((crop) => (
               <li><a href={`#crop-${crop}`}>{CROP_NAME[crop][lang]}</a> <span>{num(area(crop)!)} {t(lang, "haYear")}</span></li>
@@ -191,7 +191,7 @@ const RAIN_MAX = 2600;
     </div>
   </details>
   <p class="note">{t(lang, "marginNote")}</p>
-  <p class="muted small">{t(lang, "areaGrown")}: DES, {areaYears}. {noArea && t(lang, "noAreaData")}</p>
+  <p class="muted small">{t(lang, "areaGrown")}: DES, {areaYearsText(lang)}. {noArea && t(lang, "noAreaData")}</p>
 
   {lanes.length > 0 && (
     <>
