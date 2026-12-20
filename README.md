@@ -96,3 +96,5 @@ docs/         Architecture, setup, configuration, deploy and duty update flow
 - [Configuration](docs/configuration.md): `.env` settings, model choice, files in `config/`
 - [AWS setup and deploy](docs/aws-setup.md): bucket, Bedrock, CloudFormation stacks, deploy, costs
 - [Import duty update flow](docs/duty-update-flow.md): where duty rates come from and how they are kept current
+- [Production release](docs/production.md): checklist, deploy, checks, rollback and monthly release
+- [Why FasalFit, and what comes next](docs/about.md): the problem it solves, future features and AWS services
