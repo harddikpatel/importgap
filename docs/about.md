@@ -20,7 +20,7 @@ The numbers for that case exist, but they are spread over eight government and r
 
 No farmer group reads customs notifications to work out the landed price of imported tur. FasalFit joins these sources and answers two questions for each of 125 districts: which of the 10 crops can grow here, and does growing them pay at MSP and at the import price?
 
-An example: Ahilyanagar in Maharashtra grows 29,886 hectares of urad a year. The climate and soil suit it, but at MSP an acre of urad in Maharashtra loses ₹2,158 after its full cost. Tur on the same fields makes ₹9,832 an acre, and tur in kharif followed by masoor in rabi makes ₹17,935 an acre in a year. Sunflower also fits the district, yet it grew only 305 hectares, while India imported ₹35,915 crore of sunflower oil.
+An example: Ahilyanagar in Maharashtra grows 29,886 hectares of urad a year. The climate and soil suit it, but at MSP an acre of urad in Maharashtra loses ₹2,158 after its full cost. Tur on the same fields makes ₹9,832 an acre, and tur in kharif followed by masoor in rabi makes ₹17,935 an acre in a year. Sunflower also fits the district, yet it grew only 305 hectares, while India imported ₹35,914 crore of sunflower oil.
 
 ### Who it is for
 
