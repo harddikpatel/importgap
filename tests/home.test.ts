@@ -36,6 +36,7 @@ test("top countries leave out unspecified and use readable names", () => {
   assert.deepEqual(top.tur, [{ country: "Canada", share: 29 }, { country: "UAE", share: 14 }]);
   assert.equal(countryName("GUINEA BISSAU"), "Guinea-Bissau");
   assert.equal(countryName("SOUTH AFRICA"), "South Africa");
+  assert.equal(countryName("COTE D' IVOIRE"), "Côte d'Ivoire");
 });
 
 test("year change compares the last 12 months with the 12 before", () => {

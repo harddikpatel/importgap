@@ -9,6 +9,7 @@ import { CROP_NAME, type Crop, type Lang } from "./i18n";
 import { districts, climate, fit, imports, landed, margin, season, importsLatest } from "./data";
 import { fill } from "./fill";
 import { breakEvenDuty } from "./duty";
+import { countryName } from "./series";
 
 const env = process.env;
 export const enabled = () => env.BRIEFS_ENABLED !== "false" && !!env.BEDROCK_MODEL_ID && !!env.BEDROCK_REGION;
@@ -49,8 +50,8 @@ export function facts(lgd: string, crop: Crop, lang: Lang) {
     put(`${p}_value_inr_crore_12m`, r.value_inr_cr_12m);
     const ch = r.tonnes_change_pct;
     if (ch != null) put(ch < 0 ? `${p}_fall_vs_previous_12m_pct` : `${p}_rise_vs_previous_12m_pct`, Math.abs(ch));
-    r.top_countries.slice(0, 3).forEach((x: { country: string; share_pct: number }, j: number) => {
-      numbers[`${p}_country${j + 1}`] = x.country;
+    r.top_countries.filter((x: { country: string }) => x.country !== "UNSPECIFIED").slice(0, 3).forEach((x: { country: string; share_pct: number }, j: number) => {
+      numbers[`${p}_country${j + 1}`] = countryName(x.country);
       put(`${p}_country${j + 1}_share_pct`, x.share_pct);
     });
     put(`${p}_landed_inr_per_quintal`, l?.landed_inr_per_quintal);
