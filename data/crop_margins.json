@@ -1,5 +1,5 @@
 {
- "import_window": "2025-10..2026-09",
+ "import_window": "2025-11..2026-10",
  "acres_per_ha": 2.471,
  "rows": [
   {
@@ -13,9 +13,9 @@
    "msp_inr_per_quintal": 5958,
    "margin_a2fl_at_msp_inr_per_acre": 16254,
    "margin_c2_at_msp_inr_per_acre": 9781,
-   "import_inr_per_quintal": 5301,
-   "margin_a2fl_at_import_inr_per_acre": 12026,
-   "margin_c2_at_import_inr_per_acre": 5553
+   "import_inr_per_quintal": 5394,
+   "margin_a2fl_at_import_inr_per_acre": 12625,
+   "margin_c2_at_import_inr_per_acre": 6152
   },
   {
    "crop": "chana",
@@ -28,9 +28,9 @@
    "msp_inr_per_quintal": 5958,
    "margin_a2fl_at_msp_inr_per_acre": 10619,
    "margin_c2_at_msp_inr_per_acre": 3949,
-   "import_inr_per_quintal": 5301,
-   "margin_a2fl_at_import_inr_per_acre": 6870,
-   "margin_c2_at_import_inr_per_acre": 200
+   "import_inr_per_quintal": 5394,
+   "margin_a2fl_at_import_inr_per_acre": 7401,
+   "margin_c2_at_import_inr_per_acre": 730
   },
   {
    "crop": "chana",
@@ -43,9 +43,9 @@
    "msp_inr_per_quintal": 5958,
    "margin_a2fl_at_msp_inr_per_acre": 14941,
    "margin_c2_at_msp_inr_per_acre": 8817,
-   "import_inr_per_quintal": 5301,
-   "margin_a2fl_at_import_inr_per_acre": 11485,
-   "margin_c2_at_import_inr_per_acre": 5361
+   "import_inr_per_quintal": 5394,
+   "margin_a2fl_at_import_inr_per_acre": 11974,
+   "margin_c2_at_import_inr_per_acre": 5850
   },
   {
    "crop": "groundnut",
@@ -103,9 +103,9 @@
    "msp_inr_per_quintal": 7390,
    "margin_a2fl_at_msp_inr_per_acre": 14596,
    "margin_c2_at_msp_inr_per_acre": 8103,
-   "import_inr_per_quintal": 5606,
-   "margin_a2fl_at_import_inr_per_acre": 7232,
-   "margin_c2_at_import_inr_per_acre": 739
+   "import_inr_per_quintal": 5600,
+   "margin_a2fl_at_import_inr_per_acre": 7207,
+   "margin_c2_at_import_inr_per_acre": 714
   },
   {
    "crop": "masoor",
@@ -118,9 +118,9 @@
    "msp_inr_per_quintal": 7390,
    "margin_a2fl_at_msp_inr_per_acre": 14596,
    "margin_c2_at_msp_inr_per_acre": 8103,
-   "import_inr_per_quintal": 5606,
-   "margin_a2fl_at_import_inr_per_acre": 7232,
-   "margin_c2_at_import_inr_per_acre": 739
+   "import_inr_per_quintal": 5600,
+   "margin_a2fl_at_import_inr_per_acre": 7207,
+   "margin_c2_at_import_inr_per_acre": 714
   },
   {
    "crop": "masoor",
@@ -133,9 +133,9 @@
    "msp_inr_per_quintal": 7390,
    "margin_a2fl_at_msp_inr_per_acre": 18476,
    "margin_c2_at_msp_inr_per_acre": 13252,
-   "import_inr_per_quintal": 5606,
-   "margin_a2fl_at_import_inr_per_acre": 10462,
-   "margin_c2_at_import_inr_per_acre": 5238
+   "import_inr_per_quintal": 5600,
+   "margin_a2fl_at_import_inr_per_acre": 10435,
+   "margin_c2_at_import_inr_per_acre": 5211
   },
   {
    "crop": "mustard",
@@ -193,9 +193,9 @@
    "msp_inr_per_quintal": 5708,
    "margin_a2fl_at_msp_inr_per_acre": 14941,
    "margin_c2_at_msp_inr_per_acre": 11127,
-   "import_inr_per_quintal": 6147,
-   "margin_a2fl_at_import_inr_per_acre": 17659,
-   "margin_c2_at_import_inr_per_acre": 13845
+   "import_inr_per_quintal": 6194,
+   "margin_a2fl_at_import_inr_per_acre": 17950,
+   "margin_c2_at_import_inr_per_acre": 14136
   },
   {
    "crop": "soybean",
@@ -208,9 +208,9 @@
    "msp_inr_per_quintal": 5708,
    "margin_a2fl_at_msp_inr_per_acre": 9813,
    "margin_c2_at_msp_inr_per_acre": 3041,
-   "import_inr_per_quintal": 6147,
-   "margin_a2fl_at_import_inr_per_acre": 12671,
-   "margin_c2_at_import_inr_per_acre": 5899
+   "import_inr_per_quintal": 6194,
+   "margin_a2fl_at_import_inr_per_acre": 12977,
+   "margin_c2_at_import_inr_per_acre": 6205
   },
   {
    "crop": "soybean",
@@ -223,9 +223,9 @@
    "msp_inr_per_quintal": 5708,
    "margin_a2fl_at_msp_inr_per_acre": 11730,
    "margin_c2_at_msp_inr_per_acre": 6290,
-   "import_inr_per_quintal": 6147,
-   "margin_a2fl_at_import_inr_per_acre": 13816,
-   "margin_c2_at_import_inr_per_acre": 8376
+   "import_inr_per_quintal": 6194,
+   "margin_a2fl_at_import_inr_per_acre": 14040,
+   "margin_c2_at_import_inr_per_acre": 8600
   },
   {
    "crop": "sunflower",
@@ -283,9 +283,9 @@
    "msp_inr_per_quintal": 8450,
    "margin_a2fl_at_msp_inr_per_acre": 11816,
    "margin_c2_at_msp_inr_per_acre": 4399,
-   "import_inr_per_quintal": 5878,
-   "margin_a2fl_at_import_inr_per_acre": 2511,
-   "margin_c2_at_import_inr_per_acre": -4906
+   "import_inr_per_quintal": 6121,
+   "margin_a2fl_at_import_inr_per_acre": 3390,
+   "margin_c2_at_import_inr_per_acre": -4027
   },
   {
    "crop": "tur",
@@ -298,9 +298,9 @@
    "msp_inr_per_quintal": 8450,
    "margin_a2fl_at_msp_inr_per_acre": 19832,
    "margin_c2_at_msp_inr_per_acre": 9832,
-   "import_inr_per_quintal": 5878,
-   "margin_a2fl_at_import_inr_per_acre": 1731,
-   "margin_c2_at_import_inr_per_acre": -8269
+   "import_inr_per_quintal": 6121,
+   "margin_a2fl_at_import_inr_per_acre": 3441,
+   "margin_c2_at_import_inr_per_acre": -6559
   },
   {
    "crop": "tur",
@@ -313,9 +313,9 @@
    "msp_inr_per_quintal": 8450,
    "margin_a2fl_at_msp_inr_per_acre": 12540,
    "margin_c2_at_msp_inr_per_acre": 4755,
-   "import_inr_per_quintal": 5878,
-   "margin_a2fl_at_import_inr_per_acre": 1622,
-   "margin_c2_at_import_inr_per_acre": -6164
+   "import_inr_per_quintal": 6121,
+   "margin_a2fl_at_import_inr_per_acre": 2653,
+   "margin_c2_at_import_inr_per_acre": -5133
   },
   {
    "crop": "urad",
@@ -328,9 +328,9 @@
    "msp_inr_per_quintal": 8200,
    "margin_a2fl_at_msp_inr_per_acre": 1701,
    "margin_c2_at_msp_inr_per_acre": -1452,
-   "import_inr_per_quintal": 7769,
-   "margin_a2fl_at_import_inr_per_acre": 822,
-   "margin_c2_at_import_inr_per_acre": -2331
+   "import_inr_per_quintal": 8021,
+   "margin_a2fl_at_import_inr_per_acre": 1336,
+   "margin_c2_at_import_inr_per_acre": -1817
   },
   {
    "crop": "urad",
@@ -343,9 +343,9 @@
    "msp_inr_per_quintal": 8200,
    "margin_a2fl_at_msp_inr_per_acre": 2079,
    "margin_c2_at_msp_inr_per_acre": -2158,
-   "import_inr_per_quintal": 7769,
-   "margin_a2fl_at_import_inr_per_acre": 912,
-   "margin_c2_at_import_inr_per_acre": -3325
+   "import_inr_per_quintal": 8021,
+   "margin_a2fl_at_import_inr_per_acre": 1595,
+   "margin_c2_at_import_inr_per_acre": -2642
   },
   {
    "crop": "urad",
@@ -358,9 +358,9 @@
    "msp_inr_per_quintal": 8200,
    "margin_a2fl_at_msp_inr_per_acre": 10102,
    "margin_c2_at_msp_inr_per_acre": 6830,
-   "import_inr_per_quintal": 7769,
-   "margin_a2fl_at_import_inr_per_acre": 8881,
-   "margin_c2_at_import_inr_per_acre": 5609
+   "import_inr_per_quintal": 8021,
+   "margin_a2fl_at_import_inr_per_acre": 9595,
+   "margin_c2_at_import_inr_per_acre": 6323
   }
  ]
 }

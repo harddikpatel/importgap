@@ -1,13 +1,13 @@
 {
- "latest_month": "2026-09",
- "window": "2025-10..2026-09",
+ "latest_month": "2026-10",
+ "window": "2025-11..2026-10",
  "crops": {
   "cashew": [
    {
     "form": "kernel",
     "relation": "same",
-    "cif_inr_per_quintal": 51212,
-    "landed_inr_per_quintal": 68112,
+    "cif_inr_per_quintal": 51428,
+    "landed_inr_per_quintal": 68400,
     "avg_duty_pct": 33.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -20,8 +20,8 @@
    {
     "form": "raw_nut",
     "relation": "same",
-    "cif_inr_per_quintal": 14799,
-    "landed_inr_per_quintal": 15206,
+    "cif_inr_per_quintal": 14992,
+    "landed_inr_per_quintal": 15404,
     "avg_duty_pct": 2.8,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -36,8 +36,8 @@
    {
     "form": "grain",
     "relation": "same",
-    "cif_inr_per_quintal": 4817,
-    "landed_inr_per_quintal": 5301,
+    "cif_inr_per_quintal": 4901,
+    "landed_inr_per_quintal": 5394,
     "avg_duty_pct": 10.1,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -45,13 +45,13 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 5958,
     "msp_season": "rabi 2027-28",
-    "landed_vs_msp_pct": -11
+    "landed_vs_msp_pct": -9
    },
    {
     "form": "grain",
     "relation": "substitute",
-    "cif_inr_per_quintal": 3093,
-    "landed_inr_per_quintal": 4021,
+    "cif_inr_per_quintal": 3104,
+    "landed_inr_per_quintal": 4035,
     "avg_duty_pct": 30.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -59,15 +59,15 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 5958,
     "msp_season": "rabi 2027-28",
-    "landed_vs_msp_pct": -33
+    "landed_vs_msp_pct": -32
    }
   ],
   "dates": [
    {
     "form": "fruit",
     "relation": "same",
-    "cif_inr_per_quintal": 5976,
-    "landed_inr_per_quintal": 7293,
+    "cif_inr_per_quintal": 6413,
+    "landed_inr_per_quintal": 7825,
     "avg_duty_pct": 22.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -82,8 +82,8 @@
    {
     "form": "kernel",
     "relation": "same",
-    "cif_inr_per_quintal": 9905,
-    "landed_inr_per_quintal": 13174,
+    "cif_inr_per_quintal": 9974,
+    "landed_inr_per_quintal": 13266,
     "avg_duty_pct": 33.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -96,8 +96,8 @@
    {
     "form": "oil",
     "relation": "same",
-    "cif_inr_per_quintal": 16666,
-    "landed_inr_per_quintal": 34998,
+    "cif_inr_per_quintal": 18497,
+    "landed_inr_per_quintal": 38843,
     "avg_duty_pct": 110.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -126,8 +126,8 @@
    {
     "form": "grain",
     "relation": "same",
-    "cif_inr_per_quintal": 5096,
-    "landed_inr_per_quintal": 5606,
+    "cif_inr_per_quintal": 5091,
+    "landed_inr_per_quintal": 5600,
     "avg_duty_pct": 10.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -142,8 +142,8 @@
    {
     "form": "oil",
     "relation": "same",
-    "cif_inr_per_quintal": 11640,
-    "landed_inr_per_quintal": 21242,
+    "cif_inr_per_quintal": 12224,
+    "landed_inr_per_quintal": 22309,
     "avg_duty_pct": 82.5,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -156,8 +156,8 @@
    {
     "form": "seed",
     "relation": "same",
-    "cif_inr_per_quintal": 10439,
-    "landed_inr_per_quintal": 13884,
+    "cif_inr_per_quintal": 10375,
+    "landed_inr_per_quintal": 13799,
     "avg_duty_pct": 33.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -165,15 +165,15 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 6613,
     "msp_season": "rabi 2027-28",
-    "landed_vs_msp_pct": 110
+    "landed_vs_msp_pct": 109
    }
   ],
   "soybean": [
    {
     "form": "oil",
     "relation": "same",
-    "cif_inr_per_quintal": 11393,
-    "landed_inr_per_quintal": 12472,
+    "cif_inr_per_quintal": 11584,
+    "landed_inr_per_quintal": 12683,
     "avg_duty_pct": 9.5,
     "duty_free_share_pct": 14,
     "duty_coverage_pct": 100,
@@ -186,24 +186,24 @@
    {
     "form": "seed",
     "relation": "same",
-    "cif_inr_per_quintal": 5535,
-    "landed_inr_per_quintal": 6147,
-    "avg_duty_pct": 11.1,
-    "duty_free_share_pct": 75,
+    "cif_inr_per_quintal": 5579,
+    "landed_inr_per_quintal": 6194,
+    "avg_duty_pct": 11.0,
+    "duty_free_share_pct": 76,
     "duty_coverage_pct": 100,
     "duty_confidence": "low",
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 5708,
     "msp_season": "kharif 2026-27",
-    "landed_vs_msp_pct": 8
+    "landed_vs_msp_pct": 9
    }
   ],
   "sunflower": [
    {
     "form": "oil",
     "relation": "same",
-    "cif_inr_per_quintal": 12120,
-    "landed_inr_per_quintal": 12777,
+    "cif_inr_per_quintal": 12356,
+    "landed_inr_per_quintal": 13027,
     "avg_duty_pct": 5.4,
     "duty_free_share_pct": 2,
     "duty_coverage_pct": 100,
@@ -216,8 +216,8 @@
    {
     "form": "seed",
     "relation": "same",
-    "cif_inr_per_quintal": 4300,
-    "landed_inr_per_quintal": 5719,
+    "cif_inr_per_quintal": 4229,
+    "landed_inr_per_quintal": 5624,
     "avg_duty_pct": 33.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -225,15 +225,15 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 8343,
     "msp_season": "kharif 2026-27",
-    "landed_vs_msp_pct": -31
+    "landed_vs_msp_pct": -33
    }
   ],
   "tur": [
    {
     "form": "grain",
     "relation": "same",
-    "cif_inr_per_quintal": 5878,
-    "landed_inr_per_quintal": 5878,
+    "cif_inr_per_quintal": 6121,
+    "landed_inr_per_quintal": 6121,
     "avg_duty_pct": 0.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -241,15 +241,15 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 8450,
     "msp_season": "kharif 2026-27",
-    "landed_vs_msp_pct": -30
+    "landed_vs_msp_pct": -28
    }
   ],
   "urad": [
    {
     "form": "grain",
     "relation": "same",
-    "cif_inr_per_quintal": 7769,
-    "landed_inr_per_quintal": 7769,
+    "cif_inr_per_quintal": 8021,
+    "landed_inr_per_quintal": 8021,
     "avg_duty_pct": 0.0,
     "duty_free_share_pct": 0,
     "duty_coverage_pct": 100,
@@ -257,7 +257,7 @@
     "missing_duty_hs": [],
     "msp_inr_per_quintal": 8200,
     "msp_season": "kharif 2026-27",
-    "landed_vs_msp_pct": -5
+    "landed_vs_msp_pct": -2
    }
   ]
  }
