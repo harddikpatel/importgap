@@ -91,13 +91,16 @@ Don't make it with `aws iam create-role`: a role with that name at another path 
 
 ## 4. CloudFormation deploy role (once per account)
 
-The stacks run with their own role, `fasalfit-cfn-deploy`, not with your sign-in. Only CloudFormation in your account can use it. It can manage only `fasalfit-*` IAM roles and policies, pass those roles and `AmplifyGen3ServiceRole` to Amplify, use the Amplify role template, manage Amplify Gen 3 in `ap-south-1` and the `fasalfit-monthly` budget. The files are in `infra/deploy-role/`; the account ID in them is this project's, so change it if you use another account.
+The stacks run with their own role, `fasalfit-cfn-deploy`, not with your sign-in. Only CloudFormation in your account can use it. It can manage only `fasalfit-*` IAM roles and policies, pass those roles and `AmplifyGen3ServiceRole` to Amplify, use the Amplify role template, manage Amplify Gen 3 in `ap-south-1` and the `fasalfit-monthly` budget. The files are in `infra/deploy-role/` with `ACCOUNT_ID` in place of your account ID. The first lines below fill it in from your sign-in and write the result to `.deploy-role/`, which is not committed.
 
 ```bash
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+mkdir -p .deploy-role
+for f in trust policy; do sed "s/ACCOUNT_ID/$ACCOUNT_ID/g" infra/deploy-role/$f.json > .deploy-role/$f.json; done
 aws iam create-role --role-name fasalfit-cfn-deploy --tags Key=app,Value=fasalfit \
-  --assume-role-policy-document file://infra/deploy-role/trust.json
+  --assume-role-policy-document file://.deploy-role/trust.json
 aws iam put-role-policy --role-name fasalfit-cfn-deploy --policy-name fasalfit-cfn-deploy \
-  --policy-document file://infra/deploy-role/policy.json
+  --policy-document file://.deploy-role/policy.json
 sleep 15   # a new role takes a few seconds to work
 ```
 
@@ -186,13 +189,16 @@ done    # 200 for all, 404 for /en/nope/
 
 Then open one brief page in a browser and choose **Make the brief** once. Production follows only after the preview is checked (step 6).
 
-**D. Give the deploy role new permissions.** Add the actions to `infra/deploy-role/policy.json`, check the file, then apply it:
+**D. Give the deploy role new permissions.** Add the actions to `infra/deploy-role/policy.json`, fill in the account ID as in step 4, check the file, then apply it:
 
 ```bash
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+mkdir -p .deploy-role
+sed "s/ACCOUNT_ID/$ACCOUNT_ID/g" infra/deploy-role/policy.json > .deploy-role/policy.json
 aws accessanalyzer validate-policy --region ap-south-1 --policy-type IDENTITY_POLICY \
-  --policy-document file://infra/deploy-role/policy.json    # no findings
+  --policy-document file://.deploy-role/policy.json    # no findings
 aws iam put-role-policy --role-name fasalfit-cfn-deploy --policy-name fasalfit-cfn-deploy \
-  --policy-document file://infra/deploy-role/policy.json
+  --policy-document file://.deploy-role/policy.json
 sleep 15
 ```
 
