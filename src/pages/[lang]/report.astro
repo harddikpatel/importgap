@@ -46,8 +46,7 @@ if (Astro.request.method === "POST") {
 }
 const back = `/${lang}/${page}`;
 ---
-<Base lang={lang} title={t(lang, "reportLink")} path="report/">
-  <meta name="robots" content="noindex" slot="head" />
+<Base lang={lang} title={t(lang, "reportLink")} path="report/" noindex>
   <h1>{t(lang, "reportLink")}</h1>
   {sent ? (
     <p>{t(lang, "reportThanks")}</p>

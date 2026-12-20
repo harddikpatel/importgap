@@ -8,6 +8,8 @@ try {
 
 // Pages are generated from data/*.json at build time; only the brief page runs on the server.
 export default defineConfig({
+  // Absolute links in link previews, canonical tags and the sitemap. Set SITE_URL if production gets another address.
+  site: process.env.SITE_URL || "https://fasalfit.amplify.app",
   output: "static",
   // Amplify passes server routes their path without the trailing slash, so "always" would redirect forever.
   trailingSlash: "ignore",

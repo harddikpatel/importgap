@@ -44,8 +44,7 @@ if (!brief && Astro.request.method === "POST") {
 }
 const blocks = (brief ?? "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
 ---
-<Base lang={lang} title={`${CROP_NAME[crop][lang]}, ${d.name}`} path={`brief/${lgd}/${crop}/`}>
-  <meta name="robots" content="noindex" slot="head" />
+<Base lang={lang} title={`${CROP_NAME[crop][lang]}, ${d.name}`} path={`brief/${lgd}/${crop}/`} noindex>
   <p class="muted no-print"><a href={`/${lang}/district/${lgd}/`}>{d.name}</a> / {CROP_NAME[crop][lang]}</p>
   <h1>{t(lang, "briefTitle")}: {CROP_NAME[crop][lang]}, {d.name}</h1>
 
