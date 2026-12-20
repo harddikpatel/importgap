@@ -1,24 +1,24 @@
 {
- "latest_month": "2026-09",
- "window": "2025-10..2026-09",
+ "latest_month": "2026-10",
+ "window": "2025-11..2026-10",
  "crops": {
   "cashew": [
    {
     "form": "kernel",
     "relation": "same",
-    "tonnes_12m": 6861,
-    "value_inr_cr_12m": 351.4,
-    "inr_per_quintal": 51212,
-    "tonnes_change_pct": 6,
+    "tonnes_12m": 6356,
+    "value_inr_cr_12m": 326.9,
+    "inr_per_quintal": 51428,
+    "tonnes_change_pct": -8,
     "new_flow": false,
     "top_countries": [
      {
       "country": "COTE D' IVOIRE",
-      "share_pct": 36
+      "share_pct": 39
      },
      {
       "country": "VIETNAM SOC REP",
-      "share_pct": 31
+      "share_pct": 29
      },
      {
       "country": "NIGERIA",
@@ -26,41 +26,41 @@
      },
      {
       "country": "BENIN",
-      "share_pct": 6
+      "share_pct": 4
      },
      {
       "country": "TANZANIA REP",
-      "share_pct": 2
+      "share_pct": 3
      }
     ]
    },
    {
     "form": "raw_nut",
     "relation": "same",
-    "tonnes_12m": 1281220,
-    "value_inr_cr_12m": 18961.2,
-    "inr_per_quintal": 14799,
-    "tonnes_change_pct": -11,
+    "tonnes_12m": 1324989,
+    "value_inr_cr_12m": 19864.2,
+    "inr_per_quintal": 14992,
+    "tonnes_change_pct": -9,
     "new_flow": false,
     "top_countries": [
      {
       "country": "TANZANIA REP",
-      "share_pct": 18
-     },
-     {
-      "country": "NIGERIA",
-      "share_pct": 16
+      "share_pct": 17
      },
      {
       "country": "GUINEA BISSAU",
       "share_pct": 16
      },
      {
-      "country": "GHANA",
-      "share_pct": 9
+      "country": "NIGERIA",
+      "share_pct": 16
      },
      {
       "country": "TOGO",
+      "share_pct": 10
+     },
+     {
+      "country": "GHANA",
       "share_pct": 9
      }
     ]
@@ -70,10 +70,10 @@
    {
     "form": "grain",
     "relation": "same",
-    "tonnes_12m": 1072425,
-    "value_inr_cr_12m": 5165.3,
-    "inr_per_quintal": 4817,
-    "tonnes_change_pct": -28,
+    "tonnes_12m": 1121986,
+    "value_inr_cr_12m": 5498.8,
+    "inr_per_quintal": 4901,
+    "tonnes_change_pct": -24,
     "new_flow": false,
     "top_countries": [
      {
@@ -93,7 +93,7 @@
       "share_pct": 0
      },
      {
-      "country": "U ARAB EMTS",
+      "country": "UNSPECIFIED",
       "share_pct": 0
      }
     ]
@@ -101,19 +101,19 @@
    {
     "form": "grain",
     "relation": "substitute",
-    "tonnes_12m": 1400546,
-    "value_inr_cr_12m": 4332.3,
-    "inr_per_quintal": 3093,
-    "tonnes_change_pct": -6,
+    "tonnes_12m": 1285320,
+    "value_inr_cr_12m": 3989.8,
+    "inr_per_quintal": 3104,
+    "tonnes_change_pct": -7,
     "new_flow": false,
     "top_countries": [
      {
       "country": "CANADA",
-      "share_pct": 79
+      "share_pct": 76
      },
      {
       "country": "RUSSIA",
-      "share_pct": 20
+      "share_pct": 23
      },
      {
       "country": "UKRAINE",
@@ -134,31 +134,31 @@
    {
     "form": "fruit",
     "relation": "same",
-    "tonnes_12m": 553803,
-    "value_inr_cr_12m": 3309.6,
-    "inr_per_quintal": 5976,
-    "tonnes_change_pct": 7,
+    "tonnes_12m": 517521,
+    "value_inr_cr_12m": 3318.6,
+    "inr_per_quintal": 6413,
+    "tonnes_change_pct": -2,
     "new_flow": false,
     "top_countries": [
      {
       "country": "U ARAB EMTS",
-      "share_pct": 55
+      "share_pct": 56
      },
      {
       "country": "IRAQ",
-      "share_pct": 25
+      "share_pct": 23
      },
      {
       "country": "IRAN",
-      "share_pct": 9
+      "share_pct": 8
      },
      {
       "country": "SAUDI ARAB",
-      "share_pct": 5
+      "share_pct": 6
      },
      {
       "country": "OMAN",
-      "share_pct": 2
+      "share_pct": 4
      }
     ]
    }
@@ -167,9 +167,9 @@
    {
     "form": "kernel",
     "relation": "same",
-    "tonnes_12m": 3329,
+    "tonnes_12m": 3304,
     "value_inr_cr_12m": 33.0,
-    "inr_per_quintal": 9905,
+    "inr_per_quintal": 9974,
     "tonnes_change_pct": null,
     "new_flow": true,
     "top_countries": [
@@ -198,30 +198,30 @@
    {
     "form": "oil",
     "relation": "same",
-    "tonnes_12m": 602,
-    "value_inr_cr_12m": 10.0,
-    "inr_per_quintal": 16666,
+    "tonnes_12m": 389,
+    "value_inr_cr_12m": 7.2,
+    "inr_per_quintal": 18497,
     "tonnes_change_pct": null,
     "new_flow": false,
     "top_countries": [
      {
       "country": "CHINA P RP",
-      "share_pct": 44
-     },
-     {
-      "country": "UNSPECIFIED",
-      "share_pct": 29
+      "share_pct": 61
      },
      {
       "country": "U S A",
-      "share_pct": 27
+      "share_pct": 37
+     },
+     {
+      "country": "GERMANY",
+      "share_pct": 1
      },
      {
       "country": "U K",
       "share_pct": 0
      },
      {
-      "country": "GERMANY",
+      "country": "SWITZERLAND",
       "share_pct": 0
      }
     ]
@@ -246,31 +246,31 @@
    {
     "form": "grain",
     "relation": "same",
-    "tonnes_12m": 1684459,
-    "value_inr_cr_12m": 8584.7,
-    "inr_per_quintal": 5096,
-    "tonnes_change_pct": 68,
+    "tonnes_12m": 1737788,
+    "value_inr_cr_12m": 8847.5,
+    "inr_per_quintal": 5091,
+    "tonnes_change_pct": 69,
     "new_flow": false,
     "top_countries": [
      {
       "country": "CANADA",
-      "share_pct": 60
+      "share_pct": 59
      },
      {
       "country": "AUSTRALIA",
-      "share_pct": 35
+      "share_pct": 36
      },
      {
       "country": "RUSSIA",
       "share_pct": 3
      },
      {
-      "country": "SRI LANKA DSR",
+      "country": "U S A",
       "share_pct": 1
      },
      {
-      "country": "U S A",
-      "share_pct": 1
+      "country": "SRI LANKA DSR",
+      "share_pct": 0
      }
     ]
    }
@@ -279,54 +279,50 @@
    {
     "form": "oil",
     "relation": "same",
-    "tonnes_12m": 40978,
-    "value_inr_cr_12m": 477.0,
-    "inr_per_quintal": 11640,
-    "tonnes_change_pct": 76,
+    "tonnes_12m": 32148,
+    "value_inr_cr_12m": 393.0,
+    "inr_per_quintal": 12224,
+    "tonnes_change_pct": -8,
     "new_flow": false,
     "top_countries": [
      {
       "country": "NEPAL",
-      "share_pct": 27
-     },
-     {
-      "country": "RUSSIA",
-      "share_pct": 22
+      "share_pct": 35
      },
      {
       "country": "AUSTRALIA",
-      "share_pct": 19
+      "share_pct": 23
      },
      {
       "country": "U ARAB EMTS",
-      "share_pct": 14
+      "share_pct": 15
      },
      {
       "country": "POLAND",
-      "share_pct": 9
+      "share_pct": 11
+     },
+     {
+      "country": "LATVIA",
+      "share_pct": 7
      }
     ]
    },
    {
     "form": "seed",
     "relation": "same",
-    "tonnes_12m": 2224,
-    "value_inr_cr_12m": 23.2,
-    "inr_per_quintal": 10439,
+    "tonnes_12m": 2090,
+    "value_inr_cr_12m": 21.7,
+    "inr_per_quintal": 10375,
     "tonnes_change_pct": 4,
     "new_flow": false,
     "top_countries": [
      {
       "country": "POLAND",
-      "share_pct": 64
+      "share_pct": 71
      },
      {
       "country": "AUSTRALIA",
-      "share_pct": 25
-     },
-     {
-      "country": "UKRAINE",
-      "share_pct": 9
+      "share_pct": 27
      },
      {
       "country": "CHINA P RP",
@@ -334,6 +330,10 @@
      },
      {
       "country": "RUSSIA",
+      "share_pct": 0
+     },
+     {
+      "country": "KOREA RP",
       "share_pct": 0
      }
     ]
@@ -343,19 +343,19 @@
    {
     "form": "oil",
     "relation": "same",
-    "tonnes_12m": 5640811,
-    "value_inr_cr_12m": 64265.1,
-    "inr_per_quintal": 11393,
-    "tonnes_change_pct": 3,
+    "tonnes_12m": 5887990,
+    "value_inr_cr_12m": 68205.1,
+    "inr_per_quintal": 11584,
+    "tonnes_change_pct": 7,
     "new_flow": false,
     "top_countries": [
      {
       "country": "ARGENTINA",
-      "share_pct": 45
+      "share_pct": 46
      },
      {
       "country": "BRAZIL",
-      "share_pct": 20
+      "share_pct": 22
      },
      {
       "country": "NEPAL",
@@ -374,15 +374,15 @@
    {
     "form": "seed",
     "relation": "same",
-    "tonnes_12m": 1187411,
-    "value_inr_cr_12m": 6572.6,
-    "inr_per_quintal": 5535,
+    "tonnes_12m": 1229857,
+    "value_inr_cr_12m": 6861.6,
+    "inr_per_quintal": 5579,
     "tonnes_change_pct": null,
     "new_flow": true,
     "top_countries": [
      {
       "country": "NIGER",
-      "share_pct": 34
+      "share_pct": 33
      },
      {
       "country": "TOGO",
@@ -394,11 +394,11 @@
      },
      {
       "country": "BENIN",
-      "share_pct": 11
+      "share_pct": 12
      },
      {
       "country": "MOZAMBIQUE",
-      "share_pct": 6
+      "share_pct": 7
      }
     ]
    }
@@ -407,30 +407,30 @@
    {
     "form": "oil",
     "relation": "same",
-    "tonnes_12m": 2909764,
-    "value_inr_cr_12m": 35265.7,
-    "inr_per_quintal": 12120,
-    "tonnes_change_pct": 0,
+    "tonnes_12m": 2902061,
+    "value_inr_cr_12m": 35858.8,
+    "inr_per_quintal": 12356,
+    "tonnes_change_pct": -2,
     "new_flow": false,
     "top_countries": [
      {
       "country": "RUSSIA",
-      "share_pct": 44
+      "share_pct": 43
      },
      {
       "country": "ARGENTINA",
-      "share_pct": 28
+      "share_pct": 29
      },
      {
       "country": "UKRAINE",
-      "share_pct": 15
-     },
-     {
-      "country": "LITHUANIA",
-      "share_pct": 5
+      "share_pct": 14
      },
      {
       "country": "BULGARIA",
+      "share_pct": 6
+     },
+     {
+      "country": "LITHUANIA",
       "share_pct": 5
      }
     ]
@@ -438,19 +438,19 @@
    {
     "form": "seed",
     "relation": "same",
-    "tonnes_12m": 12563,
-    "value_inr_cr_12m": 54.0,
-    "inr_per_quintal": 4300,
-    "tonnes_change_pct": 1,
+    "tonnes_12m": 13158,
+    "value_inr_cr_12m": 55.6,
+    "inr_per_quintal": 4229,
+    "tonnes_change_pct": 5,
     "new_flow": false,
     "top_countries": [
      {
       "country": "CHINA P RP",
-      "share_pct": 82
+      "share_pct": 81
      },
      {
       "country": "BULGARIA",
-      "share_pct": 14
+      "share_pct": 16
      },
      {
       "country": "ARGENTINA",
@@ -458,7 +458,7 @@
      },
      {
       "country": "U ARAB EMTS",
-      "share_pct": 1
+      "share_pct": 0
      },
      {
       "country": "AFGHANISTAN",
@@ -471,10 +471,10 @@
    {
     "form": "grain",
     "relation": "same",
-    "tonnes_12m": 1516847,
-    "value_inr_cr_12m": 8915.8,
-    "inr_per_quintal": 5878,
-    "tonnes_change_pct": 42,
+    "tonnes_12m": 1442643,
+    "value_inr_cr_12m": 8830.8,
+    "inr_per_quintal": 6121,
+    "tonnes_change_pct": 38,
     "new_flow": false,
     "top_countries": [
      {
@@ -483,7 +483,7 @@
      },
      {
       "country": "MYANMAR",
-      "share_pct": 24
+      "share_pct": 23
      },
      {
       "country": "TANZANIA REP",
@@ -504,19 +504,19 @@
    {
     "form": "grain",
     "relation": "same",
-    "tonnes_12m": 1035404,
-    "value_inr_cr_12m": 8044.0,
-    "inr_per_quintal": 7769,
-    "tonnes_change_pct": 26,
+    "tonnes_12m": 894969,
+    "value_inr_cr_12m": 7178.4,
+    "inr_per_quintal": 8021,
+    "tonnes_change_pct": -10,
     "new_flow": false,
     "top_countries": [
      {
       "country": "MYANMAR",
-      "share_pct": 70
+      "share_pct": 62
      },
      {
       "country": "BRAZIL",
-      "share_pct": 27
+      "share_pct": 35
      },
      {
       "country": "SINGAPORE",
