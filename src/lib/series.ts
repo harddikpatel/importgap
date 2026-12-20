@@ -35,6 +35,7 @@ export const yearChange = (series: number[]) => {
 const COUNTRY: Record<string, string> = {
   "U ARAB EMTS": "UAE", "U S A": "USA", "U K": "UK", "CHINA P RP": "China", "VIETNAM SOC REP": "Vietnam",
   "TANZANIA REP": "Tanzania", "GUINEA BISSAU": "Guinea-Bissau", "KOREA RP": "South Korea", "RUSSIA": "Russia",
+  "COTE D' IVOIRE": "Côte d'Ivoire",
 };
 export const countryName = (c: string) => COUNTRY[c] ?? c.toLowerCase().replace(/\b\w/g, (x) => x.toUpperCase());
 
