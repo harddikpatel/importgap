@@ -2,7 +2,7 @@
 
 Grow what India imports.
 
-In the 12 months to September 2026, India spent ₹1,64,365 crore importing 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow: edible oils, pulses, cashew and dates. FasalFit shows, district by district, which of these crops can grow there and whether growing them pays at today's prices and import duty. A Farmer Producer Organisation (FPO) can turn that into a one-page brief for its bank, in English or Hindi.
+In the 12 months to October 2026, India spent ₹1,69,291 crore importing 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow: edible oils, pulses, cashew and dates. FasalFit shows, district by district, which of these crops can grow there and whether growing them pays at today's prices and import duty. A Farmer Producer Organisation (FPO) can turn that into a one-page brief for its bank, in English or Hindi.
 
 Coverage: 10 crops, 125 districts in 3 states, English and Hindi.
 
