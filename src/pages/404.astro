@@ -1,0 +1,27 @@
+---
+// Shown for any address that is not on the site, in both languages because the address may not say which.
+import Base from "../layouts/Base.astro";
+---
+<Base lang="en" title="Page not found" path="" noindex>
+  <section class="nf">
+    <h1>Page not found</h1>
+    <p lang="hi" class="nf-hi">यह पेज नहीं मिला</p>
+    <p>The link may be old or mistyped. Start again from the home page or pick your district.</p>
+    <p lang="hi">लिंक पुराना या गलत हो सकता है। होम पेज से फिर शुरू करें या अपना ज़िला चुनें।</p>
+    <ul class="nf-links">
+      <li><a href="/en/">Home (English)</a></li>
+      <li><a href="/hi/" lang="hi">होम (हिन्दी)</a></li>
+      <li><a href="/en/officer/">For district officials</a></li>
+      <li><a href="/hi/officer/" lang="hi">ज़िला अधिकारियों के लिए</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: 24px 0 40px; }
+  .nf h1 { font-size: 2.4rem; margin-bottom: 0; }
+  .nf-hi { font-size: 1.5rem; color: var(--soil); margin: 4px 0 20px; font-weight: 600; }
+  .nf-links { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .nf-links a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; text-decoration: none; }
+  .nf-links a:hover, .nf-links a:focus { border-color: var(--leaf); }
+</style>

@@ -48,6 +48,10 @@ const T = {
     en: "Grow what India imports",
     hi: "जो भारत आयात करता है, उसे यहीं उगाएँ",
   },
+  shareText: {
+    en: "Which of the 10 crops India imports can grow in your district, and does it pay at MSP? 125 districts of Gujarat, Maharashtra and Madhya Pradesh.",
+    hi: "भारत जिन 10 फ़सलों का आयात करता है, उनमें से कौन सी आपके ज़िले में उग सकती है, और MSP पर कितना मुनाफ़ा है? गुजरात, महाराष्ट्र और मध्य प्रदेश के 125 ज़िले।",
+  },
   heroLead: {
     en: "In the last 12 months India paid this much for imports of 10 crops that farmers in Gujarat, Maharashtra and Madhya Pradesh can grow:",
     hi: "पिछले 12 महीनों में भारत ने उन 10 फ़सलों के आयात पर इतना ख़र्च किया, जिन्हें गुजरात, महाराष्ट्र और मध्य प्रदेश के किसान उगा सकते हैं:",
