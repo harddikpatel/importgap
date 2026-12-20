@@ -127,7 +127,7 @@ aws amplifygen3 deploy --region ap-south-1     # preview
 
 `deploy` reads `amplify.jsonc`, uploads the working tree without ignored files (`.env` is ignored), builds on Amplify and prints the Visit URL. It uploads uncommitted changes too, so commit first. The preview URL is public, so anyone with the link can make briefs up to the preview limit of 10 a day.
 
-Production, when the preview is checked:
+Production, when the preview is checked: follow [Production release](production.md), which has the checklist, the checks after the deploy and the rollback.
 
 ```bash
 aws amplifygen3 deploy -e production --region ap-south-1
